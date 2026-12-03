@@ -1,7 +1,9 @@
 import { llms } from 'fumadocs-core/source';
+import type { Node } from 'fumadocs-core/page-tree';
 import { source } from './source';
 
-// API pages are rendered from openapi.json at build time, so their Markdown is just the heading and summary.
+// The API reference pages are rendered from openapi.json, so their Markdown is only the heading and summary.
+// They appear in llms.txt and stay out of llms-full.txt.
 export const llmsOutput = llms(source, {
   section: () => false,
   renderUrl: (item) => item.url,
@@ -10,3 +12,14 @@ export const llmsOutput = llms(source, {
     return `# ${page.data.title}\n\n${page.data.description ? `${page.data.description}\n\n` : ''}${body}`.trim();
   },
 });
+
+const urls = (nodes: Node[]): string[] =>
+  nodes.flatMap((n) => (n.type === 'page' ? [n.url] : n.type === 'folder' ? urls(n.children) : []));
+
+/** Every guide as Markdown, in sidebar order. */
+export async function fullText(): Promise<string> {
+  const pages = urls(source.getPageTree().children)
+    .map((url) => source.getPage(url === '/' ? [] : url.slice(1).split('/')))
+    .filter((p) => p && !p.data._openapi);
+  return (await Promise.all(pages.map((p) => llmsOutput.page(p!)))).join('\n\n');
+}
