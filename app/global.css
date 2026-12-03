@@ -154,7 +154,9 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .nav-folder[open] .chev { transform: rotate(90deg); }
 .nav-folder-items { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 4px 12px; padding-left: 8px; border-left: 1px solid var(--line-strong); }
 .side-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--ink); }
-.side-bottom .nav-item { flex: 1; }
+.social { display: flex; gap: 6px; }
+.social-link { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--ink); background: var(--white); }
+.social-link:hover { background: var(--teal); color: #121314; }
 .theme-pick { display: inline-flex; border: 1px solid var(--ink); }
 .theme-pick button { display: grid; place-items: center; width: 30px; height: 28px; border: 0; background: var(--white); cursor: pointer; }
 .theme-pick button + button { border-left: 1px solid var(--ink); }
@@ -260,6 +262,7 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .segmented button { height: 30px; border: 0; border-right: 1px solid var(--ink); background: none; padding: 0 12px; cursor: pointer; font-size: 13px; }
 .segmented button:last-child { border-right: 0; }
 .segmented button[aria-pressed='true'] { background: var(--ink); color: var(--paper); }
+.segmented button:focus-visible { outline-offset: -4px; }
 
 /* 1-bit window from the landing page: double ink frame, VT323 title bar, hard shadow. */
 .window { background: var(--white); border: 1px solid var(--ink); outline: 1px solid var(--ink); outline-offset: 3px; box-shadow: 8px 8px 0 var(--ink); }
@@ -294,8 +297,8 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .hero-code .segmented { align-self: flex-start; border-color: #f1f1ed; background: transparent; }
 .hero-code .segmented button { color: #f1f1ed; border-color: #f1f1ed; }
 .hero-code .segmented button[aria-pressed='true'] { background: #f1f1ed; color: #121314; }
-.hero .window { --ink: #121314; --white: #fafaf7; --paper: #f1f1ed; color: #121314; outline-color: #f1f1ed; box-shadow: 8px 8px 0 var(--teal); margin-right: 8px; }
-.hero .window pre { min-height: 200px; }
+.hero .window { --ink: #121314; --white: #fafaf7; --paper: #f1f1ed; color: #121314; outline: 0; border-color: #f1f1ed; box-shadow: 6px 6px 0 var(--teal); margin-right: 6px; }
+.hero .window pre { min-height: 252px; }
 
 .home-section { margin-top: 56px; }
 .home-section h2 { font-size: 20px; margin: 0 0 6px; }
@@ -322,10 +325,11 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .tile-text { color: var(--muted); font-size: 14px; line-height: 1.45; }
 .tile:hover .tile-title svg { transform: translateX(2px); }
 
-.resources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.resource { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px dashed var(--ink); text-decoration: none; }
-.resource svg { margin-bottom: 6px; }
-.resource:hover { border-style: solid; background: var(--white); }
+.resources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-top: 8px; }
+.resource { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px; text-align: center; text-decoration: none; border: 1px solid transparent; }
+.resource-icon { display: grid; place-items: center; width: 32px; height: 32px; margin-bottom: 8px; border: 1px solid var(--ink); background: var(--white); }
+.resource:hover { border-color: var(--ink); background: var(--white); }
+.resource:hover .resource-icon { background: var(--teal); color: #121314; }
 
 /* Search: the dashboard's command palette. */
 .palette-backdrop { position: fixed; inset: 0; background: var(--scrim); z-index: 50; display: grid; justify-items: center; align-items: start; padding-top: 12vh; }
@@ -356,7 +360,6 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
   .tile, .tile:nth-child(3n), .tile:nth-last-child(-n + 3) { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .tile:nth-child(2n) { border-right: 0; }
   .tile:nth-last-child(-n + 2) { border-bottom: 0; }
-  .resources { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .docs { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'top' 'main'; }

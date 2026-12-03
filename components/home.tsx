@@ -1,57 +1,49 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { BookOpen, ChevronDown, ChevronRight, CircleAlert, Cpu, FileSliders, Gauge, History, Layers, LifeBuoy, ReceiptText, Rocket, ScrollText, Webhook, Zap, type LucideIcon } from 'lucide-react';
+import { Activity, BookOpen, ChevronDown, ChevronRight, FileSliders, Layers, LifeBuoy, ReceiptText, ScrollText, Webhook, Zap, type LucideIcon } from 'lucide-react';
 import { CopyButton } from './page-parts';
 import { DitherField, type Blob } from './dither-field';
 
-const KEY_LINE = 'export SUPERSLICE_KEY="sk_live_..."';
-const REQUEST = '{"slicer":"bambu-studio","printer":"Bambu Lab A1 0.4 nozzle","process":"0.20mm Standard @BBL A1","filament":"Bambu PLA Basic @BBL A1"}';
+const SETTINGS = {
+  model: { source_url: 'https://example.com/bracket.stl' },
+  slicer: 'bambu-studio',
+  printer: 'Bambu Lab A1 0.4 nozzle',
+  process: '0.20mm Standard @BBL A1',
+  filament: 'Bambu PLA Basic @BBL A1',
+};
+const json = (indent: string) => JSON.stringify(SETTINGS, null, 2).replace(/\n/g, `\n${indent}`);
 
 const SAMPLES: { id: string; label: string; code: string }[] = [
   {
     id: 'curl',
     label: 'curl',
-    code: `${KEY_LINE}
-
-curl https://api.superslice.co/v1/slices \\
+    code: `curl https://api.superslice.co/v1/slices \\
   -H "Authorization: Bearer $SUPERSLICE_KEY" \\
-  -F file=@bracket.stl \\
-  -F 'request=${REQUEST}'`,
+  -H "Content-Type: application/json" \\
+  -d '${json('  ')}'`,
   },
   {
     id: 'js',
     label: 'JavaScript',
-    code: `const form = new FormData();
-form.append('file', await fs.openAsBlob('bracket.stl'), 'bracket.stl');
-form.append('request', JSON.stringify({
-  slicer: 'bambu-studio',
-  printer: 'Bambu Lab A1 0.4 nozzle',
-  process: '0.20mm Standard @BBL A1',
-  filament: 'Bambu PLA Basic @BBL A1',
-}));
-
-const res = await fetch('https://api.superslice.co/v1/slices', {
+    code: `const res = await fetch('https://api.superslice.co/v1/slices', {
   method: 'POST',
-  headers: { Authorization: \`Bearer \${process.env.SUPERSLICE_KEY}\` },
-  body: form,
+  headers: {
+    Authorization: \`Bearer \${process.env.SUPERSLICE_KEY}\`,
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify(${json('  ')}),
 });`,
   },
   {
     id: 'python',
     label: 'Python',
-    code: `import json, os, requests
+    code: `import os, requests
 
 res = requests.post(
     "https://api.superslice.co/v1/slices",
     headers={"Authorization": f"Bearer {os.environ['SUPERSLICE_KEY']}"},
-    files={"file": open("bracket.stl", "rb")},
-    data={"request": json.dumps({
-        "slicer": "bambu-studio",
-        "printer": "Bambu Lab A1 0.4 nozzle",
-        "process": "0.20mm Standard @BBL A1",
-        "filament": "Bambu PLA Basic @BBL A1",
-    })},
+    json=${json('    ')},
 )`,
   },
 ];
@@ -151,11 +143,8 @@ export function StartBuilding() {
 }
 
 const MORE: Tile[] = [
-  { title: 'Slicer versions', text: 'Which engine releases run, and how to pin one', href: '/slicer-versions', icon: Cpu },
-  { title: 'Errors', text: 'Every error code and what to do about it', href: '/errors', icon: CircleAlert },
-  { title: 'Limits', text: 'Rate limit, plan limits and concurrency', href: '/limits', icon: Gauge },
-  { title: 'Changelog', text: 'What changed in the API, newest first', href: '/changelog', icon: History },
-  { title: 'API reference', text: 'Every endpoint, field and response', href: '/api/get-slices', icon: Rocket },
+  { title: 'Guides', text: 'Errors, limits, retries and callbacks', href: '/errors', icon: BookOpen },
+  { title: 'Status', text: 'Check whether the API is up', href: 'https://status.superslice.co', icon: Activity },
   { title: 'Support', text: 'Ask why a slice failed or a price looks off', href: 'mailto:hello@superslice.co', icon: LifeBuoy },
 ];
 
@@ -166,7 +155,7 @@ export function MoreResources() {
       <div className="resources">
         {MORE.map(({ title, text, href, icon: Icon }) => (
           <a key={href} href={href} className="resource">
-            <Icon size={16} aria-hidden="true" />
+            <span className="resource-icon"><Icon size={16} aria-hidden="true" /></span>
             <span className="tile-title">{title}</span>
             <span className="tile-text">{text}</span>
           </a>

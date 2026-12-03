@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { ChevronRight, LayoutDashboard, LifeBuoy, Menu, Search, X } from 'lucide-react';
 import type { NavEntry, Tab } from '@/lib/nav';
 import { SearchPalette } from './search-palette';
+import { Social } from './social';
 import { ThemePick } from './theme-pick';
 
 const CONSOLE = 'https://app.superslice.co';
@@ -51,6 +52,7 @@ export function Shell({ tabs, active, url, children }: { tabs: Tab[]; active: Ta
           <button className="top-search" onClick={() => setSearching(true)}>
             <Search size={15} aria-hidden="true" /><span>Search…</span><kbd>⌘K</kbd>
           </button>
+          <a className="top-btn" href={SUPPORT}><LifeBuoy size={15} aria-hidden="true" /><span>Support</span></a>
           <a className="top-btn" href={CONSOLE}><LayoutDashboard size={15} aria-hidden="true" /><span>Console</span></a>
           <button className="top-btn menu-btn" aria-expanded={menu} aria-controls="sidebar" aria-label={menu ? 'Close menu' : 'Open menu'} onClick={() => setMenu(!menu)}>
             {menu ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
@@ -66,7 +68,7 @@ export function Shell({ tabs, active, url, children }: { tabs: Tab[]; active: Ta
         </nav>
         <Sidebar tab={tab} url={url} filterRef={filter} />
         <div className="side-bottom">
-          <a className="nav-item" href={SUPPORT}><LifeBuoy size={16} aria-hidden="true" /><span>Support</span></a>
+          <Social />
           <ThemePick />
         </div>
       </aside>
