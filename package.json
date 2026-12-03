@@ -1,0 +1,34 @@
+{
+  "name": "superslice-docs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "postinstall": "fumadocs-mdx",
+    "generate": "node scripts/generate-api.mjs",
+    "sync:openapi": "curl -fsS https://api.superslice.co/openapi.json | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.stdout.write(JSON.stringify(JSON.parse(s),null,2)+'\\n'))\" > openapi.json && npm run generate",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "npm run build && wrangler deploy"
+  },
+  "dependencies": {
+    "@scalar/api-client-react": "^2.0.76",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/mdx": "^2.0.14",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "fumadocs-core": "^16.19.9",
+    "fumadocs-mdx": "^15.6.5",
+    "fumadocs-openapi": "^12.6.9",
+    "fumadocs-ui": "^16.19.9",
+    "json-schema-typed": "^9.0.0",
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "takumi-js": "^2.22.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.170.0"
+  }
+}
