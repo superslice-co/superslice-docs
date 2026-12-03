@@ -22,7 +22,7 @@ When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without 
 }
 ```
 
-For slice events, `data` is the same object `GET /v1/slices/{id}` returns. Preset events add `engine_release` next to `data`.
+For slice events, `data` is the same object `GET /v1/slices/{id}` returns.
 
 `event_id` is unique. The same event can arrive twice, so ignore ids you have seen.
 

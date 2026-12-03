@@ -1,0 +1,100 @@
+---
+title: Glossary
+description: The 3D printing and API words these docs use, in plain language.
+---
+
+New to 3D printing, or new to the API? Each term below says what it means and where it shows up in a request or result.
+
+## Printing
+
+### Model
+
+The 3D file your customer wants printed. Superslice takes `.stl` and `.3mf` files up to 95 MB. An STL is only the shape. A 3MF can also carry print settings, so see [model settings](#model-settings).
+
+### Slicer
+
+The desktop program that turns a model into instructions a printer follows, layer by layer. Superslice runs four: Bambu Studio, Creality Print, ElegooSlicer and PrusaSlicer. You name one in `slicer`, for example `bambu-studio`.
+
+### Slicing
+
+Running a model through a slicer. The output is what tells you how long the print takes and how much filament it uses, which is what you need for a quote.
+
+### Engine release
+
+One exact version of a slicer, such as `bambu-studio@02.09.01.70+02.09.00.74`. Different versions can give slightly different results for the same file. [Slicer versions](/slicer-versions) shows how to pin one.
+
+### Printer preset
+
+The printer and nozzle a model is sliced for, such as `Bambu Lab A1 0.4 nozzle`. Sent as `printer`.
+
+### Process preset
+
+How the print is made: layer height, walls, infill and speed. `0.20mm Standard @BBL A1` means 0.2 mm layers with the standard settings for that printer. Sent as `process`.
+
+### Filament preset
+
+The material: its type, brand and temperatures, such as `Bambu PLA Basic @BBL A1`. Sent as `filament`.
+
+### Plate type
+
+The surface the print sits on, such as `Textured PEI Plate`. Some printers need one because it changes the bed temperature. Sent as `plate_type`; the [catalogue](/catalogue) lists the ones each printer accepts.
+
+### Supports
+
+Extra material printed under overhangs so they don't sag, then removed. Supports add filament and time. Turn them on with `supports.enabled`; the result reports their cost separately under `support`.
+
+### Model settings
+
+A 3MF made in a desktop slicer can carry its own process settings. `model_settings` decides whether the slice uses the preset's settings, the file's, or both as two paired slices.
+
+### Print time
+
+How long the printer runs, in seconds: `print_time_s`.
+
+### Filament use
+
+How much material the print takes: `filament_g` in grams and `filament_mm` in millimetres of filament.
+
+## Your settings
+
+### System preset
+
+A preset that ships with the slicer. You name it exactly as the [catalogue](/catalogue) lists it.
+
+### Partner preset
+
+A preset you exported from your own desktop slicer and uploaded, so slices use your tuned settings. You name it by id, `pst_...`. See [Presets](/presets).
+
+### Pricing rules
+
+Your price list: a rate per gram, per hour, per order, a percentage margin and a minimum. Save them once and every slice that succeeds comes back with a `price`. See [Pricing](/pricing).
+
+## The API
+
+### Slice
+
+One request to slice one model with one set of settings. It has an id starting `job_`, a `status`, and when it finishes, a `result`.
+
+### Status
+
+Where a slice is: `awaiting_model` while we download a linked file, `queued`, `processing`, then `succeeded` or `failed`.
+
+### Cache hit
+
+Sending the same file with the same settings on the same release again. We return the stored result at once, and it doesn't count toward your plan. See [Limits](/limits).
+
+### Callback
+
+A `POST` we send to your server when a slice finishes, so you don't have to keep asking. See [Callbacks](/callbacks).
+
+### Idempotency key
+
+A name you give a request, in the `Idempotency-Key` header. Send the same request twice with the same key, after a timeout for example, and you get the first slice back instead of a second one.
+
+### Scope
+
+What an API key may do: `slices:write`, `slices:read` or `catalogue:read`. See [Security](/security).
+
+### Organisation
+
+Your team's account. Keys, presets, pricing rules and usage belong to the organisation, not to a person. See [Roles](/roles).
