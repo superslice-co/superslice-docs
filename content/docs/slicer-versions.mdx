@@ -18,6 +18,6 @@ In `latest`, a new release changes your results. Use `pick` for stable results.
 | `GET /v1/slicers` | Per slicer: `mode`, `engine_releases` (allowed, newest first), `default_engine_release` |
 | `PUT /v1/slicers/{slicer}` | `{ "mode": "off" }`, `{ "mode": "latest" }`, or `{ "mode": "pick", "engine_releases": ["..."] }` |
 
-`pick` takes `active` or `deprecated` releases of that slicer, from [`GET /v1/engines`](/catalogue). At least one slicer stays on. Changes apply at once. A newly allowed release runs your [partner presets](/presets) only after they validate on it. A picked release that is retired drops out of the selection.
+`pick` takes `active` or `deprecated` releases of that slicer, from [`GET /v1/engines`](/catalogue). At least one slicer stays on. Changes apply at once. A slice with a [partner preset](/presets) that doesn't work on the default release falls back to an older one. A picked release that is retired drops out of the selection.
 
 A request that names an unavailable release gets [`engine_release_unavailable`](/errors#engine_release_unavailable). One the org doesn't allow gets [`engine_release_not_allowed`](/errors#engine_release_not_allowed).

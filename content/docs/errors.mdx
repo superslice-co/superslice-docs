@@ -30,7 +30,7 @@ The request was refused. No slice was created and nothing was billed.
 | 400 | <span id="plate_type_unsupported">`plate_type_unsupported`</span> | The printer doesn't offer that plate type |
 | 400 | <span id="preset_not_found">`preset_not_found`</span> | A preset name doesn't exist in this release |
 | 400 | <span id="preset_incompatible">`preset_incompatible`</span> | The presets don't work together, or the filament has no density. Also a job failure. |
-| 400 | <span id="preset_not_ready">`preset_not_ready`</span> | A partner preset isn't validated on this release yet. Wait for `preset.ready`. |
+| 400 | <span id="preset_not_ready">`preset_not_ready`</span> | A partner preset works on none of the releases this slice could run on, or on the `engine_release` you named. |
 | 400 | <span id="preset_base_unsupported">`preset_base_unsupported`</span> | An uploaded preset has no single built-in base preset |
 | 400 | <span id="unsupported_feature">`unsupported_feature`</span> | The printer can't be sliced, such as the Creality CR-30 belt printer. Also a job failure. |
 | 401 | <span id="unauthorized">`unauthorized`</span> | The API key is missing, wrong, revoked or expired |

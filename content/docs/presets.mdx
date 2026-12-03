@@ -25,6 +25,8 @@ A preset must build on a built-in preset of that slicer. Its name can't be a bui
 
 ## Validation
 
-Each upload is sliced as a small cube on every release your org allows. These test slices are free. A preset is `validating`, then `ready` or `failed` per release. We send `preset.ready` or `preset.failed` as a [callback](/callbacks). A slice that names a preset not ready on its release returns [`preset_not_ready`](/errors#preset_not_ready).
+Each upload is sliced as a small cube on every release your org allows. These test slices are free. A preset is `validating`, then `ready` or `failed` per release. Check its status with `GET /v1/presets/{id}`.
+
+When a new release breaks a preset, slices that use it run on the newest release where it is `ready`. The slice's `engine.release` shows which one. If you name `engine_release`, there is no fallback and you get [`preset_not_ready`](/errors#preset_not_ready).
 
 A preset fails on a release that lacks its base preset or one of its settings. This usually means the file came from a newer desktop app.
