@@ -29,6 +29,7 @@ npm run dev        # http://localhost:3000
 | Path | What it holds |
 | --- | --- |
 | `content/docs/*.mdx` | The guides. Sidebar order is in `content/docs/meta.json`. |
+| `content/docs/sdks/` | One page per SDK, taken from that SDK's README. Change both together. |
 | `content/docs/api/` | The API reference, generated from `openapi.json`. Don't edit it by hand. |
 | `openapi.json` | The API's OpenAPI document, copied from `api.superslice.co`. |
 | `worker/` | The Cloudflare Worker that serves the site, redirects `/errors/<code>` to its anchor and stores page feedback. |
