@@ -274,6 +274,24 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .field-children[open] > summary svg { transform: rotate(90deg); }
 .field-children > .fields { margin: 0 10px 4px; border-top: 1px solid var(--line-strong); }
 
+/* Was this page helpful? */
+.feedback { margin-top: 56px; padding: 14px 16px; border: 1px dashed var(--ink); }
+.feedback-done { color: var(--muted); }
+.feedback-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-weight: 600; }
+.feedback-faces { display: inline-flex; border: 1px solid var(--ink); background: var(--white); }
+.feedback-faces button { display: grid; place-items: center; width: 36px; height: 32px; border: 0; background: none; cursor: pointer; }
+.feedback-faces button + button { border-left: 1px solid var(--ink); }
+.feedback-faces button:hover { background: var(--paper); }
+.feedback-faces button[aria-pressed='true'] { background: var(--teal); color: #121314; }
+.feedback-form { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
+.feedback-form label { font-size: 14px; }
+.feedback-form textarea { width: 100%; padding: 8px 10px; border: 1px solid var(--ink); background: var(--white); font: 14px/1.5 var(--sans); resize: vertical; }
+.feedback-form textarea:focus-visible { outline: none; box-shadow: 0 0 0 1px var(--ink); }
+.feedback-actions { display: flex; align-items: center; justify-content: flex-end; gap: 12px; }
+.feedback-error { color: var(--danger); font-size: 14px; }
+.sub { color: var(--muted); font-weight: 400; }
+.feedback + .pager { margin-top: 24px; }
+
 /* Previous and next. */
 .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--ink); }
 .pager-link { display: flex; flex-direction: column; gap: 2px; text-decoration: none; padding: 8px 12px; border: 1px solid transparent; }

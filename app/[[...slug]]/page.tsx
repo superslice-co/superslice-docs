@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { findNeighbour } from 'fumadocs-core/page-tree';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { Feedback } from '@/components/feedback';
 import { getMDXComponents } from '@/components/mdx';
 import { CopyPage, Toc } from '@/components/page-parts';
 import { Shell } from '@/components/shell';
@@ -36,6 +37,7 @@ export default async function Page({ params }: Props) {
           <div className="prose">
             <MDX components={getMDXComponents()} />
           </div>
+          <Feedback page={page.url} />
           <nav className="pager" aria-label="Previous and next page">
             {previous ? <Link href={previous.url} className="pager-link"><span className="pager-dir"><ChevronLeft size={14} aria-hidden="true" />Previous</span><span className="pager-title">{previous.name}</span></Link> : <span />}
             {next && <Link href={next.url} className="pager-link pager-next"><span className="pager-dir">Next<ChevronRight size={14} aria-hidden="true" /></span><span className="pager-title">{next.name}</span></Link>}
