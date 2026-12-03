@@ -1,6 +1,6 @@
 'use client';
-import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
-import { AlignLeft, Check, Copy } from 'lucide-react';
+import { useEffect, useRef, useState, type ComponentProps, type ReactNode } from 'react';
+import { AlignLeft, Check, ChevronDown, Copy, ExternalLink } from 'lucide-react';
 import { AnchorProvider, TOCItem, type TOCItemType } from 'fumadocs-core/toc';
 
 function useCopied(): [boolean, (text: string) => void] {
@@ -24,14 +24,41 @@ export function Toc({ items }: { items: TOCItemType[] }) {
   );
 }
 
-/** The page as Markdown, for pasting into a coding agent. */
-export function CopyPage({ markdown }: { markdown: string }) {
+const ASK = (url: string) => `Read ${url} from the Superslice docs, then help me with my question about it.`;
+
+/** The page as Markdown for a coding agent, or opened in a chat assistant that reads it. */
+export function CopyPage({ markdown, url }: { markdown: string; url: string }) {
   const [copied, copy] = useCopied();
+  const [open, setOpen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent | KeyboardEvent) => {
+      if (e instanceof KeyboardEvent ? e.key === 'Escape' : !ref.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener('mousedown', close);
+    document.addEventListener('keydown', close);
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', close); };
+  }, [open]);
+  const page = `https://docs.superslice.co${url}`;
+  const q = encodeURIComponent(ASK(page));
   return (
-    <button className="tool-btn" onClick={() => copy(markdown)}>
-      {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
-      {copied ? 'Copied' : 'Copy page'}
-    </button>
+    <div className="copy-page" ref={ref}>
+      <button className="tool-btn" onClick={() => copy(markdown)}>
+        {copied ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+        {copied ? 'Copied' : 'Copy for AI'}
+      </button>
+      <button className="tool-btn" aria-label="More ways to use this page" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen(!open)}>
+        <ChevronDown size={14} aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="menu" role="menu">
+          <button role="menuitem" className="menu-item" onClick={() => { copy(markdown); setOpen(false); }}><Copy size={14} aria-hidden="true" /><span>Copy page as Markdown</span></button>
+          <a role="menuitem" className="menu-item" href={`https://claude.ai/new?q=${q}`} target="_blank" rel="noreferrer"><ExternalLink size={14} aria-hidden="true" /><span>Open in Claude</span></a>
+          <a role="menuitem" className="menu-item" href={`https://chatgpt.com/?q=${q}`} target="_blank" rel="noreferrer"><ExternalLink size={14} aria-hidden="true" /><span>Open in ChatGPT</span></a>
+        </div>
+      )}
+    </div>
   );
 }
 

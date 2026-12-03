@@ -30,7 +30,7 @@ export default async function Page({ params }: Props) {
                 <h1>{page.data.title}</h1>
                 {page.data.description && <p className="lede">{page.data.description}</p>}
               </div>
-              {markdown && <CopyPage markdown={`# ${page.data.title}\n\n${markdown}`} />}
+              {markdown && <CopyPage markdown={`# ${page.data.title}\n\n${markdown}`} url={page.url} />}
             </header>
           )}
           <div className="prose">
