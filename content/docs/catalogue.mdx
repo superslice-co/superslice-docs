@@ -17,7 +17,7 @@ The `printer` parameter is required on processes, filaments and plate types.
 
 ```bash
 curl "https://api.superslice.co/v1/engines/bambu-studio@02.09.01.70+02.09.00.74/processes?printer=Bambu%20Lab%20A1%200.4%20nozzle" \
-  -H "Authorization: Bearer $SUPERSLICE_KEY"
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY"
 ```
 
 A printer marked `unsupported` can't be sliced and returns [`unsupported_feature`](/errors#unsupported_feature).

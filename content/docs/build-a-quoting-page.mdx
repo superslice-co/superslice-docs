@@ -24,7 +24,7 @@ The browser could post to Superslice directly, but then your API key would be in
 ## Before you start
 
 - A server that can read uploads. The route below is a standard `Request` handler, so it runs as a Next.js route handler, in Hono or in a Cloudflare Worker.
-- An [API key](/security) with `slices:write` and `slices:read`, in `SUPERSLICE_KEY`.
+- An [API key](/security) with `slices:write` and `slices:read`, in `SUPERSLICE_API_KEY`.
 - Your settings and prices, set up as in [Quote a customer's upload](/quote-an-upload), steps 1 and 2.
 
 <Steps>
@@ -47,7 +47,7 @@ The route forwards the file with your settings, then checks the slice every 2 se
 ```js
 // app/api/quote/route.js in Next.js. The same handler works in Hono or a Worker.
 const API = 'https://api.superslice.co/v1';
-const headers = { Authorization: `Bearer ${process.env.SUPERSLICE_KEY}` };
+const headers = { Authorization: `Bearer ${process.env.SUPERSLICE_API_KEY}` };
 const SETTINGS = {
   slicer: 'bambu-studio',
   printer: 'Bambu Lab A1 0.4 nozzle',

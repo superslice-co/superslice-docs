@@ -8,14 +8,14 @@ description: Your first slice in three steps.
 In [app.superslice.co](https://app.superslice.co), open API keys and create one. The full key is shown once. A key has scopes: `slices:write` creates models and slices, `slices:read` reads them, `catalogue:read` reads the catalogue. New keys get all three.
 
 ```bash
-export SUPERSLICE_KEY=sk_live_...
+export SUPERSLICE_API_KEY=sk_live_...
 ```
 
 ## 2. Create a slice
 
 ```bash
 curl https://api.superslice.co/v1/slices \
-  -H "Authorization: Bearer $SUPERSLICE_KEY" \
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \
   -H "Idempotency-Key: order-1042" \
   -F file=@bracket.stl \
   -F 'request={"slicer":"bambu-studio","printer":"Bambu Lab A1 0.4 nozzle","process":"0.20mm Standard @BBL A1","filament":"Bambu PLA Basic @BBL A1","plate_type":"Textured PEI Plate","callback_url":"https://shop.example.com/hooks/superslice"}'
@@ -33,7 +33,7 @@ Either way you get the same slice object. For the callback, see [Callbacks](/cal
 
 ```bash
 curl https://api.superslice.co/v1/slices/job_01936f... \
-  -H "Authorization: Bearer $SUPERSLICE_KEY"
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY"
 ```
 
 ```json

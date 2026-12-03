@@ -184,7 +184,7 @@ export function successOf(op: Operation) {
 export function curlOf(path: string, method: Method, op: Operation): string {
   const url = BASE_URL + path.replace(/\{(\w+)\}/g, (_, p) => (p === 'id' ? 'ID' : p.toUpperCase()));
   const query = (op.parameters ?? []).filter((p) => p.in === 'query' && p.required).map((p) => `${p.name}=${encodeURIComponent(String(example(p.schema, p.name)))}`);
-  const lines = [`curl${method === 'get' ? '' : ` -X ${method.toUpperCase()}`} "${url}${query.length ? `?${query.join('&')}` : ''}"`, '  -H "Authorization: Bearer $SUPERSLICE_KEY"'];
+  const lines = [`curl${method === 'get' ? '' : ` -X ${method.toUpperCase()}`} "${url}${query.length ? `?${query.join('&')}` : ''}"`, '  -H "Authorization: Bearer $SUPERSLICE_API_KEY"'];
   const content = op.requestBody?.content ?? {};
   const multipart = content['multipart/form-data'];
   const json = content['application/json'];

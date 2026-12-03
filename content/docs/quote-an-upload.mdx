@@ -21,7 +21,7 @@ Your server holds the API key, the settings and the rates. The customer only eve
 - The key in an environment variable on your server, never in the browser:
 
 ```bash
-export SUPERSLICE_KEY=sk_live_...
+export SUPERSLICE_API_KEY=sk_live_...
 ```
 
 <Steps>
@@ -32,17 +32,17 @@ Choose the printer you quote for, then the process, filament and plate type that
 
 ```bash
 curl https://api.superslice.co/v1/engines \
-  -H "Authorization: Bearer $SUPERSLICE_KEY"
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY"
 ```
 
 Then the printers on one release, and the processes for your printer:
 
 ```bash
 curl "https://api.superslice.co/v1/engines/bambu-studio@02.09.01.70+02.09.00.74/printers" \
-  -H "Authorization: Bearer $SUPERSLICE_KEY"
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY"
 
 curl "https://api.superslice.co/v1/engines/bambu-studio@02.09.01.70+02.09.00.74/processes?printer=Bambu%20Lab%20A1%200.4%20nozzle" \
-  -H "Authorization: Bearer $SUPERSLICE_KEY"
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY"
 ```
 
 Do the same for `filaments` and `plate-types`. Save the names in your config exactly as they come back. Tuned your own settings in a desktop slicer? Upload them as [partner presets](/presets) and use their ids instead.
@@ -53,7 +53,7 @@ Tell Superslice what you charge. These rules apply to every slice that succeeds 
 
 ```bash
 curl -X PUT https://api.superslice.co/v1/pricing \
-  -H "Authorization: Bearer $SUPERSLICE_KEY" \
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
     "enabled": true,
@@ -76,7 +76,7 @@ Post the customer's file with your saved settings. Use the order or cart id as t
 
 ```bash
 curl https://api.superslice.co/v1/slices \
-  -H "Authorization: Bearer $SUPERSLICE_KEY" \
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \
   -H "Idempotency-Key: order-1042" \
   -F file=@bracket.stl \
   -F 'request={"slicer":"bambu-studio","printer":"Bambu Lab A1 0.4 nozzle","process":"0.20mm Standard @BBL A1","filament":"Bambu PLA Basic @BBL A1","plate_type":"Textured PEI Plate","callback_url":"https://shop.example.com/hooks/superslice","metadata":{"order_id":"1042"}}'
@@ -92,7 +92,7 @@ No server to receive callbacks yet? Poll instead, every couple of seconds, until
 
 ```bash
 curl https://api.superslice.co/v1/slices/job_01936f... \
-  -H "Authorization: Bearer $SUPERSLICE_KEY"
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY"
 ```
 
 ### Show the quote

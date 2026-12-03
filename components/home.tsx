@@ -19,7 +19,7 @@ const SAMPLES: { id: string; label: string; code: string }[] = [
     id: 'curl',
     label: 'curl',
     code: `curl https://api.superslice.co/v1/slices \\
-  -H "Authorization: Bearer $SUPERSLICE_KEY" \\
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '${json('  ')}'`,
   },
@@ -29,7 +29,7 @@ const SAMPLES: { id: string; label: string; code: string }[] = [
     code: `const res = await fetch('https://api.superslice.co/v1/slices', {
   method: 'POST',
   headers: {
-    Authorization: \`Bearer \${process.env.SUPERSLICE_KEY}\`,
+    Authorization: \`Bearer \${process.env.SUPERSLICE_API_KEY}\`,
     'Content-Type': 'application/json',
   },
   body: JSON.stringify(${json('  ')}),
@@ -42,7 +42,7 @@ const SAMPLES: { id: string; label: string; code: string }[] = [
 
 res = requests.post(
     "https://api.superslice.co/v1/slices",
-    headers={"Authorization": f"Bearer {os.environ['SUPERSLICE_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['SUPERSLICE_API_KEY']}"},
     json=${json('    ')},
 )`,
   },
@@ -87,7 +87,7 @@ export function Hero() {
 
 const PROMPT = `Add the Superslice API to this project. Read https://docs.superslice.co/llms-full.txt first and follow it.
 
-1. Read the API key from the SUPERSLICE_KEY environment variable. Never hardcode it or commit it.
+1. Read the API key from the SUPERSLICE_API_KEY environment variable. Never hardcode it or commit it.
 2. Pick the slicer, printer, process and filament from GET /v1/engines and its catalogue endpoints, not from memory.
 3. Create a slice with POST /v1/slices. Send an Idempotency-Key so a retry never slices twice.
 4. Take the result from the callback_url, or poll GET /v1/slices/{id} until status is succeeded or failed.

@@ -11,7 +11,7 @@ description: Create a slice and read its result.
 
 ```bash
 curl https://api.superslice.co/v1/slices \
-  -H "Authorization: Bearer $SUPERSLICE_KEY" \
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \
   -F file=@bracket.stl \
   -F 'request={"slicer":"bambu-studio","printer":"Bambu Lab A1 0.4 nozzle","process":"0.20mm Standard @BBL A1","filament":"Bambu PLA Basic @BBL A1"}'
 ```
