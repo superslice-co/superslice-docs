@@ -1,0 +1,53 @@
+---
+title: Callbacks
+description: Events Superslice sends to your server, and how to verify them.
+---
+
+When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without one, it uses the webhook URL set in the console. With neither, nothing is sent. Poll `GET /v1/slices/{id}` instead.
+
+## Events
+
+| Event | Sent when |
+|---|---|
+| `slice.completed` | A slice succeeds, including on a cache hit |
+| `slice.failed` | A slice fails |
+| `preset.ready` | A [partner preset](/presets) passes validation on a release |
+| `preset.failed` | A partner preset fails validation on a release |
+| `test` | You press Send test event in the console |
+
+```json
+{
+  "event": "slice.completed",
+  "event_id": "evt_01936f...",
+  "created_at": "2026-12-03T10:00:04Z",
+  "data": { "id": "job_01936f...", "status": "succeeded", "result": {} }
+}
+```
+
+For slice events, `data` is the same object `GET /v1/slices/{id}` returns. Preset events add `engine_release` next to `data`.
+
+`event_id` is unique. The same event can arrive twice, so ignore ids you have seen.
+
+## Verify the signature
+
+Every callback carries a header.
+
+```
+Superslice-Signature: t=1763028004,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a0e56ff536d0ce8e108d8bd
+```
+
+1. Compute the hex HMAC-SHA256 of `{t}.{raw request body}` with your signing secret.
+2. Compare it to `v1` in constant time.
+3. Reject the callback if `t` is more than 5 minutes from your clock.
+
+Use the raw bytes. Parsing and re-encoding the JSON changes them. Reveal or rotate the secret in the console under Webhooks.
+
+Receivers for Node.js, Python, PHP and Go are in [superslice-examples](https://github.com/superslice-co/superslice-examples).
+
+## Retries
+
+Reply with any `2xx` within 10 seconds. Redirects are not followed and count as failures.
+
+On failure we retry 3 times, 5 seconds apart. After the fourth failure the delivery is marked failed, and we email the org's notification address at most once an hour. The result stays available from `GET /v1/slices/{id}`. Owners and admins can resend a delivery from the console.
+
+Callback URLs must be HTTPS and resolve to a public address.

@@ -1,0 +1,36 @@
+---
+title: Limits
+description: Rate limits, plan limits and concurrency.
+---
+
+## Rate limit
+
+20 requests per second per API key. Over it, the API answers `429` with [`rate_limited`](/errors#rate_limited) and a `Retry-After` header in seconds. Wait, then retry. Retrying with the same `Idempotency-Key` is safe.
+
+Two more limits return the same error.
+
+| Limit | `Retry-After` |
+|---|---|
+| 1,000 unfinished slices per org | 30 s |
+| 4 uploads at once per org | 5 s |
+
+## Plan limits
+
+| | Free | Starter | Pro |
+|---|---|---|---|
+| Slices per billing period | 50 | 1,500 | 15,000 |
+| Top-up size | none, upgrade | 750 | 7,500 |
+| Partner presets | 5 | no limit | no limit |
+| Members | 1 | no limit | no limit |
+| Slices running at once | 1 | 2 | 3 |
+| Queue priority | no | no | yes |
+
+Only a succeeded slice that a worker ran counts toward the period. Cache hits and preset validation slices are free.
+
+When the allowance is used up, `POST /v1/slices` returns [`slice_limit_reached`](/errors#slice_limit_reached) (`402`). Retrying doesn't help until you upgrade or buy a top-up. Top-up slices apply to the period they were bought in.
+
+Uploading presets past the plan's limit returns [`plan_limit_reached`](/errors#plan_limit_reached) (`402`).
+
+## Concurrency
+
+Your plan sets how many of your slices run at once. The rest wait in `queued`. A Pro org's queued slices are picked up ahead of other plans'.
