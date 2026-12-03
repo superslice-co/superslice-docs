@@ -9,6 +9,7 @@ import { ApiOperation } from '@/components/api-operation';
 import { AgentPrompt, Hero, MoreResources, StartBuilding } from '@/components/home';
 import { Pre } from '@/components/page-parts';
 import { WhatsNew } from '@/components/whats-new';
+import { Card, Cards, Outcome, Related, Steps } from '@/components/guide-parts';
 
 // Internal links stay client-side; tables scroll inside their own box on narrow screens.
 function A({ href = '', ...props }: ComponentProps<'a'>) {
@@ -30,6 +31,11 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     SliceStatus,
     StartBuilding,
     WhatsNew,
+    Card,
+    Cards,
+    Outcome,
+    Related,
+    Steps,
     ...components,
   };
 }
