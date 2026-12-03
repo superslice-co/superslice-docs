@@ -14,7 +14,7 @@ const toEntries = (nodes: Node[]): NavEntry[] =>
   nodes.map((n): NavEntry =>
     n.type === 'separator' ? { type: 'label', name: text(n.name) }
     : n.type === 'page' ? { type: 'page', name: text(n.name), url: n.url }
-    : { type: 'folder', name: text(n.name), children: toEntries(n.children) },
+    : { type: 'folder', name: text(n.name), children: toEntries(n.index ? [n.index, ...n.children] : n.children) },
   );
 
 const firstUrl = (entries: NavEntry[]): string => {
