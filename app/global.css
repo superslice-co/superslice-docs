@@ -53,3 +53,77 @@ h3 {
   background: #97d9c2;
   color: #121314;
 }
+
+/* Headings: Host Grotesk 700, tight like the wordmark. */
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Prose links: ink text with a teal underline (teal never carries text on paper). */
+.prose a:not([data-card]) {
+  text-decoration-color: #5fb99c;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  font-weight: 500;
+}
+.dark .prose a:not([data-card]) {
+  color: #97d9c2;
+  text-decoration-color: color-mix(in srgb, #97d9c2 45%, transparent);
+}
+
+/* Mobile: the page never scrolls sideways; tables and code scroll in their own box. */
+html,
+body {
+  overflow-x: clip;
+}
+#nd-page,
+#nd-page article {
+  min-width: 0;
+  max-width: 100%;
+}
+#nd-page :where(p, li, h1, h2, h3, h4) {
+  overflow-wrap: anywhere;
+}
+#nd-page .prose table {
+  min-width: 34rem;
+}
+#nd-page :where(pre, .overflow-auto) {
+  max-width: 100%;
+}
+
+/* Introduction band: halftone dots over stacked print-layer bars. */
+.print-band {
+  position: relative;
+  height: 64px;
+  margin: 0 0 2rem;
+  background: radial-gradient(circle at center, #5fb99c 1.5px, transparent 2.1px) 0 0 / 7px 7px;
+  -webkit-mask-image: linear-gradient(to right, #000 0%, #000 30%, rgba(0, 0, 0, 0.25) 100%);
+  mask-image: linear-gradient(to right, #000 0%, #000 30%, rgba(0, 0, 0, 0.25) 100%);
+}
+.print-band::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 16px;
+  background:
+    linear-gradient(#97d9c2, #97d9c2) 0 0 / 100% 4px no-repeat,
+    linear-gradient(#97d9c2, #97d9c2) 0 6px / 66% 4px no-repeat,
+    linear-gradient(#97d9c2, #97d9c2) 0 12px / 33% 4px no-repeat;
+}
+.dark .print-band {
+  background-image: radial-gradient(circle at center, #97d9c2 1.5px, transparent 2.1px);
+}
+
+/* Active sidebar page: teal wash, ink text on paper, teal text on ink. */
+#nd-sidebar a[data-active='true'] {
+  background: color-mix(in srgb, #97d9c2 45%, transparent);
+  color: #121314;
+}
+.dark #nd-sidebar a[data-active='true'] {
+  background: color-mix(in srgb, #97d9c2 16%, transparent);
+  color: #97d9c2;
+}

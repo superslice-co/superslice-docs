@@ -8,7 +8,7 @@ export const llmsOutput = llms(source, {
   section: () => false,
   renderUrl: (item) => item.url,
   renderPage: async (page) => {
-    const body = page.data._openapi ? '' : await page.data.getText('processed');
+    const body = page.data._openapi ? '' : (await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '');
     return `# ${page.data.title}\n\n${page.data.description ? `${page.data.description}\n\n` : ''}${body}`.trim();
   },
 });

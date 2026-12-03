@@ -17,7 +17,18 @@ export default async function Page({ params }: Props) {
   return (
     <DocsLayout
       tree={source.getPageTree()}
-      nav={{ title: 'Superslice docs', url: '/' }}
+      nav={{
+        title: (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/superslice-horizontal-black.svg" alt="Superslice" height={20} className="h-5 w-auto dark:hidden" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/superslice-horizontal-white.svg" alt="Superslice" height={20} className="hidden h-5 w-auto dark:block" />
+            <span className="font-mono text-xs text-fd-muted-foreground">docs</span>
+          </>
+        ),
+        url: '/',
+      }}
       links={[{ text: 'App', url: 'https://app.superslice.co', external: true }]}
     >
       <DocsPage toc={page.data.toc} full={page.data.full}>

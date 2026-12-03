@@ -44,8 +44,8 @@ Receivers for Node.js, Python, PHP and Go are in [superslice-examples](https://g
 
 ## Retries
 
-Reply with any `2xx` within 10 seconds. Redirects are not followed and count as failures.
-
-On failure we retry 3 times, 5 seconds apart. After the fourth failure the delivery is marked failed, and we email the org's notification address at most once an hour. The result stays available from `GET /v1/slices/{id}`. Owners and admins can resend a delivery from the console.
+<CallbackDelivery>
+Reply with any `2xx` within 10 seconds. A failed delivery is sent again 3 times, 5 seconds apart, then marked failed. The result stays available from `GET /v1/slices/{id}`.
+</CallbackDelivery>
 
 Callback URLs must be HTTPS and resolve to a public address.

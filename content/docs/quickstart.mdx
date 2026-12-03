@@ -21,14 +21,15 @@ curl https://api.superslice.co/v1/slices \
   -F 'request={"slicer":"bambu-studio","printer":"Bambu Lab A1 0.4 nozzle","process":"0.20mm Standard @BBL A1","filament":"Bambu PLA Basic @BBL A1","plate_type":"Textured PEI Plate","callback_url":"https://shop.example.com/hooks/superslice"}'
 ```
 
-The answer is `202` with `"status": "queued"`. Preset names come from the [catalogue](/catalogue).
+Preset names come from the [catalogue](/catalogue).
 
 ## 3. Get the result
 
-Either way you get the same slice object.
+<QuickstartFlow>
+Create the slice, get `202 queued`, then receive `slice.completed` at your `callback_url`, or poll `GET /v1/slices/{id}` until `status` is `succeeded` or `failed`.
+</QuickstartFlow>
 
-- **Callback.** Superslice calls your `callback_url` with `slice.completed` or `slice.failed`. See [Callbacks](/callbacks).
-- **Polling.** Call `GET /v1/slices/{id}` until `status` is `succeeded` or `failed`.
+Either way you get the same slice object. For the callback, see [Callbacks](/callbacks).
 
 ```bash
 curl https://api.superslice.co/v1/slices/job_01936f... \

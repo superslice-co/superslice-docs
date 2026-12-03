@@ -55,7 +55,11 @@ Send an `Idempotency-Key` header. Repeating a key returns the same slice. The sa
 
 ## The slice object
 
-`status` is `awaiting_model`, `queued`, `processing`, `succeeded` or `failed`. A request whose model and settings were sliced before answers `202` with `succeeded` and the result. The callback is still sent.
+<SliceStatus>
+Uploads start at `queued`. A linked file waits in `awaiting_model` while it downloads, and a failed download ends in `failed`.
+</SliceStatus>
+
+A request whose model and settings were sliced before answers `202` with `succeeded` and the result. The callback is still sent.
 
 ```json
 {

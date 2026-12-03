@@ -8,7 +8,7 @@ const host = Host_Grotesk({ subsets: ['latin'], variable: '--font-host' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://docs.superslice.co'),
-  title: { default: 'Superslice docs', template: '%s | Superslice docs' },
+  title: { default: 'Superslice docs', template: '%s · Superslice docs' },
   description: 'Slice 3D models with the real desktop slicer engines over an API.',
 };
 
@@ -16,7 +16,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={host.variable} suppressHydrationWarning>
       <body className="flex min-h-screen flex-col">
-        <RootProvider search={{ enabled: false }}>{children}</RootProvider>
+        <RootProvider search={{ options: { type: "static" } }}>{children}</RootProvider>
       </body>
     </html>
   );
