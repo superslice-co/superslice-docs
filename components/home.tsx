@@ -48,10 +48,12 @@ res = requests.post(
   },
 ];
 
-// A halftone shore along the bottom edge, clear of the headline and buttons.
+// Halftone in two opposite corners, clear of the headline, buttons and code.
 const HERO_FIELD: Blob[] = [
   { x: 0, y: 1.1, r: 0.12, strength: 0.6 },
   { x: 0.2, y: 1.16, r: 0.09, strength: 0.45 },
+  { x: 1.02, y: -0.12, r: 0.13, strength: 0.55 },
+  { x: 0.86, y: -0.16, r: 0.08, strength: 0.4 },
 ];
 
 export function Hero() {
