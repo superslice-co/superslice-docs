@@ -1,0 +1,23 @@
+---
+title: Catalogue
+description: The printers, processes, filaments and plate types you can name in a slice.
+---
+
+Look names up here, then use them verbatim in [`POST /v1/slices`](/slices). These calls need the `catalogue:read` scope.
+
+| Endpoint | Returns |
+|---|---|
+| `GET /v1/engines` | Engine releases with status, release date and retirement date |
+| `GET /v1/engines/{release}/printers` | Printer presets |
+| `GET /v1/engines/{release}/processes?printer=...` | Process presets for a printer |
+| `GET /v1/engines/{release}/filaments?printer=...` | Filament presets for a printer |
+| `GET /v1/engines/{release}/plate-types?printer=...` | Plate types for a printer |
+
+The `printer` parameter is required on processes, filaments and plate types.
+
+```bash
+curl "https://api.superslice.co/v1/engines/bambu-studio@02.09.01.70+02.09.00.74/processes?printer=Bambu%20Lab%20A1%200.4%20nozzle" \
+  -H "Authorization: Bearer $SUPERSLICE_KEY"
+```
+
+A printer marked `unsupported` can't be sliced and returns [`unsupported_feature`](/errors#unsupported_feature).

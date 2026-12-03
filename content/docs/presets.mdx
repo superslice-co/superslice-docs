@@ -1,0 +1,30 @@
+---
+title: Presets
+description: Upload your own printer, process and filament presets.
+---
+
+Partner presets are settings you exported from a desktop slicer. Name one in a slice with `{ "preset_id": "pst_..." }`.
+
+| Endpoint | Notes |
+|---|---|
+| `POST /v1/presets` | Multipart: a `file` part (up to 1 MB) and a `slicer` part. Returns one preset per preset in the file. |
+| `GET /v1/presets`, `GET /v1/presets/{id}` | Status on each allowed release, settings that differ from the base, and `used_in_pricing` |
+| `PATCH /v1/presets/{id}` | `{ "name": "..." }`. The preset is validated again. |
+| `DELETE /v1/presets/{id}` | Also removes its amounts from [pricing](/pricing). |
+
+```bash
+curl https://api.superslice.co/v1/presets \
+  -H "Authorization: Bearer $SUPERSLICE_KEY" \
+  -F file=@shop-pla.json \
+  -F slicer=bambu-studio
+```
+
+Accepted files are `.json`, `.zip`, `.bbscfg` and `.bbsflmt` from Bambu Studio, Creality Print and ElegooSlicer, and `.ini` from PrusaSlicer. `slicer` is needed for everything except `.ini`.
+
+A preset must build on a built-in preset of that slicer. Its name can't be a built-in name ([`preset_name_reserved`](/errors#preset_name_reserved)) or another of your presets of that slicer and kind ([`preset_exists`](/errors#preset_exists)).
+
+## Validation
+
+Each upload is sliced as a small cube on every release your org allows. These test slices are free. A preset is `validating`, then `ready` or `failed` per release. We send `preset.ready` or `preset.failed` as a [callback](/callbacks). A slice that names a preset not ready on its release returns [`preset_not_ready`](/errors#preset_not_ready).
+
+A preset fails on a release that lacks its base preset or one of its settings. This usually means the file came from a newer desktop app.

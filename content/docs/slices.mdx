@@ -1,0 +1,89 @@
+---
+title: Slices
+description: Create a slice and read its result.
+---
+
+`POST /v1/slices` queues a slice and answers `202`. Fetch the result with `GET /v1/slices/{id}` or receive it as a [callback](/callbacks).
+
+## Supply the model
+
+**Upload.** Send `multipart/form-data` with a `file` part (`.stl` or `.3mf`, up to 95 MB) and a `request` part holding the settings as JSON. A larger file gets [`model_too_large`](/errors#model_too_large).
+
+```bash
+curl https://api.superslice.co/v1/slices \
+  -H "Authorization: Bearer $SUPERSLICE_KEY" \
+  -F file=@bracket.stl \
+  -F 'request={"slicer":"bambu-studio","printer":"Bambu Lab A1 0.4 nozzle","process":"0.20mm Standard @BBL A1","filament":"Bambu PLA Basic @BBL A1"}'
+```
+
+**Reuse a model.** Send JSON with `"model": { "id": "mdl_..." }` to slice the same file with other settings.
+
+**Link a file.** Send JSON with `"model": { "source_url": "https://..." }`. The slice waits in `awaiting_model` while we download it. The URL and every redirect (at most 5) must be HTTPS and public. Add `"filename"` inside `model` when the path doesn't end in `.stl` or `.3mf`. The download may take 2 minutes. If it fails, the slice fails with `download_failed`.
+
+A model is kept while any slice using it is unfinished, then for 1 day. `GET /v1/models/{id}` shows `expires_at`. `DELETE /v1/models/{id}` removes the file now and returns [`model_in_use`](/errors#model_in_use) while a slice needs it.
+
+## Settings
+
+| Field | Required | Notes |
+|---|---|---|
+| `model` | JSON requests | `{ "id" }` or `{ "source_url", "filename"? }`. Leave it out for an upload. |
+| `slicer` | yes | `bambu-studio`, `creality-print`, `elegoo-slicer` or `prusa-slicer` |
+| `printer`, `process`, `filament` | yes | A preset name from the [catalogue](/catalogue), or `{ "preset_id": "pst_..." }` for a [partner preset](/presets) |
+| `plate_type` | if the printer has plate types | A value from the catalogue for that printer |
+| `engine_release` | no | Defaults to the newest release your org allows. See [Slicer versions](/slicer-versions). |
+| `supports` | no | `enabled`, `type`, `build_plate_only`. Omitted fields keep the preset's value. |
+| `overrides` | no | Setting keys of the engine release, as strings. Unknown keys are rejected. |
+| `model_settings` | no | 3MF only. See below. |
+| `callback_url` | no | Defaults to the org's webhook URL. HTTPS and public addresses only. |
+| `metadata` | no | Returned unchanged in results and callbacks. Up to 4 KB. |
+
+## 3MF settings
+
+A 3MF file carries its own process settings. `model_settings` picks which ones count.
+
+| Value | Result |
+|---|---|
+| `preset` | The process preset from your request. Default. |
+| `model` | The 3MF's settings laid over the process preset. |
+| `both` | Two paired slices. Each names the other in `paired_slice`. |
+
+Printer and filament always come from the request. The default is an org setting in the console. The slice reports `settings_source` as `preset` or `model`.
+
+## Idempotency
+
+Send an `Idempotency-Key` header. Repeating a key returns the same slice. The same key with a different body returns [`idempotency_conflict`](/errors#idempotency_conflict). For an upload, the file's bytes must match too.
+
+## The slice object
+
+`status` is `awaiting_model`, `queued`, `processing`, `succeeded` or `failed`. A request whose model and settings were sliced before answers `202` with `succeeded` and the result. The callback is still sent.
+
+```json
+{
+  "id": "job_01936f...",
+  "status": "succeeded",
+  "model": { "id": "mdl_01936f...", "filename": "bracket.stl", "bytes": 1843200 },
+  "engine": { "release": "bambu-studio@02.09.01.70+02.09.00.74", "slicer": "bambu-studio", "version": "02.09.01.70", "profiles": "02.09.00.74" },
+  "preset": { "printer": "Bambu Lab A1 0.4 nozzle", "process": "0.20mm Standard @BBL A1", "filament": "Bambu PLA Basic @BBL A1", "plate": "Textured PEI Plate" },
+  "result": {
+    "print_time_s": 1208,
+    "model_time_s": 1208,
+    "silent_time_s": null,
+    "filament_g": 7.92,
+    "filament_mm": 2655,
+    "support": { "enabled": false, "type": "tree", "build_plate_only": false, "filament_g": 0, "print_time_s": 0 },
+    "plates": [{ "index": 1, "print_time_s": 1208, "filament_g": 7.92, "filament_mm": 2655, "support_filament_g": 0 }]
+  },
+  "price": null,
+  "metadata": { "order_id": "1042" },
+  "created_at": "2026-12-03T10:00:02Z",
+  "finished_at": "2026-12-03T10:00:04Z"
+}
+```
+
+- `print_time_s` is the total time, heating included. Quote from this.
+- `model_time_s` leaves out heating and purging. Only Bambu Studio reports it.
+- `silent_time_s` is the time in silent mode. Only PrusaSlicer reports it, for printers with that mode.
+- `price` is set when [pricing](/pricing) is on, otherwise `null`.
+- On `failed`, `result` is `null` and `error` holds `code` and `message`. See [failure codes](/errors#failure-codes).
+
+`GET /v1/slices` lists slices newest first. Page with `?limit=` (default 50, max 200) and `?cursor=` set to the previous page's `next_cursor`.
