@@ -3,44 +3,84 @@
 @import 'fumadocs-ui/css/preset.css';
 @import 'fumadocs-openapi/css/preset.css';
 
-/* Brand: ink #121314, paper #F1F1ED, white #FAFAF7, teal #97D9C2 (the one accent). */
+/* Same palette as the dashboard (superslice-dashboard/src/index.css):
+   ink frames, paper page, white panels, one teal accent, square corners. */
 @theme {
   --font-sans: var(--font-host), ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
   --color-fd-background: #f1f1ed;
   --color-fd-foreground: #121314;
-  --color-fd-muted: #e8e8e2;
-  --color-fd-muted-foreground: #55574f;
+  --color-fd-muted: #f6f6f2;
+  --color-fd-muted-foreground: #55585b;
   --color-fd-popover: #fafaf7;
   --color-fd-popover-foreground: #121314;
   --color-fd-card: #fafaf7;
   --color-fd-card-foreground: #121314;
-  --color-fd-border: hsla(60, 6%, 8%, 14%);
+  --color-fd-border: #121314;
   --color-fd-primary: #121314;
   --color-fd-primary-foreground: #fafaf7;
-  --color-fd-secondary: #e8e8e2;
+  --color-fd-secondary: #fafaf7;
   --color-fd-secondary-foreground: #121314;
-  --color-fd-accent: #97d9c2;
+  --color-fd-accent: #f6f6f2;
   --color-fd-accent-foreground: #121314;
-  --color-fd-ring: #5fb99c;
+  --color-fd-ring: #121314;
 }
 
 .dark {
   --color-fd-background: #121314;
-  --color-fd-foreground: #f1f1ed;
-  --color-fd-muted: #1b1c1e;
-  --color-fd-muted-foreground: #a4a69e;
-  --color-fd-popover: #1b1c1e;
-  --color-fd-popover-foreground: #f1f1ed;
-  --color-fd-card: #17181a;
-  --color-fd-card-foreground: #f1f1ed;
-  --color-fd-border: hsla(60, 6%, 90%, 14%);
+  --color-fd-foreground: #ececE6;
+  --color-fd-muted: #222427;
+  --color-fd-muted-foreground: #a2a5a8;
+  --color-fd-popover: #1a1b1d;
+  --color-fd-popover-foreground: #ececE6;
+  --color-fd-card: #1a1b1d;
+  --color-fd-card-foreground: #ececE6;
+  --color-fd-border: #ececE6;
   --color-fd-primary: #97d9c2;
   --color-fd-primary-foreground: #121314;
-  --color-fd-secondary: #1b1c1e;
-  --color-fd-secondary-foreground: #f1f1ed;
-  --color-fd-accent: hsla(160, 40%, 70%, 18%);
-  --color-fd-accent-foreground: #f1f1ed;
-  --color-fd-ring: #97d9c2;
+  --color-fd-secondary: #1a1b1d;
+  --color-fd-secondary-foreground: #ececE6;
+  --color-fd-accent: #222427;
+  --color-fd-accent-foreground: #ececE6;
+  --color-fd-ring: #ececE6;
+}
+
+/* Lines inside content (table rows, code headers) stay light, like dashboard row separators. */
+.prose :where(td, th, tr, thead, tbody) {
+  border-color: #e2e2dc;
+}
+.dark .prose :where(td, th, tr, thead, tbody) {
+  border-color: #2b2d30;
+}
+
+/* Inline code: light frame, like dashboard mono chips. */
+.prose :not(pre) > code {
+  border-color: #c9c9c3;
+}
+.dark .prose :not(pre) > code {
+  border-color: #3c3f42;
+}
+
+/* The page outline sits over the stipple, so it gets the dashboard's paper veil. */
+#nd-toc {
+  background: color-mix(in srgb, var(--color-fd-background) 88%, transparent);
+}
+
+/* Stipple corners behind the page, as on every dashboard page but Home. */
+.page-dither {
+  position: fixed;
+  z-index: -1;
+  top: 0;
+  bottom: 0;
+  left: var(--fd-sidebar-width, 0px);
+  right: 0;
+  width: calc(100% - var(--fd-sidebar-width, 0px));
+  height: 100%;
+  pointer-events: none;
 }
 
 h1,
@@ -118,12 +158,23 @@ body {
   background-image: radial-gradient(circle at center, #97d9c2 1.5px, transparent 2.1px);
 }
 
-/* Active sidebar page: teal wash, ink text on paper, teal text on ink. */
+/* Active sidebar page: teal fill with an ink frame, dark text in both themes (dashboard .nav-item). */
+#nd-sidebar a[data-active] {
+  border: 1px solid transparent;
+}
 #nd-sidebar a[data-active='true'] {
-  background: color-mix(in srgb, #97d9c2 45%, transparent);
+  background: #97d9c2;
+  border-color: var(--color-fd-foreground);
   color: #121314;
 }
-.dark #nd-sidebar a[data-active='true'] {
-  background: color-mix(in srgb, #97d9c2 16%, transparent);
-  color: #97d9c2;
+#nd-sidebar a[data-active='false']:hover {
+  background: var(--color-fd-background);
+}
+
+/* Cards: white panel in an ink frame, paper on hover. */
+#nd-page a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > a) {
+  background: var(--color-fd-card);
+}
+#nd-page a[data-card]:not(:is(h1, h2, h3, h4, h5, h6) > a):hover {
+  background: var(--color-fd-background);
 }

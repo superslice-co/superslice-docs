@@ -2,6 +2,7 @@ import { DocsLayout } from 'fumadocs-ui/layouts/docs';
 import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
 import { notFound } from 'next/navigation';
 import { OpenAPIPage } from '@/components/api-page';
+import { DitherField } from '@/components/dither-field';
 import { getMDXComponents } from '@/components/mdx';
 import { openapi } from '@/lib/openapi';
 import { source } from '@/lib/source';
@@ -31,6 +32,7 @@ export default async function Page({ params }: Props) {
       }}
       links={[{ text: 'App', url: 'https://app.superslice.co', external: true }]}
     >
+      <DitherField />
       <DocsPage toc={page.data.toc} full={page.data.full}>
         <DocsTitle>{page.data.title}</DocsTitle>
         <DocsDescription>{page.data.description}</DocsDescription>
