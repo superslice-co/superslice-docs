@@ -5,6 +5,7 @@ import { CallbackDelivery } from '@/components/diagrams/callback-delivery';
 import { PresetFallback } from '@/components/diagrams/preset-fallback';
 import { QuickstartFlow } from '@/components/diagrams/quickstart-flow';
 import { SliceStatus } from '@/components/diagrams/slice-status';
+import { ApiOperation } from '@/components/api-operation';
 import { AgentPrompt, Hero, MoreResources, StartBuilding } from '@/components/home';
 import { Pre } from '@/components/page-parts';
 
@@ -19,6 +20,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     pre: Pre,
     table: (props) => <div className="table-wrap"><table {...props} /></div>,
     AgentPrompt,
+    ApiOperation,
     CallbackDelivery,
     Hero,
     MoreResources,

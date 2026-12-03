@@ -2,12 +2,10 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { findNeighbour } from 'fumadocs-core/page-tree';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { OpenAPIPage } from '@/components/api-page';
 import { getMDXComponents } from '@/components/mdx';
 import { CopyPage, Toc } from '@/components/page-parts';
 import { Shell } from '@/components/shell';
 import { tabFor, tabsOf } from '@/lib/nav';
-import { openapi } from '@/lib/openapi';
 import { source } from '@/lib/source';
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -17,15 +15,14 @@ export default async function Page({ params }: Props) {
   if (!page) notFound();
   const tree = source.getPageTree();
   const MDX = page.data.body;
-  const isApi = Boolean(page.data._openapi);
+  const isApi = tabFor(page.url) === 'api';
   const home = page.url === '/';
-  const preloaded = isApi ? await openapi.preloadOpenAPIPage(page) : {};
   const markdown = isApi ? '' : await page.data.getText('processed');
   const { previous, next } = findNeighbour(tree, page.url);
 
   return (
     <Shell tabs={tabsOf(tree)} active={tabFor(page.url)} url={page.url}>
-      <div className={home ? 'page page-home' : 'page'}>
+      <div className={home ? 'page page-home' : page.data.full ? 'page page-full' : 'page'}>
         <article className="article">
           {!home && (
             <header className="page-head">
@@ -37,7 +34,7 @@ export default async function Page({ params }: Props) {
             </header>
           )}
           <div className="prose">
-            <MDX components={getMDXComponents({ OpenAPIPage: (props) => <OpenAPIPage {...props} {...preloaded} /> })} />
+            <MDX components={getMDXComponents()} />
           </div>
           <nav className="pager" aria-label="Previous and next page">
             {previous ? <Link href={previous.url} className="pager-link"><span className="pager-dir"><ChevronLeft size={14} aria-hidden="true" />Previous</span><span className="pager-title">{previous.name}</span></Link> : <span />}

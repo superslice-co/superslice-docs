@@ -8,7 +8,7 @@ export const llmsOutput = llms(source, {
   section: () => false,
   renderUrl: (item) => item.url,
   renderPage: async (page) => {
-    const body = page.data._openapi ? '' : (await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '');
+    const body = page.url.startsWith('/api/') ? '' : (await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '');
     return `# ${page.data.title}\n\n${page.data.description ? `${page.data.description}\n\n` : ''}${body}`.trim();
   },
 });
@@ -20,6 +20,6 @@ const urls = (nodes: Node[]): string[] =>
 export async function fullText(): Promise<string> {
   const pages = urls(source.getPageTree().children)
     .map((url) => source.getPage(url === '/' ? [] : url.slice(1).split('/')))
-    .filter((p) => p && !p.data._openapi);
+    .filter((p) => p && !p.url.startsWith('/api/'));
   return (await Promise.all(pages.map((p) => llmsOutput.page(p!)))).join('\n\n');
 }

@@ -1,5 +1,4 @@
 import type { Folder, Node, Root } from 'fumadocs-core/page-tree';
-import { source } from './source';
 
 /** Plain, serialisable sidebar entries: what the client shell renders. */
 export type NavEntry =
@@ -10,14 +9,11 @@ export type NavEntry =
 export type Tab = { id: 'guides' | 'api'; label: string; url: string; entries: NavEntry[] };
 
 const text = (n: unknown) => (typeof n === 'string' ? n : '');
-// The OpenAPI plugin names its pages with a badge element, so pages fall back to their title.
-const pageName = (n: { name: unknown; url: string }) =>
-  text(n.name) || String(source.getPage(n.url === '/' ? [] : n.url.slice(1).split('/'))?.data.title ?? n.url);
 
 const toEntries = (nodes: Node[]): NavEntry[] =>
   nodes.map((n): NavEntry =>
     n.type === 'separator' ? { type: 'label', name: text(n.name) }
-    : n.type === 'page' ? { type: 'page', name: pageName(n), url: n.url }
+    : n.type === 'page' ? { type: 'page', name: text(n.name), url: n.url }
     : { type: 'folder', name: text(n.name), children: toEntries(n.children) },
   );
 

@@ -123,7 +123,7 @@ function Item({ name, href, current }: { name: string; href: string; current: bo
   const op = /^(GET|POST|PUT|PATCH|DELETE) (\S+)$/.exec(name);
   return (
     <Link href={href} className="nav-item" aria-current={current ? 'page' : undefined}>
-      {op ? <><span className={`verb verb-${op[1].toLowerCase()}`}>{op[1]}</span><code className="nav-path">{op[2].replace(/^\/v1/, '')}</code></> : <span>{name}</span>}
+      {op ? <><span className={`verb verb-${op[1].toLowerCase()}`}>{op[1]}</span><code className="nav-path">{op[2].replace(/^\/v1/, '').split('/').slice(1).map((part, i) => <span key={i}>/{part}<wbr /></span>)}</code></> : <span>{name}</span>}
     </Link>
   );
 }
