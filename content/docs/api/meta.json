@@ -1,0 +1,25 @@
+{
+  "title": "API reference",
+  "pages": [
+    "get-models-id",
+    "delete-models-id",
+    "get-slices",
+    "post-slices",
+    "get-slices-id",
+    "get-presets",
+    "post-presets",
+    "get-presets-id",
+    "patch-presets-id",
+    "delete-presets-id",
+    "get-pricing",
+    "delete-pricing",
+    "put-pricing",
+    "get-slicers",
+    "put-slicers-slicer",
+    "get-engines",
+    "get-engines-release-printers",
+    "get-engines-release-processes",
+    "get-engines-release-filaments",
+    "get-engines-release-plate-types"
+  ]
+}
