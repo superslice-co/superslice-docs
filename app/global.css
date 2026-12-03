@@ -217,6 +217,10 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .prose strong { font-weight: 650; }
 .prose :not(pre) > code { font-size: 0.86em; border: 1px solid var(--line-strong); background: var(--white); padding: 1px 5px; overflow-wrap: anywhere; }
 .prose a code { border-color: currentColor; }
+/* A link that is only code: the box carries the link mark, so no underline runs through its border. */
+.prose a:not([class]):has(> code:only-child) { text-decoration: none; }
+.prose a:not([class]) > code:only-child { border-bottom: 2px solid var(--teal-deep); }
+.prose td code { white-space: nowrap; overflow-wrap: normal; }
 .prose hr { border: 0; border-top: 1px dotted var(--ink); margin: 32px 0; }
 .prose blockquote { margin: 0 0 16px; padding: 10px 14px; border: 1px solid var(--ink); border-left-width: 4px; background: var(--white); }
 .prose blockquote > :last-child { margin-bottom: 0; }
