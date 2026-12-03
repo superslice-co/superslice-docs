@@ -9,17 +9,16 @@ export const INK = '#121314';
 export function Frame({ title, viewBox, children, caption }: Props) {
   const id = `dg-${title.replace(/\W+/g, '-').toLowerCase()}`;
   return (
-    <figure className="dg not-prose my-8">
+    <figure className="dg">
       <svg
         viewBox={viewBox}
         role="img"
         aria-labelledby={id}
-        className="block h-auto w-full max-w-[460px]"
         fill="none"
         stroke="currentColor"
         strokeWidth={1.5}
         strokeLinecap="square"
-        fontFamily="var(--font-mono, ui-monospace, monospace)"
+        fontFamily="var(--mono)"
         fontSize={13}
       >
         <title id={id}>{title}</title>
@@ -30,7 +29,7 @@ export function Frame({ title, viewBox, children, caption }: Props) {
         </defs>
         {children}
       </svg>
-      <figcaption className="mt-3 max-w-[460px] text-sm text-fd-muted-foreground">{caption}</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }

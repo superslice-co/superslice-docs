@@ -1,14 +1,17 @@
 {
   "title": "Superslice",
   "pages": [
+    "---Get started---",
     "index",
     "quickstart",
+    "---Guides---",
     "slices",
     "catalogue",
     "presets",
     "pricing",
     "slicer-versions",
     "callbacks",
+    "---Reference---",
     "errors",
     "limits",
     "roles",

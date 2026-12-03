@@ -1,24 +1,21 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-// Same stipple as the dashboard (superslice-dashboard/src/components/DitherField.tsx):
-// right-edge blobs only, so dots never sit under page text. Soft blobs of density drawn as dots through a 4x4 Bayer matrix. Static, redrawn on resize.
-const BLOBS = [
-  { x: 1, y: 0.05, r: 0.16, strength: 0.4 },
-  { x: 1, y: 0.55, r: 0.12, strength: 0.3 },
-  { x: 1, y: 1, r: 0.18, strength: 0.4 },
-];
+// Ported from the dashboard (superslice-dashboard/src/components/DitherField.tsx):
+// soft blobs of density drawn as dots through a 4x4 Bayer matrix. Static, redrawn on resize.
+export type Blob = { x: number; y: number; r: number; strength: number };
 const BAYER4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map((v) => (v + 0.5) / 16);
-const SCALE = 3;
+const rgb = (hex: string) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
 
-export function DitherField() {
+export function DitherField({ blobs, scale = 3, color = '#5fae93', className }: { blobs: Blob[]; scale?: number; color?: string; className?: string }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
+    const ink = rgb(color);
     const render = () => {
-      const w = Math.ceil(canvas.clientWidth / SCALE);
-      const h = Math.ceil(canvas.clientHeight / SCALE);
+      const w = Math.ceil(canvas.clientWidth / scale);
+      const h = Math.ceil(canvas.clientHeight / scale);
       const ctx = canvas.getContext('2d');
       if (!w || !h || !ctx) return;
       canvas.width = w;
@@ -27,15 +24,12 @@ export function DitherField() {
       for (let y = 0; y < h; y++) {
         for (let x = 0; x < w; x++) {
           let density = 0;
-          for (const b of BLOBS) {
+          for (const b of blobs) {
             const dx = x / w - b.x;
             const dy = (y / h - b.y) * (h / w);
             density += b.strength * Math.exp(-(dx * dx + dy * dy) / (b.r * b.r));
           }
-          if (Math.min(density, 0.92) > BAYER4[(y & 3) * 4 + (x & 3)] + 0.04) {
-            const k = (y * w + x) * 4;
-            image.data.set([0x5f, 0xae, 0x93, 255], k);
-          }
+          if (Math.min(density, 0.92) > BAYER4[(y & 3) * 4 + (x & 3)] + 0.04) image.data.set([...ink, 255], (y * w + x) * 4);
         }
       }
       ctx.putImageData(image, 0, 0);
@@ -44,6 +38,6 @@ export function DitherField() {
     const ro = new ResizeObserver(render);
     ro.observe(canvas);
     return () => ro.disconnect();
-  }, []);
-  return <canvas ref={ref} aria-hidden="true" className="page-dither" style={{ imageRendering: 'pixelated' }} />;
+  }, [blobs, scale, color]);
+  return <canvas ref={ref} aria-hidden="true" className={className} style={{ imageRendering: 'pixelated' }} />;
 }

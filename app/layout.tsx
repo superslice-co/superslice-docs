@@ -1,10 +1,12 @@
 import './global.css';
-import { RootProvider } from 'fumadocs-ui/provider/next';
-import { Host_Grotesk } from 'next/font/google';
+import { Geist_Mono, Host_Grotesk, VT323 } from 'next/font/google';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { THEME_SCRIPT } from '@/lib/theme';
 
 const host = Host_Grotesk({ subsets: ['latin'], variable: '--font-host' });
+const mono = Geist_Mono({ subsets: ['latin'], variable: '--font-mono' });
+const pixel = VT323({ subsets: ['latin'], weight: '400', variable: '--font-pixel' });
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://docs.superslice.co'),
@@ -14,10 +16,11 @@ export const metadata: Metadata = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={host.variable} suppressHydrationWarning>
-      <body className="flex min-h-screen flex-col">
-        <RootProvider search={{ options: { type: "static" } }}>{children}</RootProvider>
-      </body>
+    <html lang="en" className={`${host.variable} ${mono.variable} ${pixel.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

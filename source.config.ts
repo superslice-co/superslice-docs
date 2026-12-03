@@ -5,4 +5,12 @@ export const docs = defineDocs({
   docs: { postprocess: { includeProcessedMarkdown: true } },
 });
 
-export default defineConfig();
+// Code always sits on ink, so one dark theme; the language goes on <pre> for the block's label.
+export default defineConfig({
+  mdxOptions: {
+    rehypeCodeOptions: {
+      themes: { light: 'github-dark', dark: 'github-dark' },
+      transformers: [{ pre(node) { node.properties['data-language'] = this.options.lang; } }],
+    },
+  },
+});

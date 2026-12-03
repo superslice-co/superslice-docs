@@ -1,11 +1,31 @@
-import defaultMdxComponents from 'fumadocs-ui/mdx';
+import Link from 'next/link';
+import type { ComponentProps } from 'react';
 import type { MDXComponents } from 'mdx/types';
 import { CallbackDelivery } from '@/components/diagrams/callback-delivery';
 import { PresetFallback } from '@/components/diagrams/preset-fallback';
 import { QuickstartFlow } from '@/components/diagrams/quickstart-flow';
 import { SliceStatus } from '@/components/diagrams/slice-status';
-import { PrintBand } from '@/components/print-band';
+import { AgentPrompt, Hero, MoreResources, StartBuilding } from '@/components/home';
+import { Pre } from '@/components/page-parts';
+
+// Internal links stay client-side; tables scroll inside their own box on narrow screens.
+function A({ href = '', ...props }: ComponentProps<'a'>) {
+  return href.startsWith('/') || href.startsWith('#') ? <Link href={href} {...props} /> : <a href={href} {...props} />;
+}
 
 export function getMDXComponents(components?: MDXComponents): MDXComponents {
-  return { ...defaultMdxComponents, CallbackDelivery, PresetFallback, PrintBand, QuickstartFlow, SliceStatus, ...components };
+  return {
+    a: A,
+    pre: Pre,
+    table: (props) => <div className="table-wrap"><table {...props} /></div>,
+    AgentPrompt,
+    CallbackDelivery,
+    Hero,
+    MoreResources,
+    PresetFallback,
+    QuickstartFlow,
+    SliceStatus,
+    StartBuilding,
+    ...components,
+  };
 }

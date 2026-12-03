@@ -1,9 +1,12 @@
-import { DocsLayout } from 'fumadocs-ui/layouts/docs';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/page';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import { findNeighbour } from 'fumadocs-core/page-tree';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { OpenAPIPage } from '@/components/api-page';
-import { DitherField } from '@/components/dither-field';
 import { getMDXComponents } from '@/components/mdx';
+import { CopyPage, Toc } from '@/components/page-parts';
+import { Shell } from '@/components/shell';
+import { tabFor, tabsOf } from '@/lib/nav';
 import { openapi } from '@/lib/openapi';
 import { source } from '@/lib/source';
 
@@ -12,35 +15,38 @@ type Props = { params: Promise<{ slug?: string[] }> };
 export default async function Page({ params }: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
+  const tree = source.getPageTree();
   const MDX = page.data.body;
-  const preloaded = page.data._openapi ? await openapi.preloadOpenAPIPage(page) : {};
+  const isApi = Boolean(page.data._openapi);
+  const home = page.url === '/';
+  const preloaded = isApi ? await openapi.preloadOpenAPIPage(page) : {};
+  const markdown = isApi ? '' : await page.data.getText('processed');
+  const { previous, next } = findNeighbour(tree, page.url);
 
   return (
-    <DocsLayout
-      tree={source.getPageTree()}
-      nav={{
-        title: (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/superslice-horizontal-black.svg" alt="Superslice" height={20} className="h-5 w-auto dark:hidden" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/brand/superslice-horizontal-white.svg" alt="Superslice" height={20} className="hidden h-5 w-auto dark:block" />
-            <span className="font-mono text-xs text-fd-muted-foreground">docs</span>
-          </>
-        ),
-        url: '/',
-      }}
-      links={[{ text: 'App', url: 'https://app.superslice.co', external: true }]}
-    >
-      <DitherField />
-      <DocsPage toc={page.data.toc} full={page.data.full}>
-        <DocsTitle>{page.data.title}</DocsTitle>
-        <DocsDescription>{page.data.description}</DocsDescription>
-        <DocsBody>
-          <MDX components={getMDXComponents({ OpenAPIPage: (props) => <OpenAPIPage {...props} {...preloaded} /> })} />
-        </DocsBody>
-      </DocsPage>
-    </DocsLayout>
+    <Shell tabs={tabsOf(tree)} active={tabFor(page.url)} url={page.url}>
+      <div className={home ? 'page page-home' : 'page'}>
+        <article className="article">
+          {!home && (
+            <header className="page-head">
+              <div>
+                <h1>{page.data.title}</h1>
+                {page.data.description && <p className="lede">{page.data.description}</p>}
+              </div>
+              {markdown && <CopyPage markdown={`# ${page.data.title}\n\n${markdown}`} />}
+            </header>
+          )}
+          <div className="prose">
+            <MDX components={getMDXComponents({ OpenAPIPage: (props) => <OpenAPIPage {...props} {...preloaded} /> })} />
+          </div>
+          <nav className="pager" aria-label="Previous and next page">
+            {previous ? <Link href={previous.url} className="pager-link"><span className="pager-dir"><ChevronLeft size={14} aria-hidden="true" />Previous</span><span className="pager-title">{previous.name}</span></Link> : <span />}
+            {next && <Link href={next.url} className="pager-link pager-next"><span className="pager-dir">Next<ChevronRight size={14} aria-hidden="true" /></span><span className="pager-title">{next.name}</span></Link>}
+          </nav>
+        </article>
+        {!home && !page.data.full && <aside className="toc-col"><Toc items={page.data.toc} /></aside>}
+      </div>
+    </Shell>
   );
 }
 
@@ -51,5 +57,5 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
-  return { title: page.data.title, description: page.data.description };
+  return { title: page.url === '/' ? { absolute: 'Superslice docs' } : page.data.title, description: page.data.description };
 }
