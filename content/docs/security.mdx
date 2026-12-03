@@ -38,7 +38,7 @@ Keys act for the organisation, not for a person. When someone leaves, their keys
 
 ## Check that a callback came from us
 
-Anyone who learns your callback URL can post to it. Every real callback carries a `Superslice-Signature` header signed with your org's signing secret. Check it before you trust the body. [Callbacks](/callbacks#verify-the-signature) shows how, and [superslice-examples](https://github.com/superslice-co/superslice-examples) has receivers for Node.js, Python, PHP and Go.
+Anyone who learns your callback URL can post to it. Every real callback carries a `Superslice-Signature` header signed with your org's signing secret. Check it before you trust the body. [Callbacks](/callbacks#verify-the-signature) shows how, and every SDK has a `verify` that does it for you.
 
 Callback URLs must be HTTPS and resolve to a public address.
 
