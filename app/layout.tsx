@@ -10,9 +10,9 @@ const pixel = VT323({ subsets: ['latin'], weight: '400', variable: '--font-pixel
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://docs.superslice.co'),
-  title: { default: 'Superslice docs', template: '%s · Superslice docs' },
-  description: 'Slice 3D models with the real desktop slicer engines over an API.',
-  openGraph: { siteName: 'Superslice docs', images: [{ url: '/og.png', width: 1200, height: 630 }] },
+  title: { default: 'Superslice Docs', template: '%s · Superslice Docs' },
+  description: 'Superslice docs: slice 3D models in the real desktop slicer engines over an API and get print time, filament use and a price for every customer quote.',
+  openGraph: { siteName: 'Superslice Docs', images: [{ url: '/og.png', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', images: ['/og.png'] },
 };
 

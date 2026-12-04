@@ -1,6 +1,6 @@
 ---
 title: Callbacks
-description: Events Superslice sends to your server, and how to verify them.
+description: The events Superslice sends to your server when a slice finishes, how to verify each callback's signature, and how failed deliveries are retried.
 ---
 
 When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without one, it uses the webhook URL set in the console. With neither, nothing is sent. Poll `GET /v1/slices/{id}` instead.

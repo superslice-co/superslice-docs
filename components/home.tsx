@@ -64,7 +64,7 @@ export function Hero() {
       <DitherField blobs={HERO_FIELD} color="#5fae93" className="hero-dither" />
       <div className="hero-copy">
         <h1>Build with the Superslice API</h1>
-        <p>Slice 3D models on the real Bambu Studio, Creality Print, ElegooSlicer and PrusaSlicer engines. Get print time, filament use and a price back.</p>
+        <p>Send a model and get print time, filament use and a price from the real Bambu Studio, PrusaSlicer, Creality Print or ElegooSlicer engine.</p>
         <div className="hero-actions">
           <Link href="/quickstart" className="btn">Get started</Link>
           <a href="https://app.superslice.co/keys" className="hero-link">Create API key</a>

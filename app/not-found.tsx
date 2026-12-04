@@ -3,7 +3,7 @@ import { Shell } from '@/components/shell';
 import { tabsOf } from '@/lib/nav';
 import { source } from '@/lib/source';
 
-export const metadata = { title: 'Page not found' };
+export const metadata = { title: 'Page not found', robots: { index: false } };
 
 export default function NotFound() {
   return (

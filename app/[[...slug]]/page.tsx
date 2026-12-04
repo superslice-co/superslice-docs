@@ -56,5 +56,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const page = source.getPage((await params).slug);
   if (!page) notFound();
-  return { title: page.url === '/' ? { absolute: 'Superslice docs' } : page.data.title, description: page.data.description };
+  return {
+    title: page.url === '/' ? { absolute: 'Superslice Docs' } : page.data.title,
+    description: page.data.description,
+    alternates: { canonical: page.url },
+  };
 }
