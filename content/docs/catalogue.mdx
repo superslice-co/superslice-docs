@@ -1,14 +1,14 @@
 ---
 title: Catalogue
-description: Every printer, process, filament and plate type each slicer engine release knows, and how to look up the exact names to use in a slice request.
+description: Every printer, process, filament and plate type each slicer engine release knows, how to look up the exact names for a slice request, and a request builder that fills them in.
 ---
 
-Look names up here, then use them verbatim in [`POST /v1/slices`](/slices). These calls need the `catalogue:read` scope.
+Look names up here, then use them verbatim in [`POST /v1/slices`](/slices). These endpoints need no API key and answer from any origin, so a browser page can call them directly. Answers are cached for 5 minutes, and requests without a key are rate limited per client address. A key, if you send one, must be valid and have the `catalogue:read` scope.
 
 | Endpoint | Returns |
 |---|---|
-| `GET /v1/engines` | Engine releases with status, release date and retirement date |
-| `GET /v1/engines/{release}/printers` | Printer presets |
+| `GET /v1/engines` | Engine releases, newest first per slicer, with status, release dates, retirement date and the vendor's notes. Add `?status=all` to include retired releases. |
+| `GET /v1/engines/{release}/printers` | Printer presets, with each printer's plate types and default process and filament |
 | `GET /v1/engines/{release}/processes?printer=...` | Process presets for a printer |
 | `GET /v1/engines/{release}/filaments?printer=...` | Filament presets for a printer |
 | `GET /v1/engines/{release}/plate-types?printer=...` | Plate types for a printer |
@@ -16,8 +16,15 @@ Look names up here, then use them verbatim in [`POST /v1/slices`](/slices). Thes
 The `printer` parameter is required on processes, filaments and plate types.
 
 ```bash
-curl "https://api.superslice.co/v1/engines/bambu-studio@02.09.01.70+02.09.00.74/processes?printer=Bambu%20Lab%20A1%200.4%20nozzle" \
-  -H "Authorization: Bearer $SUPERSLICE_API_KEY"
+curl "https://api.superslice.co/v1/engines/bambu-studio@02.09.02.62+02.09.00.89/processes?printer=Bambu%20Lab%20A1%200.4%20nozzle"
 ```
 
-A printer marked `unsupported` can't be sliced and returns [`unsupported_feature`](/errors#unsupported_feature).
+A printer marked `unsupported` can't be sliced and returns [`unsupported_feature`](/errors#unsupported_feature). [Supported printers](/printers) lists every printer on each slicer's newest release.
+
+## Build a request
+
+Pick a release and a printer. The process, filament and plate type lists come from the endpoints above, and the request uses their exact names.
+
+<EnginePicker />
+
+Which releases your org may name depends on its [slicer versions](/slicer-versions) settings.

@@ -24,9 +24,9 @@ We show the full key once, when you create it. After that the console shows only
 |---|---|
 | `slices:write` | Create slices, delete models, upload and change presets, set pricing rules and slicer versions |
 | `slices:read` | Read slices, models, presets, pricing rules and slicer versions |
-| `catalogue:read` | List engines and their printers, processes, filaments and plate types |
+| `catalogue:read` | List engines and their printers, processes, filaments and plate types. These also answer without a key. |
 
-New keys get all three. A storefront that only quotes needs `slices:write` and `slices:read`. A script that keeps your settings list fresh needs only `catalogue:read`. Each endpoint in the [API reference](/api/post-slices) names its scope. A key without it gets [`forbidden`](/errors#forbidden).
+New keys get all three. A storefront that only quotes needs `slices:write` and `slices:read`. A script that keeps your settings list fresh needs no key, or one with only `catalogue:read`. Each endpoint in the [API reference](/api/post-slices) names its scope. A key without it gets [`forbidden`](/errors#forbidden).
 
 ## Rotate and revoke
 

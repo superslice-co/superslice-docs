@@ -1,23 +1,105 @@
 ---
 title: Slicer versions
-description: "Choose which slicer engine releases your slices run on: follow the latest release, pin the versions you trust, or turn a slicer off entirely."
+description: "Choose which slicer versions and preset versions your slices run on: follow the latest, choose versions you trust, or turn a slicer off. Includes the versions available today and when they retire."
 ---
 
-Each org sets a mode per slicer.
+Each slicer runs in two versions at once. The **slicer version** is the desktop app's version, such as Bambu Studio `02.09.02.62`. The **preset version** is the vendor's set of printer, process and filament presets for it, such as `02.09.00.89`. Vendors update presets between app releases, so one slicer version can have several preset versions.
 
-| Mode | A request may name | A request that names none runs on |
+An engine release is one slicer version with one preset version. Its id joins the two: `bambu-studio@02.09.02.62+02.09.00.89`.
+
+## Supported versions
+
+These are the versions a request can use today. The table reads [`GET /v1/engines`](/api/get-engines), which needs no API key.
+
+<SupportedVersions />
+
+**Retiring** means a newer version exists and this one has a retirement date. It still works until then.
+
+## Choose a mode per slicer
+
+Set each slicer in the console under **Slicer versions**, or with [`PUT /v1/slicers/{slicer}`](/api/put-slicers-slicer).
+
+| Mode | In the console | Slices run on |
 |---|---|---|
-| `latest` (default) | The newest active release | The newest active release |
-| `pick` | Any of the releases you chose | The newest chosen release |
-| `off` | Nothing. Every request gets [`slicer_off`](/errors#slicer_off). | |
+| `latest` (default) | Latest | The newest release. Your slices move to each new version and preset version when it goes live. |
+| `pick` | Choose | Only the slicer versions you chose, each on its newest preset version or on one preset version you fixed. |
+| `off` | Off | Nothing. Every request for that slicer gets [`slicer_off`](/errors#slicer_off). |
 
-In `latest`, a new release changes your results. Use `pick` for stable results.
+At least one slicer stays on. Changes apply at once.
 
-| Endpoint | Notes |
+On `latest`, a new version can change print times and filament amounts. Use `pick` with fixed preset versions when your quotes must not move.
+
+### Follow the latest release
+
+```bash
+curl -X PUT https://api.superslice.co/v1/slicers/bambu-studio \
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"mode":"latest"}'
+```
+
+### Choose versions
+
+List each slicer version once, as `app_version`. Its `presets` is `latest` (the default) or one preset version to stay on.
+
+```bash
+curl -X PUT https://api.superslice.co/v1/slicers/bambu-studio \
+  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"mode":"pick","versions":[{"app_version":"02.09.02.62","presets":"latest"},{"app_version":"02.09.01.70","presets":"02.09.00.74"}]}'
+```
+
+The answer shows the release each choice runs on now:
+
+```json
+{
+  "slicer": "bambu-studio",
+  "mode": "pick",
+  "versions": [
+    { "app_version": "02.09.02.62", "presets": "latest", "engine_release": "bambu-studio@02.09.02.62+02.09.00.89" },
+    { "app_version": "02.09.01.70", "presets": "02.09.00.74", "engine_release": "bambu-studio@02.09.01.70+02.09.00.74" }
+  ],
+  "engine_releases": ["bambu-studio@02.09.02.62+02.09.00.89", "bambu-studio@02.09.01.70+02.09.00.74"],
+  "default_engine_release": "bambu-studio@02.09.02.62+02.09.00.89"
+}
+```
+
+A choice must name a slicer version and preset version that are active or retiring. Anything else returns [`engine_release_unavailable`](/errors#engine_release_unavailable). [`GET /v1/slicers`](/api/get-slicers) returns this object for every slicer.
+
+## How a request picks its release
+
+`engine_release` in [`POST /v1/slices`](/slices) takes one of three forms.
+
+| `engine_release` | Runs on |
 |---|---|
-| `GET /v1/slicers` | Per slicer: `mode`, `engine_releases` (allowed, newest first), `default_engine_release` |
-| `PUT /v1/slicers/{slicer}` | `{ "mode": "off" }`, `{ "mode": "latest" }`, or `{ "mode": "pick", "engine_releases": ["..."] }` |
+| A release id, such as `"bambu-studio@02.09.01.70+02.09.00.74"` | That release, if your org allows it |
+| A slicer version, such as `"02.09.01.70"` | The release your org allows for that version: its newest preset version, or the one you fixed |
+| Left out | `default_engine_release`: the newest release your org allows |
 
-`pick` takes `active` or `deprecated` releases of that slicer, from [`GET /v1/engines`](/catalogue). At least one slicer stays on. Changes apply at once. A slice with a [partner preset](/presets) that doesn't work on the default release falls back to an older one. A picked release that is retired drops out of the selection.
+On `latest`, your org allows only the newest release. Naming an older one returns [`engine_release_not_allowed`](/errors#engine_release_not_allowed), so choose it first.
 
-A request that names an unavailable release gets [`engine_release_unavailable`](/errors#engine_release_unavailable). One the org doesn't allow gets [`engine_release_not_allowed`](/errors#engine_release_not_allowed).
+A slice with a [partner preset](/presets) that isn't ready on the default release falls back to an older allowed release where it is. Naming `engine_release` turns the fallback off.
+
+Use the [catalogue](/catalogue) to build a request with real printer, process and filament names for any release.
+
+## Retirement
+
+A slicer version retires 3 months after a newer version of the same slicer comes out. Each slicer keeps at least its 3 newest versions, so a version among them doesn't retire, however old it is. Preset versions follow the same rule within their slicer version: 3 months after a newer preset version, keeping the 3 newest.
+
+From the day a newer version comes out, the old one shows as **Retiring** with its date in the table above and in [`GET /v1/engines`](/api/get-engines) as `status: "deprecated"` and `retires_at`. Owners and admins of orgs that chose it, or used it in the last 30 days, get one email.
+
+A retired release can't be named. A chosen version that retires drops out of your selection. If every version you chose has retired, requests that name no release get [`engine_release_unavailable`](/errors#engine_release_unavailable).
+
+## Automatic updates
+
+We add each new slicer version and preset version when the vendor publishes it, after it passes our accuracy cases. On `latest`, and for chosen versions on `latest` presets, slices move to it at once. Fixed preset versions stay where they are.
+
+Owners and admins of orgs whose slices move get an email with the vendor's notes. Each owner or admin can turn it off under **Slicer updates** in the console's notification settings. The [changelog](/changelog#slicer-and-preset-updates) lists every new version, preset version and retirement.
+
+## Errors
+
+| Code | When |
+|---|---|
+| [`slicer_off`](/errors#slicer_off) | The slicer is `off` for your org. |
+| [`engine_release_unavailable`](/errors#engine_release_unavailable) | The release or version doesn't exist or has retired, or none of the versions you chose is available. |
+| [`engine_release_not_allowed`](/errors#engine_release_not_allowed) | The release exists, but your org's mode for that slicer excludes it. |
