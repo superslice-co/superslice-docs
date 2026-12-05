@@ -3,7 +3,7 @@ title: Supported printers
 description: Every printer each slicer supports on its newest release, with its plate types and default process and filament, read live from the Superslice engine catalogue.
 ---
 
-Each slicer's newest release supports the printers below. Use the name in the **Printer** column as `printer` in a [slice request](/slices). Older releases may list fewer printers. Check one with [`GET /v1/engines/{release}/printers`](/api/get-engines-release-printers).
+Each table lists the printers on a slicer's newest version and presets. For `printer` in a [slice request](/slices), send the printer name followed by its nozzle, such as `Bambu Lab A1 0.4 nozzle`. Where the nozzle says **default**, send the printer name alone. An older version may list fewer printers. Check one with [`GET /v1/engines/{release}/printers`](/api/get-engines-release-printers).
 
 ## Bambu Studio [#bambu-studio]
 

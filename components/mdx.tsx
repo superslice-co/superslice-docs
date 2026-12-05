@@ -9,7 +9,7 @@ import { ApiOperation } from '@/components/api-operation';
 import { AgentPrompt, Hero, MoreResources, StartBuilding } from '@/components/home';
 import { Pre } from '@/components/page-parts';
 import { WhatsNew } from '@/components/whats-new';
-import { EngineChangelog, EnginePicker, SupportedPrinters, SupportedVersions } from '@/components/live-client';
+import { EnginePicker, SupportedPrinters, SupportedVersions } from '@/components/live-client';
 import { SNAPSHOT } from '@/lib/snapshot';
 import { Card, Cards, Outcome, Related, Steps } from '@/components/guide-parts';
 
@@ -23,11 +23,15 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     a: A,
     pre: Pre,
     table: (props) => <div className="table-wrap"><table {...props} /></div>,
+    // A cell that is only ✓ or ✕ (roles, limits) gets a colour and a spoken label.
+    td: ({ children, ...props }) =>
+      children === '✓' ? <td {...props} className="cell-yes"><span aria-label="Yes">✓</span></td>
+        : children === '✕' ? <td {...props} className="cell-no"><span aria-label="No">✕</span></td>
+        : <td {...props}>{children}</td>,
     AgentPrompt,
     ApiOperation,
     CallbackDelivery,
     // Live catalogue: rendered from the build-time snapshot, refreshed from the API in the browser.
-    EngineChangelog: () => <EngineChangelog engines={SNAPSHOT.engines} />,
     EnginePicker: () => <EnginePicker engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
     SupportedPrinters: ({ slicer }: { slicer: string }) => <SupportedPrinters slicer={slicer} engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
     SupportedVersions: () => <SupportedVersions engines={SNAPSHOT.engines} />,

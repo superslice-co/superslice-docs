@@ -189,9 +189,12 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .page-full { grid-template-columns: minmax(0, 1fr); max-width: 1240px; }
 .page-full .prose { max-width: none; }
 .article { min-width: 0; }
-.page-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
+.page-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 16px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid var(--ink); }
 .page-head h1 { font-size: 34px; letter-spacing: -0.04em; margin: 0 0 8px; }
-.lede { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; max-width: 62ch; }
+.lede { margin: 0; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.page-head > div:first-child { display: contents; }
+.page-head .lede { grid-column: 1 / -1; grid-row: 2; }
+.page-head > .copy-page { grid-column: 2; grid-row: 1; }
 .toc-col { position: relative; }
 .toc { position: sticky; top: calc(var(--top) + 40px); display: flex; flex-direction: column; font-size: 13.5px; }
 .toc-label { display: flex; align-items: center; gap: 6px; margin: 0 0 8px; font-weight: 600; }
@@ -201,6 +204,8 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 
 /* Prose: the Markdown body. */
 .prose { max-width: 72ch; }
+/* One width for everything in a guide page, so the title rule, feedback and pager line up with the text. */
+.page:not(.page-home):not(.page-full) .article { max-width: 72ch; }
 .page-home .prose { max-width: none; }
 .prose > :first-child { margin-top: 0; }
 .prose p, .prose ul, .prose ol { margin: 0 0 16px; }
@@ -216,7 +221,9 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .prose a:not([class]):hover { background: var(--teal); color: #121314; }
 .prose strong { font-weight: 650; }
 .prose :not(pre) > code { font-size: 0.86em; border: 1px solid var(--line-strong); background: var(--white); padding: 1px 5px; overflow-wrap: anywhere; }
-.prose a code { border-color: currentColor; }
+.prose a code { border-color: currentColor; white-space: nowrap; }
+/* Code that does wrap gets a whole box on each line, not two open halves. */
+.prose code { -webkit-box-decoration-break: clone; box-decoration-break: clone; overflow-wrap: anywhere; }
 /* A link that is only code: the box carries the link mark, so no underline runs through its border. */
 .prose a:not([class]):has(> code:only-child) { text-decoration: none; }
 .prose a:not([class]) > code:only-child { border-bottom: 2px solid var(--teal-deep); }
@@ -477,7 +484,8 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
   .sidebar { position: fixed; z-index: 15; top: var(--top); left: 0; width: min(320px, 100vw); transform: translateX(-100%); transition: transform 160ms; }
   .docs[data-menu] .sidebar { transform: none; box-shadow: 8px 0 0 var(--scrim); }
   .page { padding: 24px 16px 48px; }
-  .page-head { flex-direction: column; }
+  .page-head { grid-template-columns: minmax(0, 1fr); }
+  .page-head > .copy-page { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 12px; }
   .page-head h1 { font-size: 28px; }
 }
 @media (max-width: 600px) {
@@ -526,7 +534,20 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .live-meta { color: var(--muted); font-size: 14px; }
 .live-muted { color: var(--muted); font-size: 13px; }
 .prose code.live-muted { border-color: var(--line); }
-.live-notes { margin: 4px 0 8px; font-size: 14px; }
-.live-notes summary { cursor: pointer; color: var(--muted); }
-.live-notes p { white-space: pre-wrap; margin: 6px 0 0 !important; padding: 8px 10px; border-left: 2px solid var(--line-strong); }
 .prose .select-list { padding: 4px; margin: 0; }
+
+.live-retiring { border: 1px solid var(--line-strong); border-left: 3px solid #d97706; padding: 4px 16px; margin: 16px 0; }
+.live-preset + .live-preset { margin-top: 8px; }
+.ver-table { table-layout: fixed; width: 100%; }
+.ver-table td { vertical-align: top; }
+.ver-nowrap, .ver-preset-line { white-space: nowrap; }
+.live-link { font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.live-link:hover { color: inherit; }
+.printers-table { max-height: 520px; overflow: auto; }
+.printers-table thead th { position: sticky; top: 0; z-index: 1; background: var(--paper); box-shadow: inset 0 -1px 0 var(--ink); }
+.printers-table table { table-layout: fixed; width: 100%; }
+.nozzles { display: flex; flex-wrap: wrap; gap: 4px; }
+.printers-table td { vertical-align: top; }
+.prose td.cell-yes { color: var(--teal-deep); font-weight: 700; }
+.prose td.cell-no { color: var(--muted); }
+.prose tr.row-current td { background: color-mix(in srgb, var(--teal) 14%, transparent); }

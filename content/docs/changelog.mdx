@@ -1,24 +1,18 @@
 ---
 title: Changelog
-description: "Every change to the Superslice API, newest first: new slicer versions and preset versions as they go live, retirements, new endpoints, new fields and anything that changes how slices behave."
+description: "Every change to Superslice, newest first: new endpoints, new fields, the console and anything that changes how slices behave."
 ---
 
-Slicer and preset updates come straight from the [engine catalogue](/catalogue), so this page lists a new version as soon as it goes live. Changes to the API itself follow, by date.
-
-## Slicer and preset updates
-
-New slicer versions and preset versions, with the vendor's notes, and the releases that retired. How long each one stays is in [Slicer versions](/slicer-versions#retirement).
-
-<EngineChangelog />
+Changes to Superslice itself, newest first. New slicer and preset versions go live almost every day, so they are listed on [Slicer versions](/slicer-versions#supported-versions), with a link to each vendor's release notes.
 
 ## 5 December 2026
 
-Choose slicer versions and preset versions per slicer, and read the engine catalogue without an API key.
+API 1.1: choose slicer versions and preset versions per slicer, and read the engine catalogue without an API key.
 
 - [Slicer versions](/slicer-versions): `PUT /v1/slicers/{slicer}` with `pick` now takes `versions`, a list of slicer versions, each on `latest` presets or one fixed preset version. It replaces `engine_releases`.
 - `engine_release` in a slice request also takes a bare slicer version, such as `"02.09.02.62"`, and runs on the release your org allows for it.
 - [`GET /v1/engines`](/api/get-engines) and the printer, process, filament and plate type lists answer without a key, from any origin. `GET /v1/engines` adds `app_released_at` and the vendor's `notes`, and `?status=all` includes retired releases.
-- New slicer versions and preset versions go live on their own once they pass our accuracy cases. Old ones retire on the schedule in [Retirement](/slicer-versions#retirement).
+- New slicer versions and preset versions go live on their own once they pass our accuracy cases. Old ones retire on the schedule in [Retirement](/slicer-versions#retirement). [Supported versions](/slicer-versions#supported-versions) lists each one.
 - New pages: [Supported printers](/printers), and a request builder on the [catalogue](/catalogue#build-a-request) and in the [quickstart](/quickstart).
 
 ## 3 December 2026

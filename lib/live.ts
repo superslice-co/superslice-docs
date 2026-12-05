@@ -36,6 +36,15 @@ export const SLICER_NAMES: Record<string, string> = {
 };
 export const slicerName = (s: string) => SLICER_NAMES[s] ?? s;
 
+/** The vendor's own release notes for one slicer version, on GitHub. */
+export function releaseNotesUrl(slicer: string, version: string): string | null {
+  if (slicer === 'bambu-studio') return `https://github.com/bambulab/BambuStudio/releases/tag/v${version}`;
+  if (slicer === 'creality-print') return `https://github.com/CrealityOfficial/CrealityPrint/releases/tag/v${version.split('.').slice(0, 3).join('.')}`;
+  if (slicer === 'elegoo-slicer') return `https://github.com/elegooofficial/ElegooSlicer/releases/tag/v${version}`;
+  if (slicer === 'prusa-slicer') return `https://github.com/prusa3d/PrusaSlicer/releases/tag/version_${version}`;
+  return null;
+}
+
 export async function get<T>(path: string): Promise<T> {
   const res = await fetch(API + path);
   if (!res.ok) throw new Error(`GET ${path} answered ${res.status}`);
@@ -66,53 +75,20 @@ export function group(engines: Engine[]): SlicerGroup[] {
 export const usable = (engines: Engine[]) => engines.filter((e) => e.status !== 'retired');
 export const newestOf = (engines: Engine[], slicer: string) => engines.find((e) => e.slicer === slicer && e.status !== 'retired');
 
-export type Change = { kind: 'app' | 'presets' | 'retired'; engine: Engine };
-export type Day = { date: string; changes: Change[] };
-
-/**
- * The engine changelog, newest day first. A slicer app version's first release is "a new version"; its later releases
- * are "new presets". Retired releases appear on their retirement day. Deprecated ones are listed apart, by retirement date.
- */
-export function changelog(engines: Engine[]): { days: Day[]; retiring: Engine[] } {
-  const changes: { date: string; change: Change }[] = [];
-  for (const g of group(engines)) {
-    for (const v of g.versions) {
-      const first = v.releases.reduce((a, b) => ((b.released_at ?? '') < (a.released_at ?? '') ? b : a));
-      for (const e of v.releases) {
-        const kind = e === first ? 'app' : 'presets';
-        const at = kind === 'app' ? v.released : e.released_at;
-        if (at) changes.push({ date: at.slice(0, 10), change: { kind, engine: e } });
-        if (e.status === 'retired' && e.retires_at) changes.push({ date: e.retires_at.slice(0, 10), change: { kind: 'retired', engine: e } });
-      }
-    }
-  }
-  const days = new Map<string, Change[]>();
-  for (const { date, change } of changes.sort((a, b) => b.date.localeCompare(a.date))) {
-    days.set(date, [...(days.get(date) ?? []), change]);
-  }
-  const retiring = engines.filter((e) => e.status === 'deprecated').sort((a, b) => (a.retires_at ?? '9').localeCompare(b.retires_at ?? '9'));
-  return { days: [...days].map(([date, changes]) => ({ date, changes })), retiring };
-}
-
 /** "5 December 2026", the changelog's date style, the same on the server and in the browser. */
 export const longDate = (iso: string | null) =>
   iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }) : 'not set';
 
-export function changeText({ kind, engine: e }: Change): string {
-  const name = slicerName(e.slicer);
-  if (kind === 'app') return `${name} ${e.version} is available, with presets ${e.profiles}.`;
-  if (kind === 'presets') return `${name} ${e.version} has new presets, ${e.profiles}.`;
-  return `${name} ${e.version} with presets ${e.profiles} retired.`;
-}
 export const retiringText = (e: Engine) =>
   `${slicerName(e.slicer)} ${e.version} with presets ${e.profiles} retires ${e.retires_at ? `on ${longDate(e.retires_at)}` : 'once it is no longer one of the 3 newest'}.`;
 
 /** The settings of one sample slice request. */
-export type Sample = { slicer: string; release: string; printer: string; process: string; filament: string; plate: string | null };
+/** `release` is the engine_release to send: null leaves it out (newest version and presets), a slicer version keeps that version's newest presets, a release id fixes both. */
+export type Sample = { slicer: string; release: string | null; printer: string; process: string; filament: string; plate: string | null };
 
 export const sampleBody = (s: Sample) => ({
   slicer: s.slicer,
-  engine_release: s.release,
+  ...(s.release ? { engine_release: s.release } : {}),
   printer: s.printer,
   process: s.process,
   filament: s.filament,
@@ -137,5 +113,5 @@ export const defaultPrinter = (printers: Printer[]) => {
 export function sampleFor(engine: Engine, printers: Printer[]): Sample | null {
   const p = defaultPrinter(printers);
   if (!p?.default_process || !p.default_filament) return null;
-  return { slicer: engine.slicer, release: engine.id, printer: p.name, process: p.default_process, filament: p.default_filament, plate: p.plate_types?.[0] ?? null };
+  return { slicer: engine.slicer, release: null, printer: p.name, process: p.default_process, filament: p.default_filament, plate: p.plate_types?.[0] ?? null };
 }

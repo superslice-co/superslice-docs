@@ -7,14 +7,6 @@ Each slicer runs in two versions at once. The **slicer version** is the desktop 
 
 An engine release is one slicer version with one preset version. Its id joins the two: `bambu-studio@02.09.02.62+02.09.00.89`.
 
-## Supported versions
-
-These are the versions a request can use today. The table reads [`GET /v1/engines`](/api/get-engines), which needs no API key.
-
-<SupportedVersions />
-
-**Retiring** means a newer version exists and this one has a retirement date. It still works until then.
-
 ## Choose a mode per slicer
 
 Set each slicer in the console under **Slicer versions**, or with [`PUT /v1/slicers/{slicer}`](/api/put-slicers-slicer).
@@ -86,15 +78,23 @@ Use the [catalogue](/catalogue) to build a request with real printer, process an
 
 A slicer version retires 3 months after a newer version of the same slicer comes out. Each slicer keeps at least its 3 newest versions, so a version among them doesn't retire, however old it is. Preset versions follow the same rule within their slicer version: 3 months after a newer preset version, keeping the 3 newest.
 
-From the day a newer version comes out, the old one shows as **Retiring** with its date in the table above and in [`GET /v1/engines`](/api/get-engines) as `status: "deprecated"` and `retires_at`. Owners and admins of orgs that chose it, or used it in the last 30 days, get one email.
+Once a version is no longer one of the 3 newest, it shows as **Retiring** with its date in the table below and in [`GET /v1/engines`](/api/get-engines) as `status: "deprecated"` and `retires_at`. Owners and admins of orgs that chose it, or used it in the last 30 days, get one email.
 
 A retired release can't be named. A chosen version that retires drops out of your selection. If every version you chose has retired, requests that name no release get [`engine_release_unavailable`](/errors#engine_release_unavailable).
+
+## Supported versions
+
+These are the versions a request can use today, with the date each later preset version went live. Each version links to the vendor's own release notes. A new version shows here as soon as it goes live. The table reads [`GET /v1/engines`](/api/get-engines), which needs no API key.
+
+<SupportedVersions />
+
+**Retiring** means it is no longer one of the 3 newest and has a retirement date. It still works until then.
 
 ## Automatic updates
 
 We add each new slicer version and preset version when the vendor publishes it, after it passes our accuracy cases. On `latest`, and for chosen versions on `latest` presets, slices move to it at once. Fixed preset versions stay where they are.
 
-Owners and admins of orgs whose slices move get an email with the vendor's notes. Each owner or admin can turn it off under **Slicer updates** in the console's notification settings. The [changelog](/changelog#slicer-and-preset-updates) lists every new version, preset version and retirement.
+Owners and admins of orgs whose slices move can get an email with the vendor's notes. It's off until each person turns it on under **Slicer updates** in the console's notification settings.
 
 ## Errors
 

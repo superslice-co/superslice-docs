@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { Check, ChevronDown, Search } from 'lucide-react';
 import { CopyButton } from './page-parts';
 import {
-  changeText, changelog, defaultPrinter, enginesPath, get, group, longDate, newestOf, releasePath, retiringText, sampleBody,
+  defaultPrinter, enginesPath, get, group, newestOf, releaseNotesUrl, releasePath, retiringText, sampleBody,
   sampleCurl, slicerName, usable, type Engine, type Preset, type Printer, type PrinterMap, type Sample, type Status,
 } from '@/lib/live';
 
@@ -120,7 +120,10 @@ function settle(choice: Choice, engines: Engine[], lists: Lists) {
   const pickOr = (list: string[], v: string | undefined, fallback: string | null | undefined) => (has(list, v) ? v : has(list, fallback ?? undefined) ? fallback! : list[0]);
   const sample: Sample | null = printer
     ? {
-        slicer: g.slicer, release: release.id, printer: printer.name,
+        slicer: g.slicer,
+        // Send only as much as the choice needs: nothing for the newest, the version for its newest presets, else the id.
+        release: release !== version.releases[0] ? release.id : version !== g.versions[0] ? version.version : null,
+        printer: printer.name,
         process: pickOr(processes, choice.process, printer.default_process), filament: pickOr(filaments, choice.filament, printer.default_filament),
         plate: plates.length ? (has(plates, choice.plate ?? undefined) ? choice.plate! : plates[0]) : null,
       }
@@ -168,7 +171,7 @@ export function EnginePicker({ engines: initial, printers: initialPrinters }: { 
             {s.plates.length > 0 && <Select label="Plate type" value={s.sample!.plate!} options={opts(s.plates)} onChange={set('plate')} />}
           </>
         ) : (
-          <p className="picker-note">{s.loading ? `Loading the printers of ${s.release.id}.` : `${s.release.id} lists no printers that can be sliced.`}</p>
+          <p className="picker-note">{s.loading ? 'Loading printers.' : `${slicerName(s.g.slicer)} ${s.version.version} with presets ${s.release.profiles} lists no printers that can be sliced.`}</p>
         )}
       </div>
       {s.failed && <p className="picker-note">The API didn&apos;t answer, so process and filament show the printer&apos;s defaults.</p>}
@@ -180,9 +183,9 @@ export function EnginePicker({ engines: initial, printers: initialPrinters }: { 
             <table>
               <thead><tr><th>engine_release</th><th>Runs on</th></tr></thead>
               <tbody>
-                <tr><td><code>{`"${s.release.id}"`}</code></td><td>This release: {slicerName(s.g.slicer)} {s.version.version} with presets {s.release.profiles}.</td></tr>
-                <tr><td><code>{`"${s.version.version}"`}</code></td><td>The release your org allows for {s.version.version}.</td></tr>
-                <tr><td>left out</td><td>Your org&apos;s default {slicerName(s.g.slicer)} release.</td></tr>
+                <tr className={s.sample.release === null ? 'row-current' : undefined}><td>left out</td><td>The newest {slicerName(s.g.slicer)} version your org allows, on its newest presets.</td></tr>
+                <tr className={s.sample.release === s.version.version ? 'row-current' : undefined}><td><code>{`"${s.version.version}"`}</code></td><td>{s.version.version}, on the presets your org chose for it: the newest unless you fixed one.</td></tr>
+                <tr className={s.sample.release === s.release.id ? 'row-current' : undefined}><td><code>{`"${s.release.id}"`}</code></td><td>Exactly {s.version.version} with presets {s.release.profiles}.</td></tr>
               </tbody>
             </table>
           </div>
@@ -197,32 +200,70 @@ const BADGE: Record<Status, string> = { active: 'Active', deprecated: 'Retiring'
 const Badge = ({ status }: { status: Status }) => <span className={`badge badge-${status}`}>{BADGE[status]}</span>;
 
 /** Per slicer: each app version, its preset versions, status, release and retirement dates. */
+// "24 Nov 2026": short enough to stay on one line in the versions table.
+const shortDate = (iso: string | null) =>
+  iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }) : '—';
+
 export function SupportedVersions({ engines: initial }: { engines: Engine[] }) {
   const engines = useFreshEngines(initial);
-  return group(usable(engines)).map((g) => (
-    <section key={g.slicer}>
-      <h3 id={`versions-${g.slicer}`}>{slicerName(g.slicer)}</h3>
-      <div className="table-wrap">
-        <table>
-          <thead><tr><th>Version</th><th>Preset versions</th><th>Status</th><th>Released</th><th>Retires</th></tr></thead>
-          <tbody>
-            {g.versions.map((v) => (
-              <tr key={v.version}>
-                <td><code>{v.version}</code></td>
-                <td>{v.releases.map((r) => <div key={r.id}><code>{r.profiles}</code>{r.status !== v.releases[0].status && <> <Badge status={r.status} /></>}</div>)}</td>
-                <td><Badge status={v.releases[0].status} /></td>
-                <td>{longDate(v.released)}</td>
-                <td>{v.releases[0].retires_at ? longDate(v.releases[0].retires_at) : v.releases[0].status === 'active' ? 'Not scheduled' : 'When no longer one of the 3 newest'}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </section>
-  ));
+  const retiring = engines.filter((e) => e.status === 'deprecated').sort((a, b) => (a.retires_at ?? '9').localeCompare(b.retires_at ?? '9'));
+  return (
+    <>
+      {retiring.length > 0 && (
+        <div className="live-retiring" role="note">
+          <p><strong>Retiring</strong></p>
+          <ul>{retiring.map((e) => <li key={e.id}>{retiringText(e)}</li>)}</ul>
+        </div>
+      )}
+      {group(usable(engines)).map((g) => (
+        <section key={g.slicer}>
+          <h3 id={`versions-${g.slicer}`}>{slicerName(g.slicer)}</h3>
+          <div className="table-wrap">
+            <table className="ver-table">
+              <colgroup><col style={{ width: '17%' }} /><col style={{ width: '33%' }} /><col style={{ width: '14%' }} /><col style={{ width: '17%' }} /><col style={{ width: '19%' }} /></colgroup>
+              <thead><tr><th>Version</th><th>Preset versions</th><th>Status</th><th>Released</th><th>Retires</th></tr></thead>
+              <tbody>
+                {g.versions.map((v) => (
+                  <tr key={v.version}>
+                    <td>
+                      <code>{v.version}</code>
+                      {releaseNotesUrl(g.slicer, v.version) && <div><a className="live-link" href={releaseNotesUrl(g.slicer, v.version)!} target="_blank" rel="noreferrer">Release notes</a></div>}
+                    </td>
+                    <td>
+                      {v.releases.map((r) => (
+                        <div key={r.id} className="live-preset">
+                          <span className="ver-preset-line"><code>{r.profiles}</code>{shortDate(r.released_at) !== shortDate(v.released) && <> <span className="live-muted">{shortDate(r.released_at)}</span></>}</span>
+                          {r.status !== v.releases[0].status && <> <Badge status={r.status} /></>}
+                        </div>
+                      ))}
+                    </td>
+                    <td><Badge status={v.releases[0].status} /></td>
+                    <td className="ver-nowrap">{shortDate(v.released)}</td>
+                    <td>{v.releases[0].retires_at ? <span className="ver-nowrap">{shortDate(v.releases[0].retires_at)}</span> : v.releases[0].status === 'active' ? '—' : 'When no longer one of the 3 newest'}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      ))}
+    </>
+  );
 }
 
-/** Printers per slicer on its newest release, with a filter box. */
+// One row per printer: the name without its nozzle size, with every nozzle the slicer has a profile for.
+// The full name a request sends is the row's name plus " 0.4 nozzle", or the name alone for "default".
+function byPrinter(list: Printer[]) {
+  const rows = new Map<string, { base: string; plates: string[]; nozzles: { name: string; size: string | null; unsupported?: string }[] }>();
+  for (const p of list) {
+    const [, base, size] = /^(.*?)(?: ([\d.]+) nozzle)?$/.exec(p.name)!;
+    const row = rows.get(base) ?? { base, plates: p.plate_types ?? [], nozzles: [] };
+    row.nozzles.push({ name: p.name, size: size ?? null, unsupported: p.unsupported ?? undefined });
+    rows.set(base, row);
+  }
+  return [...rows.values()];
+}
+
 /** One slicer's printers on its newest release. The page writes the slicer's heading, so it shows under "On this page". */
 export function SupportedPrinters({ slicer, engines: initialEngines, printers: initialPrinters }: { slicer: string; engines: Engine[]; printers: PrinterMap }) {
   const { engines, printers } = useFresh<{ engines: Engine[]; printers: PrinterMap }>({ engines: initialEngines, printers: initialPrinters }, async () => {
@@ -235,60 +276,38 @@ export function SupportedPrinters({ slicer, engines: initialEngines, printers: i
   if (!release) return null;
   const all = printers[release.id] ?? [];
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const list = all.filter((p) => words.every((w) => `${p.name} ${p.printer_model ?? ''}`.toLowerCase().includes(w)));
+  const rows = byPrinter(all.filter((p) => words.every((w) => `${p.name} ${p.printer_model ?? ''}`.toLowerCase().includes(w))));
+  const total = byPrinter(all).length;
+  const plates = all.some((p) => p.plate_types?.length);
   return (
     <>
-      <p className="live-meta"><code>{release.id}</code> · {q ? `${list.length} of ${all.length}` : all.length} {all.length === 1 ? 'printer' : 'printers'}</p>
+      <p className="live-meta">Version <code>{release.version}</code>, presets <code>{release.profiles}</code> · {q ? `${rows.length} of ${total}` : total} {total === 1 ? 'printer' : 'printers'}</p>
       <label className="live-filter">
         <Search size={14} aria-hidden="true" />
         <input type="search" placeholder={`Filter ${slicerName(slicer)} printers`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Filter ${slicerName(slicer)} printers`} />
       </label>
-      {list.length > 0 && (
-        <div className="table-wrap">
+      {rows.length > 0 && (
+        <div className="table-wrap printers-table">
           <table>
-            <thead><tr><th>Printer</th><th>Plate types</th><th>Default process and filament</th></tr></thead>
+            <colgroup><col style={{ width: plates ? '34%' : '50%' }} /><col style={{ width: plates ? '28%' : '50%' }} />{plates && <col style={{ width: '38%' }} />}</colgroup>
+            <thead><tr><th>Printer</th><th>Nozzles</th>{plates && <th>Plate types</th>}</tr></thead>
             <tbody>
-              {list.map((p) => (
-                <tr key={p.name}>
-                  <td><code>{p.name}</code>{p.unsupported && <div className="live-muted">Unsupported: {p.unsupported}</div>}</td>
-                  <td>{p.plate_types?.join(', ') ?? 'None'}</td>
-                  <td>{p.default_process}<div className="live-muted">{p.default_filament}</div></td>
+              {rows.map((r) => (
+                <tr key={r.base}>
+                  <td>{r.base}</td>
+                  <td>
+                    <span className="nozzles">
+                      {r.nozzles.map((n) => <code key={n.name} title={n.name} className={n.unsupported ? 'live-muted' : undefined}>{n.size ?? 'default'}</code>)}
+                    </span>
+                    {r.nozzles.filter((n) => n.unsupported).map((n) => <div key={n.name} className="live-muted">{n.size ?? 'default'}: {n.unsupported}</div>)}
+                  </td>
+                  {plates && <td>{r.plates.length ? r.plates.join(', ') : 'None'}</td>}
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
       )}
-    </>
-  );
-}
-
-/** Slicer and preset releases by day, newest first, with the vendor's notes; retiring releases first. */
-export function EngineChangelog({ engines: initial }: { engines: Engine[] }) {
-  const { days, retiring } = changelog(useFreshEngines(initial));
-  return (
-    <>
-      {retiring.length > 0 && (
-        <>
-          <h3 id="retiring">Retiring</h3>
-          <ul>{retiring.map((e) => <li key={e.id}>{retiringText(e)}</li>)}</ul>
-        </>
-      )}
-      {days.map((d) => (
-        <section key={d.date}>
-          <h3 id={`engines-${d.date}`}>{longDate(d.date)}</h3>
-          <ul>
-            {d.changes.map((c) => (
-              <li key={c.kind + c.engine.id}>
-                {changeText(c)} <code className="live-muted">{c.engine.id}</code>
-                {c.kind !== 'retired' && c.engine.notes && (
-                  <details className="live-notes"><summary>Vendor notes</summary><p>{c.engine.notes}</p></details>
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
     </>
   );
 }
