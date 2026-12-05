@@ -161,7 +161,8 @@ A missing key throws `IllegalArgumentException` when you call `build()`.
 - `client.engines()`: `list()`, `printers(release)`, `processes(release, printer)`, `filaments(release, printer)`, `plateTypes(release, printer)`
 - `client.presets()`: `create(path, slicer)`, `list()`, `get(id)`, `update(id, name)`, `delete(id)`
 - `client.pricing()`: `get()` (null when no rules), `set(PricingParams)`, `delete()`
-- `client.slicers()`: `list()`, `update(slicer, mode[, engineReleases])`
+- `client.slicers()`: `list()`, `update(slicer, mode[, versions])`, e.g. `update("bambu-studio", "pick", List.of(SlicerVersionChoice.latest("02.09.01.70"), SlicerVersionChoice.pinned("02.08.00.67", "02.08.00.60")))`
+- `client.engines().listAll()` also returns retired releases, with their dates and the vendor's change notes
 - `Webhooks.verify(secret, header, rawBody[, toleranceSeconds])`
 
 Response types live in `co.superslice.types`. Fields the API adds later are ignored, not errors. Status and enum values are plain strings.
