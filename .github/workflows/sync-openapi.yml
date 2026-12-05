@@ -1,0 +1,32 @@
+name: sync-openapi
+# Keeps the API reference in step with the live API: pulls https://api.superslice.co/openapi.json,
+# regenerates content/docs/api, and pushes to main, which Workers Builds deploys.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-openapi
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm run sync:openapi
+      - name: Commit if the spec changed
+        run: |
+          git add openapi.json content/docs/api
+          if git diff --cached --quiet; then echo "in sync"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "docs(api): sync reference with the live API spec"
+          git push
