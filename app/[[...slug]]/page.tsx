@@ -7,6 +7,7 @@ import { getMDXComponents } from '@/components/mdx';
 import { CopyPage, Toc } from '@/components/page-parts';
 import { Shell } from '@/components/shell';
 import { tabFor, tabsOf } from '@/lib/nav';
+import { liveMarkdown } from '@/lib/snapshot';
 import { source } from '@/lib/source';
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -18,7 +19,7 @@ export default async function Page({ params }: Props) {
   const MDX = page.data.body;
   const isApi = tabFor(page.url) === 'api';
   const home = page.url === '/';
-  const markdown = isApi ? '' : await page.data.getText('processed');
+  const markdown = isApi ? '' : liveMarkdown(await page.data.getText('processed'));
   const { previous, next } = findNeighbour(tree, page.url);
 
   return (

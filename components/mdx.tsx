@@ -9,6 +9,8 @@ import { ApiOperation } from '@/components/api-operation';
 import { AgentPrompt, Hero, MoreResources, StartBuilding } from '@/components/home';
 import { Pre } from '@/components/page-parts';
 import { WhatsNew } from '@/components/whats-new';
+import { EngineChangelog, EnginePicker, SupportedPrinters, SupportedVersions } from '@/components/live-client';
+import { SNAPSHOT } from '@/lib/snapshot';
 import { Card, Cards, Outcome, Related, Steps } from '@/components/guide-parts';
 
 // Internal links stay client-side; tables scroll inside their own box on narrow screens.
@@ -24,6 +26,11 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     AgentPrompt,
     ApiOperation,
     CallbackDelivery,
+    // Live catalogue: rendered from the build-time snapshot, refreshed from the API in the browser.
+    EngineChangelog: () => <EngineChangelog engines={SNAPSHOT.engines} />,
+    EnginePicker: () => <EnginePicker engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
+    SupportedPrinters: () => <SupportedPrinters engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
+    SupportedVersions: () => <SupportedVersions engines={SNAPSHOT.engines} />,
     Hero,
     MoreResources,
     PresetFallback,

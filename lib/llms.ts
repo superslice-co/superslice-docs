@@ -1,5 +1,6 @@
 import { llms } from 'fumadocs-core/source';
 import type { Node } from 'fumadocs-core/page-tree';
+import { liveMarkdown } from './snapshot';
 import { source } from './source';
 
 // The API reference pages are rendered from openapi.json, so their Markdown is only the heading and summary.
@@ -8,7 +9,7 @@ export const llmsOutput = llms(source, {
   section: () => false,
   renderUrl: (item) => item.url,
   renderPage: async (page) => {
-    const body = page.url.startsWith('/api/') ? '' : (await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '');
+    const body = page.url.startsWith('/api/') ? '' : liveMarkdown(await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '');
     return `# ${page.data.title}\n\n${page.data.description ? `${page.data.description}\n\n` : ''}${body}`.trim();
   },
 });

@@ -9,7 +9,8 @@ async function entries(): Promise<Entry[]> {
   const page = source.getPage(['changelog']);
   if (!page) return [];
   const md = await page.data.getText('processed');
-  return md.split(/^## /m).slice(1).map((block) => {
+  // Dated API entries only; the slicer and preset section has its own heading.
+  return md.split(/^## /m).slice(1).filter((block) => /^\d{1,2} \w+ \d{4}/.test(block)).map((block) => {
     const [heading, ...rest] = block.split('\n');
     const [, date, id] = /^(.*?)\s*(?:\[#([^\]]+)\])?\s*$/.exec(heading)!;
     const para = rest.join('\n').trim().split(/\n\s*\n/)[0].replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
