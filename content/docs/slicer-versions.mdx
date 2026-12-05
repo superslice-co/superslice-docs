@@ -76,11 +76,11 @@ Use the [catalogue](/catalogue) to build a request with real printer, process an
 
 ## Retirement
 
-A slicer version retires 3 months after a newer version of the same slicer comes out. Each slicer keeps at least its 3 newest versions, so a version among them doesn't retire, however old it is. Preset versions follow the same rule within their slicer version: 3 months after a newer preset version, keeping the 3 newest.
+A slicer version retires 3 months after a newer version of the same slicer comes out. Each slicer keeps at least its 3 newest versions, so a version among them doesn't retire, however old it is. Preset versions follow the same rule within their slicer version: 3 months after a newer preset version, keeping the 3 newest. An exact preset version you picked doesn't age out on its own, but it retires with its slicer version.
 
-Once a version is no longer one of the 3 newest, it shows as **Retiring** with its date in the table below and in [`GET /v1/engines`](/api/get-engines) as `status: "deprecated"` and `retires_at`. Owners and admins of orgs that chose it, or used it in the last 30 days, get one email.
+Once a version is no longer one of the 3 newest, it shows as **Retiring** with a date at least 3 months away in the table below and in [`GET /v1/engines`](/api/get-engines) as `status: "deprecated"` and `retires_at`. Owners and admins of orgs that chose it, or used it in the last 30 days, get one email.
 
-A retired release can't be named. A chosen version that retires drops out of your selection. If every version you chose has retired, requests that name no release get [`engine_release_unavailable`](/errors#engine_release_unavailable).
+A retired release can't run. A request that names it, or names no release when every version you chose has retired, gets [`engine_release_retired`](/errors#engine_release_retired). Nothing moves your selection for you: choose a newer version before the date. Queued slices on a release that retires fail with `engine_release_retired` and a `slice.failed` callback, and aren't billed.
 
 ## Supported versions
 
@@ -88,7 +88,7 @@ These are the versions a request can use today, with the date each later preset 
 
 <SupportedVersions />
 
-**Retiring** means it is no longer one of the 3 newest and has a retirement date. It still works until then.
+**Retiring** means it is no longer one of the 3 newest and has a retirement date. It still works until that date.
 
 ## Automatic updates
 

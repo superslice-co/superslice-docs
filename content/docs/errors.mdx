@@ -22,7 +22,7 @@ The request was refused. No slice was created and nothing was billed.
 
 | HTTP | Code | Meaning |
 |---|---|---|
-| 400 | <span id="invalid_request">`invalid_request`</span> | The body doesn't match the schema, or a required query parameter is missing |
+| 400 | <span id="invalid_request">`invalid_request`</span> | The body doesn't match the schema, a required query parameter is missing, or `overrides` names a setting that can't be overridden (`post_process`, `output_filename_format`) |
 | 400 | <span id="engine_release_unavailable">`engine_release_unavailable`</span> | The release doesn't exist or isn't active or deprecated |
 | 400 | <span id="engine_release_not_allowed">`engine_release_not_allowed`</span> | Your org's selection for that slicer excludes the release |
 | 400 | <span id="slicer_off">`slicer_off`</span> | Your org turned that slicer off |
@@ -34,7 +34,7 @@ The request was refused. No slice was created and nothing was billed.
 | 400 | <span id="preset_base_unsupported">`preset_base_unsupported`</span> | An uploaded preset has no single built-in base preset |
 | 400 | <span id="unsupported_feature">`unsupported_feature`</span> | The printer can't be sliced, such as the Creality CR-30 belt printer. Also a job failure. |
 | 401 | <span id="unauthorized">`unauthorized`</span> | The API key is missing, wrong, revoked or expired |
-| 402 | <span id="slice_limit_reached">`slice_limit_reached`</span> | The org used its slices for this period. Upgrade or buy a top-up. See [Limits](/limits). |
+| 402 | <span id="slice_limit_reached">`slice_limit_reached`</span> | The org used its slices for this month. Upgrade or buy a top-up. See [Limits](/limits). |
 | 402 | <span id="plan_limit_reached">`plan_limit_reached`</span> | The plan's preset limit is reached. Upgrade or delete presets. |
 | 403 | <span id="forbidden">`forbidden`</span> | The key lacks the scope: `slices:write`, `slices:read` or `catalogue:read` |
 | 404 | <span id="not_found">`not_found`</span> | The id, release or slicer doesn't exist in this org |
@@ -42,6 +42,7 @@ The request was refused. No slice was created and nothing was billed.
 | 409 | <span id="model_in_use">`model_in_use`</span> | The model has unfinished slices and can't be deleted yet |
 | 409 | <span id="preset_exists">`preset_exists`</span> | You already have a preset of that slicer and kind with this name |
 | 409 | <span id="preset_name_reserved">`preset_name_reserved`</span> | The name belongs to a built-in preset of that slicer |
+| 410 | <span id="engine_release_retired">`engine_release_retired`</span> | The release, or every version your org chose, has retired. Choose a newer version. Also a job failure for slices still queued when their release retired. See [Slicer versions](/slicer-versions#retirement). |
 | 413 | <span id="model_too_large">`model_too_large`</span> | The upload is over 95 MB |
 | 413 | <span id="preset_too_large">`preset_too_large`</span> | The preset file is over 1 MB |
 | 429 | <span id="rate_limited">`rate_limited`</span> | Over a rate or concurrency limit. `Retry-After` gives seconds. See [Limits](/limits). |
@@ -53,6 +54,7 @@ An accepted slice that fails has `status: failed` and `error.code` set to one of
 
 | Code | Meaning | What to do |
 |---|---|---|
+| [`engine_release_retired`](#engine_release_retired) | The slice was still queued when its release retired. It isn't billed. | Resend on a newer version |
 | <span id="model_unreadable">`model_unreadable`</span> | The file isn't a valid STL or 3MF, or the engine couldn't read it | Ask for another file |
 | <span id="model_out_of_bed">`model_out_of_bed`</span> | The model doesn't fit the printer | Pick a bigger printer or scale the model |
 | <span id="download_failed">`download_failed`</span> | `source_url` couldn't be fetched | Check the URL |
