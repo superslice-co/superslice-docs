@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://api.superslice.co"
+      "url": "http://localhost:8080"
     }
   ],
   "components": {
@@ -15,7 +15,7 @@
       "apiKey": {
         "type": "http",
         "scheme": "bearer",
-        "description": "API key, sk_live_… or sk_test_…"
+        "description": "API key, sk_live_…"
       }
     },
     "schemas": {
@@ -376,6 +376,7 @@
             ]
           },
           "engine_release": {
+            "description": "A release id such as bambu-studio@02.09.01.70+02.09.00.74, or an app version such as 02.09.01.70 meaning the release the organisation allows for it. Omitted: the slicer's default_engine_release",
             "type": "string"
           },
           "printer": {
@@ -552,6 +553,7 @@
             ]
           },
           "engine_release": {
+            "description": "A release id such as bambu-studio@02.09.01.70+02.09.00.74, or an app version such as 02.09.01.70 meaning the release the organisation allows for it. Omitted: the slicer's default_engine_release",
             "type": "string"
           },
           "printer": {
@@ -1443,21 +1445,51 @@
                 "type": "string",
                 "const": "pick"
               },
-              "engine_releases": {
+              "versions": {
                 "minItems": 1,
                 "maxItems": 50,
                 "type": "array",
                 "items": {
-                  "type": "string",
-                  "minLength": 1
+                  "type": "object",
+                  "properties": {
+                    "app_version": {
+                      "type": "string",
+                      "minLength": 1,
+                      "description": "The slicer app's version, as GET /v1/engines lists it in version"
+                    },
+                    "presets": {
+                      "description": "latest (the default): follow the newest preset version for this app version. Or one preset version (an engine's profiles) to stay on",
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "app_version"
+                  ],
+                  "additionalProperties": false
                 }
               }
             },
             "required": [
               "mode",
-              "engine_releases"
+              "versions"
             ],
             "additionalProperties": false
+          }
+        ],
+        "examples": [
+          {
+            "mode": "pick",
+            "versions": [
+              {
+                "app_version": "02.09.01.70",
+                "presets": "latest"
+              },
+              {
+                "app_version": "02.08.00.67",
+                "presets": "02.08.00.60"
+              }
+            ]
           }
         ]
       },
@@ -1480,7 +1512,36 @@
               "latest",
               "pick"
             ],
-            "description": "off: refused. latest: the newest release, moving up with each new one. pick: only the chosen releases"
+            "description": "off: refused. latest: the newest release, moving up with each new one. pick: only the chosen app versions"
+          },
+          "versions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "app_version": {
+                  "type": "string"
+                },
+                "presets": {
+                  "type": "string",
+                  "description": "latest, or the preset version this app version stays on"
+                },
+                "engine_release": {
+                  "description": "The release this app version runs on now. Null when no available release matches",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "app_version",
+                "presets",
+                "engine_release"
+              ],
+              "additionalProperties": false
+            },
+            "description": "pick: one entry per chosen app version. latest: the one release followed, presets latest. off: empty"
           },
           "engine_releases": {
             "type": "array",
@@ -1500,10 +1561,34 @@
         "required": [
           "slicer",
           "mode",
+          "versions",
           "engine_releases",
           "default_engine_release"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "examples": [
+          {
+            "slicer": "bambu-studio",
+            "mode": "pick",
+            "versions": [
+              {
+                "app_version": "02.09.01.70",
+                "presets": "latest",
+                "engine_release": "bambu-studio@02.09.01.70+02.09.00.74"
+              },
+              {
+                "app_version": "02.08.00.67",
+                "presets": "02.08.00.60",
+                "engine_release": "bambu-studio@02.08.00.67+02.08.00.60"
+              }
+            ],
+            "engine_releases": [
+              "bambu-studio@02.09.01.70+02.09.00.74",
+              "bambu-studio@02.08.00.67+02.08.00.60"
+            ],
+            "default_engine_release": "bambu-studio@02.09.01.70+02.09.00.74"
+          }
+        ]
       },
       "EngineList": {
         "type": "object",
@@ -1535,8 +1620,10 @@
                   "type": "string",
                   "enum": [
                     "active",
-                    "deprecated"
-                  ]
+                    "deprecated",
+                    "retired"
+                  ],
+                  "description": "retired only with ?status=all"
                 },
                 "supports": {
                   "type": "object",
@@ -1562,7 +1649,20 @@
                     {
                       "type": "null"
                     }
-                  ]
+                  ],
+                  "description": "When this release (app and profiles) came out"
+                },
+                "app_released_at": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "ISO 8601 timestamp"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "When this app version came out. Releases sort by it first, newest first"
                 },
                 "retires_at": {
                   "anyOf": [
@@ -1574,6 +1674,13 @@
                       "type": "null"
                     }
                   ]
+                },
+                "notes": {
+                  "description": "The vendor's change notes for this release",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
@@ -1584,7 +1691,9 @@
                 "status",
                 "supports",
                 "released_at",
-                "retires_at"
+                "app_released_at",
+                "retires_at",
+                "notes"
               ],
               "additionalProperties": false
             }
@@ -2817,7 +2926,7 @@
     },
     "/v1/slicers/{slicer}": {
       "put": {
-        "summary": "Turn a slicer off, follow its latest release, or allow only chosen releases",
+        "summary": "Turn a slicer off, follow its latest release, or allow only chosen app versions",
         "security": [
           {
             "apiKey": []
@@ -2910,13 +3019,25 @@
     },
     "/v1/engines": {
       "get": {
-        "summary": "Available engine releases",
+        "summary": "Engine releases, newest first per slicer. Public: no key needed",
         "security": [
+          {},
           {
             "apiKey": []
           }
         ],
         "x-scope": "catalogue:read",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "description": "all: include retired releases, for a changelog",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -2963,8 +3084,9 @@
     },
     "/v1/engines/{release}/printers": {
       "get": {
-        "summary": "Printer presets in a release",
+        "summary": "Printer presets in a release. Public: no key needed",
         "security": [
+          {},
           {
             "apiKey": []
           }
@@ -3036,8 +3158,9 @@
     },
     "/v1/engines/{release}/processes": {
       "get": {
-        "summary": "Process presets for a printer",
+        "summary": "Process presets for a printer. Public: no key needed",
         "security": [
+          {},
           {
             "apiKey": []
           }
@@ -3128,8 +3251,9 @@
     },
     "/v1/engines/{release}/filaments": {
       "get": {
-        "summary": "Filament presets for a printer",
+        "summary": "Filament presets for a printer. Public: no key needed",
         "security": [
+          {},
           {
             "apiKey": []
           }
@@ -3220,8 +3344,9 @@
     },
     "/v1/engines/{release}/plate-types": {
       "get": {
-        "summary": "Plate types a printer accepts",
+        "summary": "Plate types a printer accepts. Public: no key needed",
         "security": [
+          {},
           {
             "apiKey": []
           }
