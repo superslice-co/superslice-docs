@@ -1,0 +1,5743 @@
+{
+  "taken_at": "2026-12-05T14:09:41.336Z",
+  "engines": [
+    {
+      "id": "bambu-studio@02.09.02.62+02.09.00.89",
+      "slicer": "bambu-studio",
+      "version": "02.09.02.62",
+      "profiles": "02.09.00.89",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-11-24T00:00:00.000Z",
+      "app_released_at": "2026-11-24T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "bambu-studio@02.09.01.70+02.09.00.83",
+      "slicer": "bambu-studio",
+      "version": "02.09.01.70",
+      "profiles": "02.09.00.83",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-12-05T14:05:35.377Z",
+      "app_released_at": "2026-11-03T00:00:00.000Z",
+      "retires_at": null,
+      "notes": "The updates for this preset package are as follows:\r\n1. Optimized the fan parameters during printing for H3C models."
+    },
+    {
+      "id": "bambu-studio@02.09.01.70+02.09.00.74",
+      "slicer": "bambu-studio",
+      "version": "02.09.01.70",
+      "profiles": "02.09.00.74",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-11-03T00:00:00.000Z",
+      "app_released_at": "2026-11-03T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "bambu-studio@02.08.02.61+02.08.00.05",
+      "slicer": "bambu-studio",
+      "version": "02.08.02.61",
+      "profiles": "02.08.00.05",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-08-21T00:00:00.000Z",
+      "app_released_at": "2026-08-21T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "creality-print@7.3.2.6412+26.11.13.15",
+      "slicer": "creality-print",
+      "version": "7.3.2.6412",
+      "profiles": "26.11.13.15",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-11-13T00:00:00.000Z",
+      "app_released_at": "2026-11-13T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "creality-print@7.3.1.6378+26.11.03.15",
+      "slicer": "creality-print",
+      "version": "7.3.1.6378",
+      "profiles": "26.11.03.15",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-10-31T00:00:00.000Z",
+      "app_released_at": "2026-10-31T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "creality-print@7.3.0.6157+26.10.10.09",
+      "slicer": "creality-print",
+      "version": "7.3.0.6157",
+      "profiles": "26.10.10.09",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-09-24T00:00:00.000Z",
+      "app_released_at": "2026-09-24T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "elegoo-slicer@1.5.3.5+01.05.03.08",
+      "slicer": "elegoo-slicer",
+      "version": "1.5.3.5",
+      "profiles": "01.05.03.08",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-12-05T14:04:24.886Z",
+      "app_released_at": "2026-09-03T00:00:00.000Z",
+      "retires_at": null,
+      "notes": "What's New in Presets v01.05.03.08\r\n\r\n1. ELEGOO ABS-CF: Centauri Carbon, Centauri Carbon 2\r\n2. ELEGOO PA6-CF: Centauri Carbon 2\r\n3. ELEGOO PA612-CF: Centauri Carbon 2\r\n4. ELEGOO PETG Glitter: Centauri Carbon 2\r\n5. ELEGOO TPU 72D: Centauri Carbon, Centauri Carbon 2, Neptune 4 Pro, Neptune 4 Max"
+    },
+    {
+      "id": "elegoo-slicer@1.5.3.5+01.05.03.05",
+      "slicer": "elegoo-slicer",
+      "version": "1.5.3.5",
+      "profiles": "01.05.03.05",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-09-03T00:00:00.000Z",
+      "app_released_at": "2026-09-03T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "elegoo-slicer@1.5.3.4+01.05.03.03",
+      "slicer": "elegoo-slicer",
+      "version": "1.5.3.4",
+      "profiles": "01.05.03.03",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-08-06T00:00:00.000Z",
+      "app_released_at": "2026-08-06T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "elegoo-slicer@1.5.2.2+01.05.02.02",
+      "slicer": "elegoo-slicer",
+      "version": "1.5.2.2",
+      "profiles": "01.05.02.02",
+      "status": "active",
+      "supports": {
+        "types": [
+          "tree",
+          "normal"
+        ]
+      },
+      "released_at": "2026-06-25T00:00:00.000Z",
+      "app_released_at": "2026-06-25T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "prusa-slicer@2.9.7+2.5.18",
+      "slicer": "prusa-slicer",
+      "version": "2.9.7",
+      "profiles": "2.5.18",
+      "status": "active",
+      "supports": {
+        "types": [
+          "grid",
+          "snug",
+          "organic"
+        ]
+      },
+      "released_at": "2026-12-05T14:06:41.249Z",
+      "app_released_at": "2026-11-02T00:00:00.000Z",
+      "retires_at": null,
+      "notes": "Added Würth filaments (COREONE/XL/MK4 family). Added filament profiles for 3DXTECH PEKK-A-CF and PEEK-GF20 (HT Hotend)."
+    },
+    {
+      "id": "prusa-slicer@2.9.7+2.4.14",
+      "slicer": "prusa-slicer",
+      "version": "2.9.7",
+      "profiles": "2.4.14",
+      "status": "active",
+      "supports": {
+        "types": [
+          "grid",
+          "snug",
+          "organic"
+        ]
+      },
+      "released_at": "2026-11-02T00:00:00.000Z",
+      "app_released_at": "2026-11-02T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "prusa-slicer@2.9.6+2.4.14",
+      "slicer": "prusa-slicer",
+      "version": "2.9.6",
+      "profiles": "2.4.14",
+      "status": "active",
+      "supports": {
+        "types": [
+          "grid",
+          "snug",
+          "organic"
+        ]
+      },
+      "released_at": "2026-06-25T00:00:00.000Z",
+      "app_released_at": "2026-06-25T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    },
+    {
+      "id": "prusa-slicer@2.9.5+2.4.14",
+      "slicer": "prusa-slicer",
+      "version": "2.9.5",
+      "profiles": "2.4.14",
+      "status": "active",
+      "supports": {
+        "types": [
+          "grid",
+          "snug",
+          "organic"
+        ]
+      },
+      "released_at": "2026-05-19T00:00:00.000Z",
+      "app_released_at": "2026-05-19T00:00:00.000Z",
+      "retires_at": null,
+      "notes": null
+    }
+  ],
+  "printers": {
+    "bambu-studio@02.09.02.62+02.09.00.89": [
+      {
+        "name": "Bambu Lab A1 0.2 nozzle",
+        "printer_model": "Bambu Lab A1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL A1 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A1 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A1 0.4 nozzle",
+        "printer_model": "Bambu Lab A1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL A1",
+        "default_filament": "Bambu PLA Basic @BBL A1",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A1 0.6 nozzle",
+        "printer_model": "Bambu Lab A1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Strength @BBL A1 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A1",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A1 0.8 nozzle",
+        "printer_model": "Bambu Lab A1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL A1 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A1",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A1 mini 0.2 nozzle",
+        "printer_model": "Bambu Lab A1 mini",
+        "plate_types": [
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL A1M 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A1M 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A1 mini 0.4 nozzle",
+        "printer_model": "Bambu Lab A1 mini",
+        "plate_types": [
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL A1M",
+        "default_filament": "Bambu PLA Basic @BBL A1M",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A1 mini 0.6 nozzle",
+        "printer_model": "Bambu Lab A1 mini",
+        "plate_types": [
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL A1M 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A1M",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A1 mini 0.8 nozzle",
+        "printer_model": "Bambu Lab A1 mini",
+        "plate_types": [
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL A1M 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A1M",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A2L 0.2 nozzle",
+        "printer_model": "Bambu Lab A2L",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL A2L 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A2L 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A2L 0.4 nozzle",
+        "printer_model": "Bambu Lab A2L",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL A2L",
+        "default_filament": "Bambu PLA Basic @BBL A2L 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A2L 0.6 nozzle",
+        "printer_model": "Bambu Lab A2L",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL A2L 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A2L 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab A2L 0.8 nozzle",
+        "printer_model": "Bambu Lab A2L",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL A2L 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL A2L 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2C 0.2 nozzle",
+        "printer_model": "Bambu Lab H2C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL H2C 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2C 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2C 0.4 nozzle",
+        "printer_model": "Bambu Lab H2C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL H2C",
+        "default_filament": "Bambu PLA Basic @BBL H2C",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2C 0.6 nozzle",
+        "printer_model": "Bambu Lab H2C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL H2C 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2C 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2C 0.8 nozzle",
+        "printer_model": "Bambu Lab H2C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL H2C 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D 0.2 nozzle",
+        "printer_model": "Bambu Lab H2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL H2D 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2D 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D 0.4 nozzle",
+        "printer_model": "Bambu Lab H2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL H2D",
+        "default_filament": "Bambu PLA Basic @BBL H2D",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D 0.6 nozzle",
+        "printer_model": "Bambu Lab H2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL H2D 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2D 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D 0.8 nozzle",
+        "printer_model": "Bambu Lab H2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL H2D 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2D 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D Pro 0.2 nozzle",
+        "printer_model": "Bambu Lab H2D Pro",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL H2DP 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2DP 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D Pro 0.4 nozzle",
+        "printer_model": "Bambu Lab H2D Pro",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL H2DP",
+        "default_filament": "Bambu PLA Basic @BBL H2DP",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D Pro 0.6 nozzle",
+        "printer_model": "Bambu Lab H2D Pro",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL H2DP 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2DP 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2D Pro 0.8 nozzle",
+        "printer_model": "Bambu Lab H2D Pro",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL H2DP 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2DP 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2S 0.2 nozzle",
+        "printer_model": "Bambu Lab H2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL H2S 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2S 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2S 0.4 nozzle",
+        "printer_model": "Bambu Lab H2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL H2S",
+        "default_filament": "Bambu PLA Basic @BBL H2S",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2S 0.6 nozzle",
+        "printer_model": "Bambu Lab H2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL H2S 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2S 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H2S 0.8 nozzle",
+        "printer_model": "Bambu Lab H2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL H2S 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H2S 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H3C 0.2 nozzle",
+        "printer_model": "Bambu Lab H3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL H3C 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H3C 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H3C 0.4 nozzle",
+        "printer_model": "Bambu Lab H3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL H3C",
+        "default_filament": "Bambu PLA Basic @BBL H3C",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H3C 0.6 nozzle",
+        "printer_model": "Bambu Lab H3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL H3C 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H3C 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab H3C 0.8 nozzle",
+        "printer_model": "Bambu Lab H3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL H3C 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL H3C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1P 0.2 nozzle",
+        "printer_model": "Bambu Lab P1P",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL P1P 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P1P 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1P 0.4 nozzle",
+        "printer_model": "Bambu Lab P1P",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL P1P",
+        "default_filament": "Bambu PLA Basic @BBL P1P",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1P 0.6 nozzle",
+        "printer_model": "Bambu Lab P1P",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL P1P 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P1P 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1P 0.8 nozzle",
+        "printer_model": "Bambu Lab P1P",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL P1P 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P1P",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1S 0.2 nozzle",
+        "printer_model": "Bambu Lab P1S",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL X1C 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1S 0.4 nozzle",
+        "printer_model": "Bambu Lab P1S",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL X1C",
+        "default_filament": "Bambu PLA Basic @BBL P1S 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1S 0.6 nozzle",
+        "printer_model": "Bambu Lab P1S",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL X1C 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P1S 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P1S 0.8 nozzle",
+        "printer_model": "Bambu Lab P1S",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL X1C 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P2S 0.2 nozzle",
+        "printer_model": "Bambu Lab P2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL P2S 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P2S 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P2S 0.4 nozzle",
+        "printer_model": "Bambu Lab P2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL P2S",
+        "default_filament": "Bambu PLA Basic @BBL P2S",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P2S 0.6 nozzle",
+        "printer_model": "Bambu Lab P2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL P2S 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P2S 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P2S 0.8 nozzle",
+        "printer_model": "Bambu Lab P2S",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL P2S 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P2S 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P3C 0.2 nozzle",
+        "printer_model": "Bambu Lab P3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL P3C 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P3C 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P3C 0.4 nozzle",
+        "printer_model": "Bambu Lab P3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL P3C",
+        "default_filament": "Bambu PLA Basic @BBL P3C",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P3C 0.6 nozzle",
+        "printer_model": "Bambu Lab P3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL P3C 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P3C 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab P3C 0.8 nozzle",
+        "printer_model": "Bambu Lab P3C",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL P3C 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL P3C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 0.2 nozzle",
+        "printer_model": "Bambu Lab X1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL X1C 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 0.4 nozzle",
+        "printer_model": "Bambu Lab X1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL X1C",
+        "default_filament": "Bambu PLA Basic @BBL X1",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 0.6 nozzle",
+        "printer_model": "Bambu Lab X1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL X1 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 0.8 nozzle",
+        "printer_model": "Bambu Lab X1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL X1 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 Carbon 0.2 nozzle",
+        "printer_model": "Bambu Lab X1 Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL X1C 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 Carbon 0.4 nozzle",
+        "printer_model": "Bambu Lab X1 Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL X1C",
+        "default_filament": "Bambu PLA Basic @BBL X1C",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 Carbon 0.6 nozzle",
+        "printer_model": "Bambu Lab X1 Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL X1C 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1 Carbon 0.8 nozzle",
+        "printer_model": "Bambu Lab X1 Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL X1C 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1E 0.2 nozzle",
+        "printer_model": "Bambu Lab X1E",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL X1C 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1E 0.4 nozzle",
+        "printer_model": "Bambu Lab X1E",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL X1C",
+        "default_filament": "Bambu PLA Basic @BBL X1C",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1E 0.6 nozzle",
+        "printer_model": "Bambu Lab X1E",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL X1C 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X1E 0.8 nozzle",
+        "printer_model": "Bambu Lab X1E",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL X1C 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X1C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X2D 0.2 nozzle",
+        "printer_model": "Bambu Lab X2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.10mm Standard @BBL X2D 0.2 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X2D 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X2D 0.4 nozzle",
+        "printer_model": "Bambu Lab X2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.20mm Standard @BBL X2D",
+        "default_filament": "Bambu PLA Basic @BBL X2D 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X2D 0.6 nozzle",
+        "printer_model": "Bambu Lab X2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.30mm Standard @BBL X2D 0.6 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X2D 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Bambu Lab X2D 0.8 nozzle",
+        "printer_model": "Bambu Lab X2D",
+        "plate_types": [
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate"
+        ],
+        "default_process": "0.40mm Standard @BBL X2D 0.8 nozzle",
+        "default_filament": "Bambu PLA Basic @BBL X2D 0.8 nozzle",
+        "unsupported": null
+      }
+    ],
+    "creality-print@7.3.2.6412+26.11.13.15": [
+      {
+        "name": "Creality CR-10 0.4 nozzle",
+        "printer_model": "Creality CR-10",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-10 0.4 nozzle",
+        "default_filament": "CR-PLA @Creality CR-10 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-10 SE 0.4 nozzle",
+        "printer_model": "Creality CR-10 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-10 SE 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality CR-10 SE 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-10 Smart 0.4 nozzle",
+        "printer_model": "Creality CR-10 Smart",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-10 Smart 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality CR-10 Smart 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-10 Smart Pro 0.4 nozzle",
+        "printer_model": "Creality CR-10 Smart Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-10 Smart Pro 0.4 nozzle",
+        "default_filament": "Ender-PLA @Creality CR-10 Smart Pro 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-10S Pro V2 0.4 nozzle",
+        "printer_model": "Creality CR-10S Pro V2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-10S Pro V2 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality CR-10S Pro V2 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-20 Pro 0.4 nozzle",
+        "printer_model": "Creality CR-20 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-20 Pro 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality CR-20 Pro 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-30 0.4 nozzle",
+        "printer_model": "Creality CR-30",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-30 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality CR-30 0.4 nozzle",
+        "unsupported": "belt printers are not supported"
+      },
+      {
+        "name": "Creality CR-6 SE 0.4 nozzle",
+        "printer_model": "Creality CR-6 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-6 SE 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality CR-6 SE 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-M4 0.4 nozzle",
+        "printer_model": "Creality CR-M4",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-M4 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality CR-M4 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality CR-M4 SE 0.4 nozzle",
+        "printer_model": "Creality CR-M4 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality CR-M4 SE 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality CR-M4 SE 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-2 Pro 0.4 nozzle",
+        "printer_model": "Creality Ender-2 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-2 Pro 0.4 nozzle",
+        "default_filament": "CR-PLA @Creality Ender-2 Pro 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 0.4 nozzle",
+        "printer_model": "Creality Ender-3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 Max 0.4 nozzle",
+        "printer_model": "Creality Ender-3 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 Max 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality Ender-3 Max 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 Max Neo 0.4 nozzle",
+        "printer_model": "Creality Ender-3 Max Neo",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 Max Neo 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality Ender-3 Max Neo 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 Neo 0.4 nozzle",
+        "printer_model": "Creality Ender-3 Neo",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 Neo 0.4 nozzle",
+        "default_filament": "Generic PLA @Creality Ender-3 Neo 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 S1 0.4 nozzle",
+        "printer_model": "Creality Ender-3 S1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 S1 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 S1 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 S1 Plus 0.4 nozzle",
+        "printer_model": "Creality Ender-3 S1 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 S1 Plus 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 S1 Plus 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 S1 Pro 0.4 nozzle",
+        "printer_model": "Creality Ender-3 S1 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 S1 Pro 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 S1 Pro 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V2 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 V2 0.4 nozzle",
+        "default_filament": "CR-PLA @Creality Ender-3 V2 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 V3 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 0.6 nozzle",
+        "printer_model": "Creality Ender-3 V3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality Ender-3 V3 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 0.8 nozzle",
+        "printer_model": "Creality Ender-3 V3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality Ender-3 V3 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 KE 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V3 KE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 V3 KE 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 KE 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Mega 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V3 Mega",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 V3 Mega 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Mega 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Mega 0.6 nozzle",
+        "printer_model": "Creality Ender-3 V3 Mega",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Ender-3 V3 Mega 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Mega 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Mega 0.8 nozzle",
+        "printer_model": "Creality Ender-3 V3 Mega",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Ender-3 V3 Mega 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Mega 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Neo 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V3 Neo",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Ender-3 V3 Neo 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Neo 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Neo 0.6 nozzle",
+        "printer_model": "Creality Ender-3 V3 Neo",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Ender-3 V3 Neo 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Neo 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Neo 0.8 nozzle",
+        "printer_model": "Creality Ender-3 V3 Neo",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Ender-3 V3 Neo 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Neo 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Plus 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 V3 Plus 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Plus 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Plus 0.6 nozzle",
+        "printer_model": "Creality Ender-3 V3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality Ender-3 V3 Plus 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Plus 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 Plus 0.8 nozzle",
+        "printer_model": "Creality Ender-3 V3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality Ender-3 V3 Plus 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 Plus 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V3 SE 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V3 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 V3 SE 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V3 SE 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-3 V4 0.4 nozzle",
+        "printer_model": "Creality Ender-3 V4",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-3 V4 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-3 V4 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-5 Max 0.4 nozzle",
+        "printer_model": "Creality Ender-5 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.2mm Standard @Creality Ender-5 Max 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-5 Max 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-5 Max 0.6 nozzle",
+        "printer_model": "Creality Ender-5 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality Ender-5 Max 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-5 Max 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-5 Max 0.8 nozzle",
+        "printer_model": "Creality Ender-5 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality Ender-5 Max 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-5 Max 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-5 Plus 0.4 nozzle",
+        "printer_model": "Creality Ender-5 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-5 Plus 0.4 nozzle",
+        "default_filament": "Ender-PLA @Creality Ender-5 Plus 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Ender-5 S1 0.4 nozzle",
+        "printer_model": "Creality Ender-5 S1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Ender-5 S1 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Ender-5 S1 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality GS-01 0.4 nozzle",
+        "printer_model": "Creality GS-01",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality GS-01 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality GS-01 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality GS-02 0.4 nozzle",
+        "printer_model": "Creality GS-02",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality GS-02 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality GS-02 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality GS-03 0.2 nozzle",
+        "printer_model": "Creality GS-03",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.1mm Standard @Creality GS-03 0.2 nozzle",
+        "default_filament": "Hyper PLA @Creality GS-03 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality GS-03 0.4 nozzle",
+        "printer_model": "Creality GS-03",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality GS-03 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality GS-03 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality GS-03 0.6 nozzle",
+        "printer_model": "Creality GS-03",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality GS-03 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality GS-03 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality GS-03 0.8 nozzle",
+        "printer_model": "Creality GS-03",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality GS-03 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality GS-03 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality GS-04 0.4 nozzle",
+        "printer_model": "Creality GS-04",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality GS-04 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality GS-04 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Hi 0.2 nozzle",
+        "printer_model": "Creality Hi",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.1mm Standard @Creality Hi 0.2 nozzle",
+        "default_filament": "Hyper PLA @Creality Hi 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Hi 0.4 nozzle",
+        "printer_model": "Creality Hi",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Hi 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Hi 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Hi 0.6 nozzle",
+        "printer_model": "Creality Hi",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Hi 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Hi 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Hi 0.8 nozzle",
+        "printer_model": "Creality Hi",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality Hi 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Hi 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 0.4 nozzle",
+        "printer_model": "Creality K1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 0.6 nozzle",
+        "printer_model": "Creality K1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K1 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 0.8 nozzle",
+        "printer_model": "Creality K1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K1 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 0.4 nozzle",
+        "printer_model": "Creality K1C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 0.6 nozzle",
+        "printer_model": "Creality K1C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K1C 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 0.8 nozzle",
+        "printer_model": "Creality K1C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K1C 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 2025_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1C 2025_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 2025_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1C_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1C_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 Max 0.4 nozzle",
+        "printer_model": "Creality K1 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1 Max 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 Max 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 Max 0.6 nozzle",
+        "printer_model": "Creality K1 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K1 Max 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 Max 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 Max 0.8 nozzle",
+        "printer_model": "Creality K1 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K1 Max 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 Max 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 Max 2025_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1 Max 2025_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1 Max 2025_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 Max 2025_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 Max_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1 Max_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1 Max_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 Max_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 SE 0.4 nozzle",
+        "printer_model": "Creality K1 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm  Standard @Creality K1 SE 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 SE 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 SE 0.6 nozzle",
+        "printer_model": "Creality K1 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K1 SE 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 SE 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 SE 0.8 nozzle",
+        "printer_model": "Creality K1 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K1 SE 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 SE 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1 SE_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1 SE_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1 SE_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1 SE_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 0.2 nozzle",
+        "printer_model": "Creality K2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality K2 0.2 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 0.4 nozzle",
+        "printer_model": "Creality K2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K2 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 0.6 nozzle",
+        "printer_model": "Creality K2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K2 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 0.8 nozzle",
+        "printer_model": "Creality K2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K2 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Plus 0.2 nozzle",
+        "printer_model": "Creality K2 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.10mm Standard @Creality K2 Plus 0.2 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 Plus 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Plus 0.4 nozzle",
+        "printer_model": "Creality K2 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K2 Plus 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 Plus 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Plus 0.6 nozzle",
+        "printer_model": "Creality K2 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K2 Plus 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 Plus 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Plus 0.8 nozzle",
+        "printer_model": "Creality K2 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K2 Plus 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 Plus 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Pro 0.2 nozzle",
+        "printer_model": "Creality K2 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality K2 Pro 0.2 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 Pro 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Pro 0.4 nozzle",
+        "printer_model": "Creality K2 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K2 Pro 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 Pro 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Pro 0.6 nozzle",
+        "printer_model": "Creality K2 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K2 Pro 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 Pro 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 Pro 0.8 nozzle",
+        "printer_model": "Creality K2 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K2 Pro 0.8 nozzle",
+        "default_filament": "Hyper PLA ",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K2 SE 0.4 nozzle",
+        "printer_model": "Creality K2 SE",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K2 SE 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K2 SE 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K3",
+        "printer_model": "Creality K3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K3",
+        "default_filament": "Hyper PLA @Creality K3",
+        "unsupported": null
+      },
+      {
+        "name": "Creality mBox 0.4 nozzle",
+        "printer_model": "Creality mBox",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality mBox 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality mBox 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sermoon D3 0.4 nozzle",
+        "printer_model": "Creality Sermoon D3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Sermoon D3 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Sermoon D3 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sermoon D3 Pro 0.4 nozzle",
+        "printer_model": "Creality Sermoon D3 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Sermoon D3 Pro 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Sermoon D3 Pro 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sermoon M300 0.4 nozzle",
+        "printer_model": "Creality Sermoon M300",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Sermoon M300 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Sermoon M300 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sermoon M300 0.6 nozzle",
+        "printer_model": "Creality Sermoon M300",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality Sermoon M300 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Sermoon M300 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sermoon M300 0.8 nozzle",
+        "printer_model": "Creality Sermoon M300",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality Sermoon M300 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Sermoon M300 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sermoon V1 Pro 0.4 nozzle",
+        "printer_model": "Creality Sermoon V1 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Sermoon V1 Pro 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Sermoon V1 Pro 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sonic_Ender-3 S1 0.4 nozzle",
+        "printer_model": "Creality Sonic_Ender-3 S1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Sonic_Ender-3 S1 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Sonic_Ender-3 S1 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Sonic_Ender-5 S1 0.4 nozzle",
+        "printer_model": "Creality Sonic_Ender-5 S1",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality Sonic_Ender-5 S1 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Sonic_Ender-5 S1 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Z2 0.4 nozzle",
+        "printer_model": "Creality Z2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Z2 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality Z2 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Z2 0.6 nozzle",
+        "printer_model": "Creality Z2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Z2 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality Z2 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality Z2 0.8 nozzle",
+        "printer_model": "Creality Z2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": " @Creality Z2 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality Z2 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "SPARKX i7 0.2 nozzle",
+        "printer_model": "SPARKX i7",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.10mm Standard @SPARKX i7 0.2 nozzle",
+        "default_filament": "Hyper PLA @SPARKX i7 0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "SPARKX i7 0.4 nozzle",
+        "printer_model": "SPARKX i7",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @SPARKX i7 0.4 nozzle",
+        "default_filament": "Hyper PLA @SPARKX i7 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "SPARKX i7 0.6 nozzle",
+        "printer_model": "SPARKX i7",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @SPARKX i7 0.6 nozzle",
+        "default_filament": "Hyper PLA @SPARKX i7 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "SPARKX i7 0.8 nozzle",
+        "printer_model": "SPARKX i7",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @SPARKX i7 0.8 nozzle",
+        "default_filament": "Hyper PLA @SPARKX i7 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "SPARKX i8 0.4 nozzle",
+        "printer_model": "SPARKX i8",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @SPARKX i8 0.4 nozzle",
+        "default_filament": "Hyper PLA @SPARKX i8 0.4 nozzle",
+        "unsupported": null
+      }
+    ],
+    "elegoo-slicer@1.5.3.5+01.05.03.08": [
+      {
+        "name": "Elegoo Centauri 0.2 nozzle",
+        "printer_model": "Elegoo Centauri",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo C 0.2 nozzle",
+        "default_filament": "Elegoo PLA @EC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri 0.4 nozzle",
+        "printer_model": "Elegoo Centauri",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo C 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri 0.6 nozzle",
+        "printer_model": "Elegoo Centauri",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo C 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri 0.8 nozzle",
+        "printer_model": "Elegoo Centauri",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo C 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri 2 0.2 nozzle",
+        "printer_model": "Elegoo Centauri 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo C2 0.2 nozzle",
+        "default_filament": "Elegoo PLA @EC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri 2 0.4 nozzle",
+        "printer_model": "Elegoo Centauri 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo C2 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri 2 0.6 nozzle",
+        "printer_model": "Elegoo Centauri 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo C2 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri 2 0.8 nozzle",
+        "printer_model": "Elegoo Centauri 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo C2 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 0.2 nozzle",
+        "printer_model": "Elegoo Centauri Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo CC 0.2 nozzle",
+        "default_filament": "Elegoo PLA @ECC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 0.4 nozzle",
+        "printer_model": "Elegoo Centauri Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo CC 0.4 nozzle",
+        "default_filament": "Elegoo PLA @ECC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 0.6 nozzle",
+        "printer_model": "Elegoo Centauri Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo CC 0.6 nozzle",
+        "default_filament": "Elegoo PLA @ECC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 0.8 nozzle",
+        "printer_model": "Elegoo Centauri Carbon",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo CC 0.8 nozzle",
+        "default_filament": "Elegoo PLA @ECC",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 2 0.2 nozzle",
+        "printer_model": "Elegoo Centauri Carbon 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo CC2 0.2 nozzle",
+        "default_filament": "Elegoo PLA @ECC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 2 0.4 nozzle",
+        "printer_model": "Elegoo Centauri Carbon 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo CC2 0.4 nozzle",
+        "default_filament": "Elegoo PLA @ECC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 2 0.6 nozzle",
+        "printer_model": "Elegoo Centauri Carbon 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo CC2 0.6 nozzle",
+        "default_filament": "Elegoo PLA @ECC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Centauri Carbon 2 0.8 nozzle",
+        "printer_model": "Elegoo Centauri Carbon 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo CC2 0.8 nozzle",
+        "default_filament": "Elegoo PLA @ECC2",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 0.4 nozzle",
+        "printer_model": "Elegoo Neptune",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo Neptune 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 0.6 nozzle",
+        "printer_model": "Elegoo Neptune",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo Neptune 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 0.8 nozzle",
+        "printer_model": "Elegoo Neptune",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo Neptune 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo Neptune 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo Neptune 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 2",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo Neptune 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2D 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 2D",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo Neptune 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2D 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 2D",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo Neptune 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2D 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 2D",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo Neptune 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2S 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 2S",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo Neptune 0.4 nozzle",
+        "default_filament": "Generic PLA @Elegoo",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2S 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 2S",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo Neptune 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 2S 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 2S",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo Neptune 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo Neptune 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo Neptune 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 3",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo Neptune 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Max 0.2 nozzle",
+        "printer_model": "Elegoo Neptune 3 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo N3Max 0.2 nozzle",
+        "default_filament": "Elegoo PLA @0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Max 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 3 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo N3Max 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Max 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 3 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo N3Max 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Max 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 3 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo N3Max 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Max 1.0 nozzle",
+        "printer_model": "Elegoo Neptune 3 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo N3Max 1.0 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Plus 0.2 nozzle",
+        "printer_model": "Elegoo Neptune 3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo N3Plus 0.2 nozzle",
+        "default_filament": "Elegoo PLA @0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Plus 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo N3Plus 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Plus 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo N3Plus 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Plus 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo N3Plus 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Plus 1.0 nozzle",
+        "printer_model": "Elegoo Neptune 3 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo N3Plus 1.0 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Pro 0.2 nozzle",
+        "printer_model": "Elegoo Neptune 3 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo N3Pro 0.2 nozzle",
+        "default_filament": "Elegoo PLA @0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Pro 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 3 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo N3Pro 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Pro 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 3 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo N3Pro 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Pro 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 3 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo N3Pro 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 3 Pro 1.0 nozzle",
+        "printer_model": "Elegoo Neptune 3 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo N3Pro 1.0 nozzle",
+        "default_filament": "Elegoo PLA @EN3 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 0.2 nozzle",
+        "printer_model": "Elegoo Neptune 4",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo N4 0.2 nozzle",
+        "default_filament": "Elegoo PLA @0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 4",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo N4 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 4",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo N4 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 4",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo N4 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 1.0 nozzle",
+        "printer_model": "Elegoo Neptune 4",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo N4 1.0 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Max 0.2 nozzle",
+        "printer_model": "Elegoo Neptune 4 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo N4Max 0.2 nozzle",
+        "default_filament": "Elegoo PLA @0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Max 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 4 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo N4Max 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Max 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 4 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo N4Max 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Max 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 4 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo N4Max 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Max 1.0 nozzle",
+        "printer_model": "Elegoo Neptune 4 Max",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo N4Max 1.0 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Plus 0.2 nozzle",
+        "printer_model": "Elegoo Neptune 4 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo N4Plus 0.2 nozzle",
+        "default_filament": "Elegoo PLA @0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Plus 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 4 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo N4Plus 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Plus 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 4 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo N4Plus 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Plus 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 4 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo N4Plus 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Plus 1.0 nozzle",
+        "printer_model": "Elegoo Neptune 4 Plus",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo N4Plus 1.0 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Pro 0.2 nozzle",
+        "printer_model": "Elegoo Neptune 4 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.10mm Standard @Elegoo N4Pro 0.2 nozzle",
+        "default_filament": "Elegoo PLA @0.2 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Pro 0.4 nozzle",
+        "printer_model": "Elegoo Neptune 4 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo N4Pro 0.4 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Pro 0.6 nozzle",
+        "printer_model": "Elegoo Neptune 4 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo N4Pro 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Pro 0.8 nozzle",
+        "printer_model": "Elegoo Neptune 4 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo N4Pro 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune 4 Pro 1.0 nozzle",
+        "printer_model": "Elegoo Neptune 4 Pro",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo N4Pro 1.0 nozzle",
+        "default_filament": "Elegoo PLA @EN4 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune X 0.4 nozzle",
+        "printer_model": "Elegoo Neptune X",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo Neptune 0.4 nozzle",
+        "default_filament": "Generic PLA @Elegoo",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune X 0.6 nozzle",
+        "printer_model": "Elegoo Neptune X",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo Neptune 0.6 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo Neptune X 0.8 nozzle",
+        "printer_model": "Elegoo Neptune X",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo Neptune 0.8 nozzle",
+        "default_filament": "Elegoo PLA @EN2 Series",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo OrangeStorm Giga 0.4 nozzle",
+        "printer_model": "Elegoo OrangeStorm Giga",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.20mm Standard @Elegoo Giga 0.4 nozzle",
+        "default_filament": "Elegoo PLA @Elegoo Giga",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo OrangeStorm Giga 0.6 nozzle",
+        "printer_model": "Elegoo OrangeStorm Giga",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.30mm Standard @Elegoo Giga 0.6 nozzle",
+        "default_filament": "Elegoo PLA @Elegoo Giga",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo OrangeStorm Giga 0.8 nozzle",
+        "printer_model": "Elegoo OrangeStorm Giga",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.40mm Standard @Elegoo Giga 0.8 nozzle",
+        "default_filament": "Elegoo PLA @Elegoo Giga",
+        "unsupported": null
+      },
+      {
+        "name": "Elegoo OrangeStorm Giga 1.0 nozzle",
+        "printer_model": "Elegoo OrangeStorm Giga",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Supertack Plate",
+          "Textured Cool Plate"
+        ],
+        "default_process": "0.50mm Standard @Elegoo Giga 1.0 nozzle",
+        "default_filament": "Elegoo PLA @Elegoo Giga",
+        "unsupported": null
+      }
+    ],
+    "prusa-slicer@2.9.7+2.5.18": [
+      {
+        "name": "Original Prusa i3 MK2.5",
+        "printer_model": "MK2.5",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 0.25 nozzle",
+        "printer_model": "MK2.5",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 0.6 nozzle",
+        "printer_model": "MK2.5",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 0.8 nozzle",
+        "printer_model": "MK2.5",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 MMU2",
+        "printer_model": "MK2.5MMU2",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL @MK2.5",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 MMU2 0.25 nozzle",
+        "printer_model": "MK2.5MMU2",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_filament": "Prusament PLA @MMU 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 MMU2 0.6 nozzle",
+        "printer_model": "MK2.5MMU2",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 MMU2 Single",
+        "printer_model": "MK2.5MMU2",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL @MK2.5",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 MMU2 Single 0.25 nozzle",
+        "printer_model": "MK2.5MMU2",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 MMU2 Single 0.6 nozzle",
+        "printer_model": "MK2.5MMU2",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5 MMU2 Single 0.8 nozzle",
+        "printer_model": "MK2.5MMU2",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S",
+        "printer_model": "MK2.5S",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S 0.25 nozzle",
+        "printer_model": "MK2.5S",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S 0.6 nozzle",
+        "printer_model": "MK2.5S",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S 0.8 nozzle",
+        "printer_model": "MK2.5S",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S MMU2S",
+        "printer_model": "MK2.5SMMU2S",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL @MK2.5",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S MMU2S 0.25 nozzle",
+        "printer_model": "MK2.5SMMU2S",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_filament": "Prusament PLA @MMU 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S MMU2S 0.6 nozzle",
+        "printer_model": "MK2.5SMMU2S",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S MMU2S Single",
+        "printer_model": "MK2.5SMMU2S",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL @MK2.5",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S MMU2S Single 0.25 nozzle",
+        "printer_model": "MK2.5SMMU2S",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S MMU2S Single 0.6 nozzle",
+        "printer_model": "MK2.5SMMU2S",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2.5S MMU2S Single 0.8 nozzle",
+        "printer_model": "MK2.5SMMU2S",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2S",
+        "printer_model": "MK2S",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2S 0.25 nozzle",
+        "printer_model": "MK2S",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2S 0.6 nozzle",
+        "printer_model": "MK2S",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2S MMU1",
+        "printer_model": "MK2SMM",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2S MMU1 0.6 nozzle",
+        "printer_model": "MK2SMM",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2S MMU1 Single",
+        "printer_model": "MK2SMM",
+        "plate_types": [],
+        "default_process": "0.15mm OPTIMAL",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK2S MMU1 Single 0.6 nozzle",
+        "printer_model": "MK2SMM",
+        "plate_types": [],
+        "default_process": "0.20mm NORMAL @0.6 nozzle",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3",
+        "printer_model": "MK3",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 0.25 nozzle",
+        "printer_model": "MK3",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 0.6 nozzle",
+        "printer_model": "MK3",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 0.8 nozzle",
+        "printer_model": "MK3",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 MMU2",
+        "printer_model": "MK3MMU2",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 MMU2 0.25 nozzle",
+        "printer_model": "MK3MMU2",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA @MMU 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 MMU2 0.6 nozzle",
+        "printer_model": "MK3MMU2",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 MMU2 Single",
+        "printer_model": "MK3MMU2",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 MMU2 Single 0.25 nozzle",
+        "printer_model": "MK3MMU2",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 MMU2 Single 0.6 nozzle",
+        "printer_model": "MK3MMU2",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3 MMU2 Single 0.8 nozzle",
+        "printer_model": "MK3MMU2",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+",
+        "printer_model": "MK3S",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ 0.25 nozzle",
+        "printer_model": "MK3S",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ 0.6 nozzle",
+        "printer_model": "MK3S",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ 0.8 nozzle",
+        "printer_model": "MK3S",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU2S",
+        "printer_model": "MK3SMMU2S",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU2S 0.25 nozzle",
+        "printer_model": "MK3SMMU2S",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA @MMU 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU2S 0.6 nozzle",
+        "printer_model": "MK3SMMU2S",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU2S Single",
+        "printer_model": "MK3SMMU2S",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU2S Single 0.25 nozzle",
+        "printer_model": "MK3SMMU2S",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU2S Single 0.6 nozzle",
+        "printer_model": "MK3SMMU2S",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU2S Single 0.8 nozzle",
+        "printer_model": "MK3SMMU2S",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU3",
+        "printer_model": "MK3SMMU3",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU3 0.25 nozzle",
+        "printer_model": "MK3SMMU3",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA @MMU 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU3 0.6 nozzle",
+        "printer_model": "MK3SMMU3",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU3 Single",
+        "printer_model": "MK3SMMU3",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU3 Single 0.25 nozzle",
+        "printer_model": "MK3SMMU3",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU3 Single 0.6 nozzle",
+        "printer_model": "MK3SMMU3",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MK3",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa i3 MK3S & MK3S+ MMU3 Single 0.8 nozzle",
+        "printer_model": "MK3SMMU3",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+",
+        "printer_model": "MINI",
+        "plate_types": [],
+        "default_process": "0.15mm QUALITY @MINI",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+ 0.25 nozzle",
+        "printer_model": "MINI",
+        "plate_types": [],
+        "default_process": "0.10mm DETAIL @0.25 nozzle MINI",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+ 0.6 nozzle",
+        "printer_model": "MINI",
+        "plate_types": [],
+        "default_process": "0.30mm QUALITY @0.6 nozzle MINI",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+ 0.8 nozzle",
+        "printer_model": "MINI",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @0.8 nozzle MINI",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+ Input Shaper",
+        "printer_model": "MINIIS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MINIIS 0.4",
+        "default_filament": "Prusament PLA @MINIIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+ Input Shaper 0.25 nozzle",
+        "printer_model": "MINIIS",
+        "plate_types": [],
+        "default_process": "0.12mm SPEED @MINIIS 0.25",
+        "default_filament": "Prusament PLA @MINIIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+ Input Shaper 0.6 nozzle",
+        "printer_model": "MINIIS",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MINIIS 0.6",
+        "default_filament": "Prusament PLA @MINIIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MINI & MINI+ Input Shaper 0.8 nozzle",
+        "printer_model": "MINIIS",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @MINIIS 0.8",
+        "default_filament": "Prusament PLA @0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S 0.25 nozzle",
+        "printer_model": "MK3.5",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @MK3.5 0.25",
+        "default_filament": "Prusament PLA @MK3.5",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S 0.3 nozzle",
+        "printer_model": "MK3.5",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @MK3.5 0.3",
+        "default_filament": "Prusament PLA @MK3.5",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S 0.4 nozzle",
+        "printer_model": "MK3.5",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK3.5 0.4",
+        "default_filament": "Prusament PLA @MK3.5",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S 0.5 nozzle",
+        "printer_model": "MK3.5",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK3.5 0.5",
+        "default_filament": "Prusament PLA @MK3.5",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S 0.6 nozzle",
+        "printer_model": "MK3.5",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK3.5 0.6",
+        "default_filament": "Prusament PLA @MK3.5",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S 0.8 nozzle",
+        "printer_model": "MK3.5",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @MK3.5 0.8",
+        "default_filament": "Prusament PLA",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S MMU3 0.25 nozzle",
+        "printer_model": "MK3.5MMU3",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @MK3.5 0.25",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S MMU3 0.4 nozzle",
+        "printer_model": "MK3.5MMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK3.5 0.4",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.5 & MK3.5S MMU3 0.6 nozzle",
+        "printer_model": "MK3.5MMU3",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK3.5 0.6",
+        "default_filament": "Prusament PLA @MMU",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 0.25 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @MK4IS 0.25",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 0.3 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @MK4IS 0.3",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 0.4 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS 0.4",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 0.5 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS 0.5",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 0.6 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4IS 0.6",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 0.8 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @MK4IS 0.8",
+        "default_filament": "Prusament PLA @PG 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 HF0.4 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 HF0.5 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS HF0.5",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 HF0.6 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4IS HF0.6",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 HF0.8 nozzle",
+        "printer_model": "MK3.9",
+        "plate_types": [],
+        "default_process": "0.40mm SPEED @MK4IS HF0.8",
+        "default_filament": "Prusament PLA @HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 MMU3 0.4 nozzle",
+        "printer_model": "MK3.9MMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS 0.4",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 MMU3 0.6 nozzle",
+        "printer_model": "MK3.9MMU3",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4IS 0.6",
+        "default_filament": "Prusament PLA @PGIS 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9 MMU3 HF0.4 nozzle",
+        "printer_model": "MK3.9MMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S 0.25 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @MK4S 0.25",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S 0.3 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @MK4S 0.3",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S 0.4 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S 0.4",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S 0.5 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S 0.5",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S 0.6 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4S 0.6",
+        "default_filament": "Prusament PLA @MK4S 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S 0.8 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @MK4S 0.8",
+        "default_filament": "Prusament PLA @MK4S 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S HF0.4 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S HF0.5 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S HF0.5",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S HF0.6 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.32mm SPEED @MK4S HF0.6",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S HF0.8 nozzle",
+        "printer_model": "MK3.9S",
+        "plate_types": [],
+        "default_process": "0.40mm STRUCTURAL @MK4S HF0.8",
+        "default_filament": "Prusament PLA @HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S MMU3 0.4 nozzle",
+        "printer_model": "MK3.9SMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S 0.4",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S MMU3 0.6 nozzle",
+        "printer_model": "MK3.9SMMU3",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4S 0.6",
+        "default_filament": "Prusament PLA @MK4S 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK3.9S MMU3 HF0.4 nozzle",
+        "printer_model": "MK3.9SMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 0.25 nozzle",
+        "printer_model": "MK4",
+        "plate_types": [],
+        "default_process": "0.12mm QUALITY @MK4 0.25",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 0.3 nozzle",
+        "printer_model": "MK4",
+        "plate_types": [],
+        "default_process": "0.16mm SPEED @MK4 0.3",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 0.4 nozzle",
+        "printer_model": "MK4",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @MK4 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 0.5 nozzle",
+        "printer_model": "MK4",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @MK4 0.5",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 0.6 nozzle",
+        "printer_model": "MK4",
+        "plate_types": [],
+        "default_process": "0.25mm QUALITY @MK4 0.6",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 0.8 nozzle",
+        "printer_model": "MK4",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @MK4 0.8",
+        "default_filament": "Prusament PLA @PG 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper 0.25 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @MK4IS 0.25",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper 0.3 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @MK4IS 0.3",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper 0.4 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS 0.4",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper 0.5 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS 0.5",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper 0.6 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4IS 0.6",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper 0.8 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @MK4IS 0.8",
+        "default_filament": "Prusament PLA @PG 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper HF0.4 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper HF0.5 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS HF0.5",
+        "default_filament": "Prusament PLA @HF0.5",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper HF0.6 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4IS HF0.6",
+        "default_filament": "Prusament PLA @HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 Input Shaper HF0.8 nozzle",
+        "printer_model": "MK4IS",
+        "plate_types": [],
+        "default_process": "0.40mm SPEED @MK4IS HF0.8",
+        "default_filament": "Prusament PLA @HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 MMU3 0.4 nozzle",
+        "printer_model": "MK4ISMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS 0.4",
+        "default_filament": "Prusament PLA @PGIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 MMU3 0.6 nozzle",
+        "printer_model": "MK4ISMMU3",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4IS 0.6",
+        "default_filament": "Prusament PLA @PGIS 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4 MMU3 HF0.4 nozzle",
+        "printer_model": "MK4ISMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4IS HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S 0.25 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @MK4S 0.25",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S 0.3 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @MK4S 0.3",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S 0.4 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S 0.4",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S 0.5 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S 0.5",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S 0.6 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4S 0.6",
+        "default_filament": "Prusament PLA @MK4S 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S 0.8 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @MK4S 0.8",
+        "default_filament": "Prusament PLA @MK4S 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S HF0.4 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S HF0.5 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S HF0.5",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S HF0.6 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.32mm SPEED @MK4S HF0.6",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S HF0.8 nozzle",
+        "printer_model": "MK4S",
+        "plate_types": [],
+        "default_process": "0.40mm STRUCTURAL @MK4S HF0.8",
+        "default_filament": "Prusament PLA @HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S MMU3 0.4 nozzle",
+        "printer_model": "MK4SMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S 0.4",
+        "default_filament": "Prusament PLA @MK4S",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S MMU3 0.6 nozzle",
+        "printer_model": "MK4SMMU3",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @MK4S 0.6",
+        "default_filament": "Prusament PLA @MK4S 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa MK4S MMU3 HF0.4 nozzle",
+        "printer_model": "MK4SMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @MK4S HF0.4",
+        "default_filament": "Prusament PLA @HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.25 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.12mm QUALITY @XL 0.25",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.3 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.16mm SPEED @XL 0.3",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.4 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.5 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.5",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.6 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.25mm QUALITY @XL 0.6",
+        "default_filament": "Prusament PLA @PG 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.8 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @XL 0.8",
+        "default_filament": "Prusament PLA @PG 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T 0.25 nozzle",
+        "printer_model": "XL2",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T 0.3 nozzle",
+        "printer_model": "XL2",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T 0.4 nozzle",
+        "printer_model": "XL2",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T 0.5 nozzle",
+        "printer_model": "XL2",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T 0.6 nozzle",
+        "printer_model": "XL2",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T 0.8 nozzle",
+        "printer_model": "XL2",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper 0.25 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper 0.3 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper 0.4 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper 0.5 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper 0.6 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper 0.8 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper HF0.4 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS HF0.4",
+        "default_filament": "Prusament PLA @XL HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper HF0.5 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS HF0.5",
+        "default_filament": "Prusament PLA @XL HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper HF0.6 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @XLIS HF0.6",
+        "default_filament": "Prusament PLA @XL HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 2T Input Shaper HF0.8 nozzle",
+        "printer_model": "XL2IS",
+        "plate_types": [],
+        "default_process": "0.40mm SPEED @XLIS HF0.8",
+        "default_filament": "Prusament PLA @XL HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T 0.25 nozzle",
+        "printer_model": "XL5",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T 0.3 nozzle",
+        "printer_model": "XL5",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T 0.4 nozzle",
+        "printer_model": "XL5",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T 0.5 nozzle",
+        "printer_model": "XL5",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T 0.6 nozzle",
+        "printer_model": "XL5",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T 0.8 nozzle",
+        "printer_model": "XL5",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper 0.25 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper 0.3 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper 0.4 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper 0.5 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper 0.6 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper 0.8 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper HF0.4 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS HF0.4",
+        "default_filament": "Prusament PLA @XL HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper HF0.5 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS HF0.5",
+        "default_filament": "Prusament PLA @XL HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper HF0.6 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @XLIS HF0.6",
+        "default_filament": "Prusament PLA @XL HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL - 5T Input Shaper HF0.8 nozzle",
+        "printer_model": "XL5IS",
+        "plate_types": [],
+        "default_process": "0.40mm SPEED @XLIS HF0.8",
+        "default_filament": "Prusament PLA @XL HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper 0.25 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.12mm SPEED @XLIS 0.25",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper 0.3 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.16mm SPEED @XLIS 0.3",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper 0.4 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.4",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper 0.5 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS 0.5",
+        "default_filament": "Prusament PLA @XLIS",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper 0.6 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @XLIS 0.6",
+        "default_filament": "Prusament PLA @XL 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper 0.8 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @XLIS 0.8",
+        "default_filament": "Prusament PLA @XL 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper HF0.4 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS HF0.4",
+        "default_filament": "Prusament PLA @XL HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper HF0.5 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @XLIS HF0.5",
+        "default_filament": "Prusament PLA @XL HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper HF0.6 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @XLIS HF0.6",
+        "default_filament": "Prusament PLA @XL HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL Input Shaper HF0.8 nozzle",
+        "printer_model": "XLIS",
+        "plate_types": [],
+        "default_process": "0.40mm SPEED @XLIS HF0.8",
+        "default_filament": "Prusament PLA @XL HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One 0.25 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @COREONE 0.25",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One 0.3 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @COREONE 0.3",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One 0.4 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE 0.4",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One 0.5 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE 0.5",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One 0.6 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @COREONE 0.6",
+        "default_filament": "Prusament PLA @COREONE 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One 0.8 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @COREONE 0.8",
+        "default_filament": "Prusament PLA @COREONE 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One HF0.4 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.20mm BALANCED @COREONE HF0.4",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One HF0.5 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE HF0.5",
+        "default_filament": "Prusament PLA @COREONE HF0.5",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One HF0.6 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.32mm SPEED @COREONE HF0.6",
+        "default_filament": "Prusament PLA @COREONE HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One HF0.8 nozzle",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.40mm STRUCTURAL @COREONE HF0.8",
+        "default_filament": "Prusament PLA @COREONE HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One HT Hotend 0.4",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE 0.4",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One HT Hotend 0.6",
+        "printer_model": "COREONE",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @COREONE 0.6",
+        "default_filament": "Prusament PLA @COREONE 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 4T 0.25 nozzle",
+        "printer_model": "COREONE_INDX4T",
+        "plate_types": [],
+        "default_process": "0.10mm Fine ★ @COREONEINDX 0.25",
+        "default_filament": "Prusament PLA @COREONEINDX 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 4T HF0.4 nozzle",
+        "printer_model": "COREONE_INDX4T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @COREONEINDX HF0.4",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 4T HF0.6 nozzle",
+        "printer_model": "COREONE_INDX4T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @COREONEINDX HF0.6",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 4T HF0.8 nozzle",
+        "printer_model": "COREONE_INDX4T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @COREONEINDX HF0.8",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 8T 0.25 nozzle",
+        "printer_model": "COREONE_INDX8T",
+        "plate_types": [],
+        "default_process": "0.10mm Fine ★ @COREONEINDX 0.25",
+        "default_filament": "Prusament PLA @COREONEINDX 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 8T HF0.4 nozzle",
+        "printer_model": "COREONE_INDX8T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @COREONEINDX HF0.4",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 8T HF0.6 nozzle",
+        "printer_model": "COREONE_INDX8T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @COREONEINDX HF0.6",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One INDX 8T HF0.8 nozzle",
+        "printer_model": "COREONE_INDX8T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @COREONEINDX HF0.8",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L 0.25 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @COREONEL 0.25",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L 0.3 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @COREONEL 0.3",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L 0.4 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONEL 0.4",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L 0.5 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONEL 0.5",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L 0.6 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @COREONEL 0.6",
+        "default_filament": "Prusament PLA @COREONE 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L 0.8 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @COREONEL 0.8",
+        "default_filament": "Prusament PLA @COREONE 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L HF0.4 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONEL HF0.4",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L HF0.5 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONEL HF0.5",
+        "default_filament": "Prusament PLA @COREONE HF0.5",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L HF0.6 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.32mm SPEED @COREONEL HF0.6",
+        "default_filament": "Prusament PLA @COREONE HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L HF0.8 nozzle",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.40mm STRUCTURAL @COREONEL HF0.8",
+        "default_filament": "Prusament PLA @COREONE HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L HT Hotend 0.4",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONEL 0.4",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L HT Hotend 0.6",
+        "printer_model": "COREONEL",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @COREONEL 0.6",
+        "default_filament": "Prusament PLA @COREONE 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 4T 0.25 nozzle",
+        "printer_model": "COREONEL_INDX4T",
+        "plate_types": [],
+        "default_process": "0.10mm Fine ★ @COREONELINDX 0.25",
+        "default_filament": "Prusament PLA @COREONEINDX 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 4T HF0.4 nozzle",
+        "printer_model": "COREONEL_INDX4T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @COREONELINDX HF0.4",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 4T HF0.6 nozzle",
+        "printer_model": "COREONEL_INDX4T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @COREONELINDX HF0.6",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 4T HF0.8 nozzle",
+        "printer_model": "COREONEL_INDX4T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @COREONELINDX HF0.8",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 8T 0.25 nozzle",
+        "printer_model": "COREONEL_INDX8T",
+        "plate_types": [],
+        "default_process": "0.10mm Fine ★ @COREONELINDX 0.25",
+        "default_filament": "Prusament PLA @COREONEINDX 0.25",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 8T HF0.4 nozzle",
+        "printer_model": "COREONEL_INDX8T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @COREONELINDX HF0.4",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 8T HF0.6 nozzle",
+        "printer_model": "COREONEL_INDX8T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @COREONELINDX HF0.6",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L INDX 8T HF0.8 nozzle",
+        "printer_model": "COREONEL_INDX8T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @COREONELINDX HF0.8",
+        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L MMU3 0.4 nozzle",
+        "printer_model": "COREONELMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONEL HF0.4",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L MMU3 0.6 nozzle",
+        "printer_model": "COREONELMMU3",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @COREONEL 0.6",
+        "default_filament": "Prusament PLA @COREONE HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One L MMU3 HF0.4 nozzle",
+        "printer_model": "COREONELMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONEL HF0.4",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One MMU3 0.4 nozzle",
+        "printer_model": "COREONEMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE HF0.4",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One MMU3 0.6 nozzle",
+        "printer_model": "COREONEMMU3",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @COREONE 0.6",
+        "default_filament": "Prusament PLA @COREONE HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa CORE One MMU3 HF0.4 nozzle",
+        "printer_model": "COREONEMMU3",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE HF0.4",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak 0.25 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.12mm STRUCTURAL @COREONE 0.25",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak 0.3 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.16mm STRUCTURAL @COREONE 0.3",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak 0.4 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE 0.4",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak 0.5 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE 0.5",
+        "default_filament": "Prusament PLA @COREONE",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak 0.6 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.25mm SPEED @COREONE 0.6",
+        "default_filament": "Prusament PLA @COREONE 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak 0.8 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @COREONE 0.8",
+        "default_filament": "Prusament PLA @COREONE 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak HF0.4 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.20mm BALANCED @COREONE HF0.4",
+        "default_filament": "Prusament PLA @COREONE HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak HF0.5 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.20mm SPEED @COREONE HF0.5",
+        "default_filament": "Prusament PLA @COREONE HF0.5",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak HF0.6 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.32mm SPEED @COREONE HF0.6",
+        "default_filament": "Prusament PLA @COREONE HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa Signature Oak HF0.8 nozzle",
+        "printer_model": "COREONEOAK",
+        "plate_types": [],
+        "default_process": "0.40mm STRUCTURAL @COREONE HF0.8",
+        "default_filament": "Prusament PLA @COREONE HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 0.25 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.10mm Fine ★ @XL+ 0.25",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 0.3 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.15mm Detail ★ @XL+ 0.3",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 0.4 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @XL+ 0.4",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 0.5 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.25mm Draft ★ @XL+ 0.5",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 0.6 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @XL+ 0.6",
+        "default_filament": "Prusament PLA @XL+ 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 0.8 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @XL+ 0.8",
+        "default_filament": "Prusament PLA @XL+ 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T 0.25 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.10mm Fine ★ @XL+ 0.25",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T 0.3 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.15mm Detail ★ @XL+ 0.3",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T 0.4 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @XL+ 0.4",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T 0.5 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.25mm Draft ★ @XL+ 0.5",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T 0.6 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @XL+ 0.6",
+        "default_filament": "Prusament PLA @XL+ 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T 0.8 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @XL+ 0.8",
+        "default_filament": "Prusament PLA @XL+ 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T HF0.4 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @XL+ HF0.4",
+        "default_filament": "Prusament PLA @XL+ HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T HF0.5 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.25mm Draft ★ @XL+ HF0.5",
+        "default_filament": "Prusament PLA @XL+ HF0.5",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T HF0.6 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @XL+ HF0.6",
+        "default_filament": "Prusament PLA @XL+ HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 2T HF0.8 nozzle",
+        "printer_model": "XLP2T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @XL+ HF0.8",
+        "default_filament": "Prusament PLA @XL+ HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T 0.25 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.10mm Fine ★ @XL+ 0.25",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T 0.3 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.15mm Detail ★ @XL+ 0.3",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T 0.4 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @XL+ 0.4",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T 0.5 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.25mm Draft ★ @XL+ 0.5",
+        "default_filament": "Prusament PLA @XL+",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T 0.6 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @XL+ 0.6",
+        "default_filament": "Prusament PLA @XL+ 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T 0.8 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @XL+ 0.8",
+        "default_filament": "Prusament PLA @XL+ 0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T HF0.4 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @XL+ HF0.4",
+        "default_filament": "Prusament PLA @XL+ HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T HF0.5 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.25mm Draft ★ @XL+ HF0.5",
+        "default_filament": "Prusament PLA @XL+ HF0.5",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T HF0.6 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @XL+ HF0.6",
+        "default_filament": "Prusament PLA @XL+ HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ 5T HF0.8 nozzle",
+        "printer_model": "XLP5T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @XL+ HF0.8",
+        "default_filament": "Prusament PLA @XL+ HF0.8",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ HF0.4 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.20mm Balanced ★ @XL+ HF0.4",
+        "default_filament": "Prusament PLA @XL+ HF0.4",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ HF0.5 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.25mm Draft ★ @XL+ HF0.5",
+        "default_filament": "Prusament PLA @XL+ HF0.5",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ HF0.6 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.30mm Coarse ★ @XL+ HF0.6",
+        "default_filament": "Prusament PLA @XL+ HF0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Prusa XL+ HF0.8 nozzle",
+        "printer_model": "XLP1T",
+        "plate_types": [],
+        "default_process": "0.40mm Extra Coarse ★ @XL+ HF0.8",
+        "default_filament": "Prusament PLA @XL+ HF0.8",
+        "unsupported": null
+      }
+    ]
+  }
+}

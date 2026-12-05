@@ -1,0 +1,62 @@
+// The engine catalogue as scripts/snapshot-engines.mjs saved it at build time, for server rendering, search and llms.txt.
+import data from '@/data/engines.json';
+import { changeText, changelog, group, longDate, newestOf, retiringText, sampleCurl, sampleFor, slicerName, usable, type Engine, type PrinterMap } from './live';
+
+export const SNAPSHOT = data as { taken_at: string; engines: Engine[]; printers: PrinterMap };
+const { engines, printers } = SNAPSHOT;
+
+export const slicers = () => group(usable(engines)).map((g) => g.slicer);
+export const newestPrinters = (slicer: string) => {
+  const e = newestOf(engines, slicer);
+  return e ? { release: e.id, printers: printers[e.id] ?? [] } : null;
+};
+
+const asOf = `From the engine catalogue on ${longDate(SNAPSHOT.taken_at)}.`;
+
+// Markdown stand-ins for the live components, so llms.txt and "Copy for AI" carry the same facts as the page.
+const MARKDOWN: Record<string, () => string> = {
+  EnginePicker() {
+    const e = usable(engines)[0];
+    const sample = e && sampleFor(e, printers[e.id] ?? []);
+    return sample ? `${asOf} Every value below is a real name on ${e.id}.\n\n\`\`\`bash\n${sampleCurl(sample)}\n\`\`\`` : '';
+  },
+  SupportedVersions() {
+    return group(usable(engines)).map((g) => [
+      `### ${slicerName(g.slicer)}`, '',
+      '| Version | Preset versions | Released | Retires |', '|---|---|---|---|',
+      ...g.versions.map((v) => `| ${v.version} | ${v.releases.map((r) => `${r.profiles} (${r.status})`).join(', ')} | ${longDate(v.released)} | ${longDate(v.releases[0].retires_at)} |`),
+    ].join('\n')).join('\n\n') + `\n\n${asOf}`;
+  },
+  SupportedPrinters() {
+    return slicers().map((s) => {
+      const n = newestPrinters(s)!;
+      return `### ${slicerName(s)} (${n.release})\n\n${n.printers.map((p) => `- ${p.name}${p.unsupported ? ` (unsupported: ${p.unsupported})` : ''}`).join('\n')}`;
+    }).join('\n\n') + `\n\n${asOf}`;
+  },
+  EngineChangelog() {
+    const { days, retiring } = changelog(engines);
+    return [
+      ...(retiring.length ? ['### Retiring', '', ...retiring.map((e) => `- ${retiringText(e)}`), ''] : []),
+      ...days.flatMap((d) => [`### ${longDate(d.date)}`, '', ...d.changes.map((c) => `- ${changeText(c)}`), '']),
+    ].join('\n').trim();
+  },
+};
+
+/** Replaces each self-closing live component tag on its own line with its Markdown. */
+export const liveMarkdown = (md: string) =>
+  md.replace(/^[ \t]*<(EnginePicker|SupportedVersions|SupportedPrinters|EngineChangelog)[ \t]*\/>[ \t]*$/gm, (_, name: string) => MARKDOWN[name]());
+
+/** Extra search records: every printer on the printers page, every version on the slicer versions page. */
+export function liveSearch(url: string): { headings: { id: string; content: string }[]; contents: { heading: string; content: string }[] } {
+  if (url === '/printers') {
+    const ss = slicers();
+    return {
+      headings: ss.map((s) => ({ id: s, content: `${slicerName(s)} printers` })),
+      contents: ss.flatMap((s) => newestPrinters(s)!.printers.map((p) => ({ heading: s, content: p.name }))),
+    };
+  }
+  if (url === '/slicer-versions') {
+    return { headings: [], contents: usable(engines).map((e) => ({ heading: 'supported-versions', content: `${slicerName(e.slicer)} ${e.version}, presets ${e.profiles}: ${e.id}` })) };
+  }
+  return { headings: [], contents: [] };
+}

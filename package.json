@@ -5,12 +5,13 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/snapshot-engines.mjs && next build",
     "postinstall": "fumadocs-mdx",
     "generate": "node scripts/generate-api.mjs",
     "sync:openapi": "curl -fsS https://api.superslice.co/openapi.json | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.stdout.write(JSON.stringify(JSON.parse(s),null,2)+'\\n'))\" > openapi.json && npm run generate",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy"
+    "deploy": "npm run build && wrangler deploy",
+    "snapshot": "node scripts/snapshot-engines.mjs"
   },
   "dependencies": {
     "@types/mdx": "^2.0.14",
