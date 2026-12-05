@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Superslice API",
-    "version": "1",
+    "version": "1.1",
     "description": "Slicing as a service. See https://docs.superslice.co for guides."
   },
   "servers": [
@@ -2104,6 +2104,16 @@
               }
             }
           },
+          "402": {
+            "description": "Plan limit reached: slice_limit_reached (slices this period) or plan_limit_reached (presets)",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Missing scope",
             "content": {
@@ -2126,6 +2136,16 @@
           },
           "409": {
             "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "engine_release_retired: the slicer version retired; pick a newer one",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2363,6 +2383,16 @@
           },
           "401": {
             "description": "Missing or wrong API key",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "Plan limit reached: slice_limit_reached (slices this period) or plan_limit_reached (presets)",
             "content": {
               "application/problem+json": {
                 "schema": {

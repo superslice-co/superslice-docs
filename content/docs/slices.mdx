@@ -32,7 +32,7 @@ A model is kept while any slice using it is unfinished, then for 1 day. `GET /v1
 | `plate_type` | if the printer has plate types | A value from the catalogue for that printer |
 | `engine_release` | no | Defaults to the newest release your org allows. See [Slicer versions](/slicer-versions). |
 | `supports` | no | `enabled`, `type`, `build_plate_only`. Omitted fields keep the preset's value. |
-| `overrides` | no | Setting keys of the engine release, as strings. Unknown keys are rejected. |
+| `overrides` | no | Setting keys of the engine release, as strings. Unknown keys are rejected. `post_process` and `output_filename_format` get [`invalid_request`](/errors#invalid_request). |
 | `model_settings` | no | 3MF only. See below. |
 | `callback_url` | no | Defaults to the org's webhook URL. HTTPS and public addresses only. |
 | `metadata` | no | Returned unchanged in results and callbacks. Up to 4 KB. |
@@ -45,7 +45,7 @@ A 3MF file carries its own process settings. `model_settings` picks which ones c
 |---|---|
 | `preset` | The process preset from your request. Default. |
 | `model` | The 3MF's settings laid over the process preset. |
-| `both` | Two paired slices. Each names the other in `paired_slice`. |
+| `both` | Two paired slices. Each names the other in `paired_slice`. The pair counts as one slice toward your [plan](/limits#plan-limits). |
 
 Printer and filament always come from the request. The default is an org setting in the console. The slice reports `settings_source` as `preset` or `model`.
 
