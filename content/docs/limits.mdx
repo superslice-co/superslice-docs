@@ -18,16 +18,16 @@ Two more limits return the same error.
 
 | | Free | Starter | Pro |
 |---|---|---|---|
-| Slices per billing period | 50 | 1,500 | 15,000 |
+| Slices per month | 50 | 1,500 | 15,000 |
 | Top-up size | none, upgrade | 750 | 7,500 |
 | Partner presets | 5 | no limit | no limit |
 | Members | 1 | no limit | no limit |
 | Slices running at once | 1 | 2 | 3 |
 | Queue priority | ✕ | ✕ | ✓ |
 
-Only a succeeded slice that a worker ran counts toward the period. Cache hits and preset validation slices are free.
+Slices are counted per month, on yearly plans too. Only a succeeded slice that a worker ran counts. A 3MF `model_settings: "both"` pair counts as one slice. Cache hits and preset validation slices are free.
 
-When the allowance is used up, `POST /v1/slices` returns [`slice_limit_reached`](/errors#slice_limit_reached) (`402`). Retrying doesn't help until you upgrade or buy a top-up. Top-up slices apply to the period they were bought in.
+When the allowance is used up, `POST /v1/slices` returns [`slice_limit_reached`](/errors#slice_limit_reached) (`402`). Retrying doesn't help until you upgrade or buy a top-up. Top-up slices apply to the month they were bought in.
 
 Uploading presets past the plan's limit returns [`plan_limit_reached`](/errors#plan_limit_reached) (`402`).
 
