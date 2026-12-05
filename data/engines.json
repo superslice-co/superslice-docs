@@ -1,5 +1,5 @@
 {
-  "taken_at": "2026-12-05T14:09:41.336Z",
+  "taken_at": "2026-12-05T14:32:55.044Z",
   "engines": [
     {
       "id": "bambu-studio@02.09.02.62+02.09.00.89",
@@ -17,23 +17,6 @@
       "app_released_at": "2026-11-24T00:00:00.000Z",
       "retires_at": null,
       "notes": null
-    },
-    {
-      "id": "bambu-studio@02.09.01.70+02.09.00.83",
-      "slicer": "bambu-studio",
-      "version": "02.09.01.70",
-      "profiles": "02.09.00.83",
-      "status": "active",
-      "supports": {
-        "types": [
-          "tree",
-          "normal"
-        ]
-      },
-      "released_at": "2026-12-05T14:05:35.377Z",
-      "app_released_at": "2026-11-03T00:00:00.000Z",
-      "retires_at": null,
-      "notes": "The updates for this preset package are as follows:\r\n1. Optimized the fan parameters during printing for H3C models."
     },
     {
       "id": "bambu-studio@02.09.01.70+02.09.00.74",
@@ -121,23 +104,6 @@
       "notes": null
     },
     {
-      "id": "elegoo-slicer@1.5.3.5+01.05.03.08",
-      "slicer": "elegoo-slicer",
-      "version": "1.5.3.5",
-      "profiles": "01.05.03.08",
-      "status": "active",
-      "supports": {
-        "types": [
-          "tree",
-          "normal"
-        ]
-      },
-      "released_at": "2026-12-05T14:04:24.886Z",
-      "app_released_at": "2026-09-03T00:00:00.000Z",
-      "retires_at": null,
-      "notes": "What's New in Presets v01.05.03.08\r\n\r\n1. ELEGOO ABS-CF: Centauri Carbon, Centauri Carbon 2\r\n2. ELEGOO PA6-CF: Centauri Carbon 2\r\n3. ELEGOO PA612-CF: Centauri Carbon 2\r\n4. ELEGOO PETG Glitter: Centauri Carbon 2\r\n5. ELEGOO TPU 72D: Centauri Carbon, Centauri Carbon 2, Neptune 4 Pro, Neptune 4 Max"
-    },
-    {
       "id": "elegoo-slicer@1.5.3.5+01.05.03.05",
       "slicer": "elegoo-slicer",
       "version": "1.5.3.5",
@@ -187,24 +153,6 @@
       "app_released_at": "2026-06-25T00:00:00.000Z",
       "retires_at": null,
       "notes": null
-    },
-    {
-      "id": "prusa-slicer@2.9.7+2.5.18",
-      "slicer": "prusa-slicer",
-      "version": "2.9.7",
-      "profiles": "2.5.18",
-      "status": "active",
-      "supports": {
-        "types": [
-          "grid",
-          "snug",
-          "organic"
-        ]
-      },
-      "released_at": "2026-12-05T14:06:41.249Z",
-      "app_released_at": "2026-11-02T00:00:00.000Z",
-      "retires_at": null,
-      "notes": "Added Würth filaments (COREONE/XL/MK4 family). Added filament profiles for 3DXTECH PEKK-A-CF and PEEK-GF20 (HT Hotend)."
     },
     {
       "id": "prusa-slicer@2.9.7+2.4.14",
@@ -1860,90 +1808,6 @@
         "unsupported": null
       },
       {
-        "name": "Creality K1C 0.4 nozzle",
-        "printer_model": "Creality K1C",
-        "plate_types": [
-          "Cool Plate",
-          "Engineering Plate",
-          "High Temp Plate",
-          "Textured PEI Plate",
-          "Epoxy Resin Plate"
-        ],
-        "default_process": "0.20mm Standard @Creality K1C 0.4 nozzle",
-        "default_filament": "Hyper PLA @Creality K1C 0.4 nozzle",
-        "unsupported": null
-      },
-      {
-        "name": "Creality K1C 0.6 nozzle",
-        "printer_model": "Creality K1C",
-        "plate_types": [
-          "Cool Plate",
-          "Engineering Plate",
-          "High Temp Plate",
-          "Textured PEI Plate",
-          "Epoxy Resin Plate"
-        ],
-        "default_process": "0.30mm Standard @Creality K1C 0.6 nozzle",
-        "default_filament": "Hyper PLA @Creality K1C 0.6 nozzle",
-        "unsupported": null
-      },
-      {
-        "name": "Creality K1C 0.8 nozzle",
-        "printer_model": "Creality K1C",
-        "plate_types": [
-          "Cool Plate",
-          "Engineering Plate",
-          "High Temp Plate",
-          "Textured PEI Plate",
-          "Epoxy Resin Plate"
-        ],
-        "default_process": "0.40mm Standard @Creality K1C 0.8 nozzle",
-        "default_filament": "Hyper PLA @Creality K1C 0.8 nozzle",
-        "unsupported": null
-      },
-      {
-        "name": "Creality K1C 2025_CFS-C 0.4 nozzle",
-        "printer_model": "Creality K1C 2025_CFS-C",
-        "plate_types": [
-          "Cool Plate",
-          "Engineering Plate",
-          "High Temp Plate",
-          "Textured PEI Plate",
-          "Epoxy Resin Plate"
-        ],
-        "default_process": "0.20mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle",
-        "default_filament": "Hyper PLA @Creality K1C 2025_CFS-C 0.4 nozzle",
-        "unsupported": null
-      },
-      {
-        "name": "Creality K1C_CFS-C 0.4 nozzle",
-        "printer_model": "Creality K1C_CFS-C",
-        "plate_types": [
-          "Cool Plate",
-          "Engineering Plate",
-          "High Temp Plate",
-          "Textured PEI Plate",
-          "Epoxy Resin Plate"
-        ],
-        "default_process": "0.20mm Standard @Creality K1C_CFS-C 0.4 nozzle",
-        "default_filament": "Hyper PLA @Creality K1C_CFS-C 0.4 nozzle",
-        "unsupported": null
-      },
-      {
-        "name": "Creality K1_CFS-C 0.4 nozzle",
-        "printer_model": "Creality K1_CFS-C",
-        "plate_types": [
-          "Cool Plate",
-          "Engineering Plate",
-          "High Temp Plate",
-          "Textured PEI Plate",
-          "Epoxy Resin Plate"
-        ],
-        "default_process": "0.20mm Standard @Creality K1_CFS-C 0.4 nozzle",
-        "default_filament": "Hyper PLA @Creality K1_CFS-C 0.4 nozzle",
-        "unsupported": null
-      },
-      {
         "name": "Creality K1 Max 0.4 nozzle",
         "printer_model": "Creality K1 Max",
         "plate_types": [
@@ -2067,6 +1931,90 @@
         ],
         "default_process": "0.20mm Standard @Creality K1 SE_CFS-C 0.4 nozzle",
         "default_filament": "Hyper PLA @Creality K1 SE_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 0.4 nozzle",
+        "printer_model": "Creality K1C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 0.6 nozzle",
+        "printer_model": "Creality K1C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.30mm Standard @Creality K1C 0.6 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 0.6 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 0.8 nozzle",
+        "printer_model": "Creality K1C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.40mm Standard @Creality K1C 0.8 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 0.8 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C 2025_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1C 2025_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1C 2025_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C 2025_CFS-C 0.4 nozzle",
+        "unsupported": null
+      },
+      {
+        "name": "Creality K1C_CFS-C 0.4 nozzle",
+        "printer_model": "Creality K1C_CFS-C",
+        "plate_types": [
+          "Cool Plate",
+          "Engineering Plate",
+          "High Temp Plate",
+          "Textured PEI Plate",
+          "Epoxy Resin Plate"
+        ],
+        "default_process": "0.20mm Standard @Creality K1C_CFS-C 0.4 nozzle",
+        "default_filament": "Hyper PLA @Creality K1C_CFS-C 0.4 nozzle",
         "unsupported": null
       },
       {
@@ -2504,7 +2452,7 @@
         "unsupported": null
       }
     ],
-    "elegoo-slicer@1.5.3.5+01.05.03.08": [
+    "elegoo-slicer@1.5.3.5+01.05.03.05": [
       {
         "name": "Elegoo Centauri 0.2 nozzle",
         "printer_model": "Elegoo Centauri",
@@ -3601,7 +3549,7 @@
         "unsupported": null
       }
     ],
-    "prusa-slicer@2.9.7+2.5.18": [
+    "prusa-slicer@2.9.7+2.4.14": [
       {
         "name": "Original Prusa i3 MK2.5",
         "printer_model": "MK2.5",
@@ -3614,7 +3562,7 @@
         "name": "Original Prusa i3 MK2.5 0.25 nozzle",
         "printer_model": "MK2.5",
         "plate_types": [],
-        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_process": "0.10mm DETAIL 0.25 nozzle",
         "default_filament": "Prusament PLA",
         "unsupported": null
       },
@@ -3670,7 +3618,7 @@
         "name": "Original Prusa i3 MK2.5 MMU2 Single 0.25 nozzle",
         "printer_model": "MK2.5MMU2",
         "plate_types": [],
-        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_process": "0.10mm DETAIL 0.25 nozzle",
         "default_filament": "Prusament PLA",
         "unsupported": null
       },
@@ -3702,7 +3650,7 @@
         "name": "Original Prusa i3 MK2.5S 0.25 nozzle",
         "printer_model": "MK2.5S",
         "plate_types": [],
-        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_process": "0.10mm DETAIL 0.25 nozzle",
         "default_filament": "Prusament PLA",
         "unsupported": null
       },
@@ -3758,7 +3706,7 @@
         "name": "Original Prusa i3 MK2.5S MMU2S Single 0.25 nozzle",
         "printer_model": "MK2.5SMMU2S",
         "plate_types": [],
-        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_process": "0.10mm DETAIL 0.25 nozzle",
         "default_filament": "Prusament PLA",
         "unsupported": null
       },
@@ -3790,7 +3738,7 @@
         "name": "Original Prusa i3 MK2S 0.25 nozzle",
         "printer_model": "MK2S",
         "plate_types": [],
-        "default_process": "0.10mm DETAIL @0.25 nozzle",
+        "default_process": "0.10mm DETAIL 0.25 nozzle",
         "default_filament": "Prusament PLA",
         "unsupported": null
       },
@@ -4118,7 +4066,7 @@
         "name": "Original Prusa MINI & MINI+ Input Shaper 0.6 nozzle",
         "printer_model": "MINIIS",
         "plate_types": [],
-        "default_process": "0.25mm SPEED @MINIIS 0.6",
+        "default_process": "0.30mm QUALITY @MINIIS 0.6",
         "default_filament": "Prusament PLA @MINIIS",
         "unsupported": null
       },
@@ -4278,7 +4226,7 @@
         "name": "Original Prusa MK3.9 HF0.8 nozzle",
         "printer_model": "MK3.9",
         "plate_types": [],
-        "default_process": "0.40mm SPEED @MK4IS HF0.8",
+        "default_process": "0.40mm QUALITY @MK4IS HF0.8",
         "default_filament": "Prusament PLA @HF0.8",
         "unsupported": null
       },
@@ -4295,7 +4243,7 @@
         "printer_model": "MK3.9MMU3",
         "plate_types": [],
         "default_process": "0.25mm SPEED @MK4IS 0.6",
-        "default_filament": "Prusament PLA @PGIS 0.6",
+        "default_filament": "Prusament PLA @MK4IS 0.6",
         "unsupported": null
       },
       {
@@ -4422,7 +4370,7 @@
         "name": "Original Prusa MK4 0.3 nozzle",
         "printer_model": "MK4",
         "plate_types": [],
-        "default_process": "0.16mm SPEED @MK4 0.3",
+        "default_process": "0.16mm QUALITY @MK4 0.3",
         "default_filament": "Prusament PLA @PG",
         "unsupported": null
       },
@@ -4551,7 +4499,7 @@
         "printer_model": "MK4ISMMU3",
         "plate_types": [],
         "default_process": "0.25mm SPEED @MK4IS 0.6",
-        "default_filament": "Prusament PLA @PGIS 0.6",
+        "default_filament": "Prusament PLA @MK4IS 0.6",
         "unsupported": null
       },
       {
@@ -4664,54 +4612,6 @@
         "plate_types": [],
         "default_process": "0.20mm SPEED @MK4S HF0.4",
         "default_filament": "Prusament PLA @HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Original Prusa XL 0.25 nozzle",
-        "printer_model": "XL",
-        "plate_types": [],
-        "default_process": "0.12mm QUALITY @XL 0.25",
-        "default_filament": "Prusament PLA @PG",
-        "unsupported": null
-      },
-      {
-        "name": "Original Prusa XL 0.3 nozzle",
-        "printer_model": "XL",
-        "plate_types": [],
-        "default_process": "0.16mm SPEED @XL 0.3",
-        "default_filament": "Prusament PLA @PG",
-        "unsupported": null
-      },
-      {
-        "name": "Original Prusa XL 0.4 nozzle",
-        "printer_model": "XL",
-        "plate_types": [],
-        "default_process": "0.20mm QUALITY @XL 0.4",
-        "default_filament": "Prusament PLA @PG",
-        "unsupported": null
-      },
-      {
-        "name": "Original Prusa XL 0.5 nozzle",
-        "printer_model": "XL",
-        "plate_types": [],
-        "default_process": "0.20mm QUALITY @XL 0.5",
-        "default_filament": "Prusament PLA @PG",
-        "unsupported": null
-      },
-      {
-        "name": "Original Prusa XL 0.6 nozzle",
-        "printer_model": "XL",
-        "plate_types": [],
-        "default_process": "0.25mm QUALITY @XL 0.6",
-        "default_filament": "Prusament PLA @PG 0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Original Prusa XL 0.8 nozzle",
-        "printer_model": "XL",
-        "plate_types": [],
-        "default_process": "0.40mm QUALITY @XL 0.8",
-        "default_filament": "Prusament PLA @PG 0.8",
         "unsupported": null
       },
       {
@@ -4971,6 +4871,54 @@
         "unsupported": null
       },
       {
+        "name": "Original Prusa XL 0.25 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.12mm QUALITY @XL 0.25",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.3 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.16mm QUALITY @XL 0.3",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.4 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.4",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.5 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.20mm QUALITY @XL 0.5",
+        "default_filament": "Prusament PLA @PG",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.6 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.25mm QUALITY @XL 0.6",
+        "default_filament": "Prusament PLA @PG 0.6",
+        "unsupported": null
+      },
+      {
+        "name": "Original Prusa XL 0.8 nozzle",
+        "printer_model": "XL",
+        "plate_types": [],
+        "default_process": "0.40mm QUALITY @XL 0.8",
+        "default_filament": "Prusament PLA @PG 0.8",
+        "unsupported": null
+      },
+      {
         "name": "Original Prusa XL Input Shaper 0.25 nozzle",
         "printer_model": "XLIS",
         "plate_types": [],
@@ -5007,15 +4955,15 @@
         "printer_model": "XLIS",
         "plate_types": [],
         "default_process": "0.25mm SPEED @XLIS 0.6",
-        "default_filament": "Prusament PLA @XL 0.6",
+        "default_filament": "Prusament PLA @XLIS 0.6",
         "unsupported": null
       },
       {
         "name": "Original Prusa XL Input Shaper 0.8 nozzle",
         "printer_model": "XLIS",
         "plate_types": [],
-        "default_process": "0.40mm QUALITY @XLIS 0.8",
-        "default_filament": "Prusament PLA @XL 0.8",
+        "default_process": "0.40mm SPEED @XLIS 0.8",
+        "default_filament": "Prusament PLA @XLIS 0.8",
         "unsupported": null
       },
       {
@@ -5131,86 +5079,6 @@
         "unsupported": null
       },
       {
-        "name": "Prusa CORE One HT Hotend 0.4",
-        "printer_model": "COREONE",
-        "plate_types": [],
-        "default_process": "0.20mm SPEED @COREONE 0.4",
-        "default_filament": "Prusament PLA @COREONE",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One HT Hotend 0.6",
-        "printer_model": "COREONE",
-        "plate_types": [],
-        "default_process": "0.25mm SPEED @COREONE 0.6",
-        "default_filament": "Prusament PLA @COREONE 0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 4T 0.25 nozzle",
-        "printer_model": "COREONE_INDX4T",
-        "plate_types": [],
-        "default_process": "0.10mm Fine ★ @COREONEINDX 0.25",
-        "default_filament": "Prusament PLA @COREONEINDX 0.25",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 4T HF0.4 nozzle",
-        "printer_model": "COREONE_INDX4T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @COREONEINDX HF0.4",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 4T HF0.6 nozzle",
-        "printer_model": "COREONE_INDX4T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @COREONEINDX HF0.6",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 4T HF0.8 nozzle",
-        "printer_model": "COREONE_INDX4T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @COREONEINDX HF0.8",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 8T 0.25 nozzle",
-        "printer_model": "COREONE_INDX8T",
-        "plate_types": [],
-        "default_process": "0.10mm Fine ★ @COREONEINDX 0.25",
-        "default_filament": "Prusament PLA @COREONEINDX 0.25",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 8T HF0.4 nozzle",
-        "printer_model": "COREONE_INDX8T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @COREONEINDX HF0.4",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 8T HF0.6 nozzle",
-        "printer_model": "COREONE_INDX8T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @COREONEINDX HF0.6",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One INDX 8T HF0.8 nozzle",
-        "printer_model": "COREONE_INDX8T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @COREONEINDX HF0.8",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
-        "unsupported": null
-      },
-      {
         "name": "Prusa CORE One L 0.25 nozzle",
         "printer_model": "COREONEL",
         "plate_types": [],
@@ -5288,86 +5156,6 @@
         "plate_types": [],
         "default_process": "0.40mm STRUCTURAL @COREONEL HF0.8",
         "default_filament": "Prusament PLA @COREONE HF0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L HT Hotend 0.4",
-        "printer_model": "COREONEL",
-        "plate_types": [],
-        "default_process": "0.20mm SPEED @COREONEL 0.4",
-        "default_filament": "Prusament PLA @COREONE",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L HT Hotend 0.6",
-        "printer_model": "COREONEL",
-        "plate_types": [],
-        "default_process": "0.25mm SPEED @COREONEL 0.6",
-        "default_filament": "Prusament PLA @COREONE 0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 4T 0.25 nozzle",
-        "printer_model": "COREONEL_INDX4T",
-        "plate_types": [],
-        "default_process": "0.10mm Fine ★ @COREONELINDX 0.25",
-        "default_filament": "Prusament PLA @COREONEINDX 0.25",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 4T HF0.4 nozzle",
-        "printer_model": "COREONEL_INDX4T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @COREONELINDX HF0.4",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 4T HF0.6 nozzle",
-        "printer_model": "COREONEL_INDX4T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @COREONELINDX HF0.6",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 4T HF0.8 nozzle",
-        "printer_model": "COREONEL_INDX4T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @COREONELINDX HF0.8",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 8T 0.25 nozzle",
-        "printer_model": "COREONEL_INDX8T",
-        "plate_types": [],
-        "default_process": "0.10mm Fine ★ @COREONELINDX 0.25",
-        "default_filament": "Prusament PLA @COREONEINDX 0.25",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 8T HF0.4 nozzle",
-        "printer_model": "COREONEL_INDX8T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @COREONELINDX HF0.4",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 8T HF0.6 nozzle",
-        "printer_model": "COREONEL_INDX8T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @COREONELINDX HF0.6",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa CORE One L INDX 8T HF0.8 nozzle",
-        "printer_model": "COREONEL_INDX8T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @COREONELINDX HF0.8",
-        "default_filament": "Prusament PLA @COREONEINDX HF0.8",
         "unsupported": null
       },
       {
@@ -5496,246 +5284,6 @@
         "plate_types": [],
         "default_process": "0.40mm STRUCTURAL @COREONE HF0.8",
         "default_filament": "Prusament PLA @COREONE HF0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 0.25 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.10mm Fine ★ @XL+ 0.25",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 0.3 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.15mm Detail ★ @XL+ 0.3",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 0.4 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @XL+ 0.4",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 0.5 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.25mm Draft ★ @XL+ 0.5",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 0.6 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @XL+ 0.6",
-        "default_filament": "Prusament PLA @XL+ 0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 0.8 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @XL+ 0.8",
-        "default_filament": "Prusament PLA @XL+ 0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T 0.25 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.10mm Fine ★ @XL+ 0.25",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T 0.3 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.15mm Detail ★ @XL+ 0.3",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T 0.4 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @XL+ 0.4",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T 0.5 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.25mm Draft ★ @XL+ 0.5",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T 0.6 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @XL+ 0.6",
-        "default_filament": "Prusament PLA @XL+ 0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T 0.8 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @XL+ 0.8",
-        "default_filament": "Prusament PLA @XL+ 0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T HF0.4 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @XL+ HF0.4",
-        "default_filament": "Prusament PLA @XL+ HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T HF0.5 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.25mm Draft ★ @XL+ HF0.5",
-        "default_filament": "Prusament PLA @XL+ HF0.5",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T HF0.6 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @XL+ HF0.6",
-        "default_filament": "Prusament PLA @XL+ HF0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 2T HF0.8 nozzle",
-        "printer_model": "XLP2T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @XL+ HF0.8",
-        "default_filament": "Prusament PLA @XL+ HF0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T 0.25 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.10mm Fine ★ @XL+ 0.25",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T 0.3 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.15mm Detail ★ @XL+ 0.3",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T 0.4 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @XL+ 0.4",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T 0.5 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.25mm Draft ★ @XL+ 0.5",
-        "default_filament": "Prusament PLA @XL+",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T 0.6 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @XL+ 0.6",
-        "default_filament": "Prusament PLA @XL+ 0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T 0.8 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @XL+ 0.8",
-        "default_filament": "Prusament PLA @XL+ 0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T HF0.4 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @XL+ HF0.4",
-        "default_filament": "Prusament PLA @XL+ HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T HF0.5 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.25mm Draft ★ @XL+ HF0.5",
-        "default_filament": "Prusament PLA @XL+ HF0.5",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T HF0.6 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @XL+ HF0.6",
-        "default_filament": "Prusament PLA @XL+ HF0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ 5T HF0.8 nozzle",
-        "printer_model": "XLP5T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @XL+ HF0.8",
-        "default_filament": "Prusament PLA @XL+ HF0.8",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ HF0.4 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.20mm Balanced ★ @XL+ HF0.4",
-        "default_filament": "Prusament PLA @XL+ HF0.4",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ HF0.5 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.25mm Draft ★ @XL+ HF0.5",
-        "default_filament": "Prusament PLA @XL+ HF0.5",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ HF0.6 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.30mm Coarse ★ @XL+ HF0.6",
-        "default_filament": "Prusament PLA @XL+ HF0.6",
-        "unsupported": null
-      },
-      {
-        "name": "Prusa XL+ HF0.8 nozzle",
-        "printer_model": "XLP1T",
-        "plate_types": [],
-        "default_process": "0.40mm Extra Coarse ★ @XL+ HF0.8",
-        "default_filament": "Prusament PLA @XL+ HF0.8",
         "unsupported": null
       }
     ]
