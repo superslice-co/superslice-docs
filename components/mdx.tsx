@@ -29,7 +29,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     // Live catalogue: rendered from the build-time snapshot, refreshed from the API in the browser.
     EngineChangelog: () => <EngineChangelog engines={SNAPSHOT.engines} />,
     EnginePicker: () => <EnginePicker engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
-    SupportedPrinters: () => <SupportedPrinters engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
+    SupportedPrinters: ({ slicer }: { slicer: string }) => <SupportedPrinters slicer={slicer} engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
     SupportedVersions: () => <SupportedVersions engines={SNAPSHOT.engines} />,
     Hero,
     MoreResources,

@@ -14,7 +14,7 @@ export const newestPrinters = (slicer: string) => {
 const asOf = `From the engine catalogue on ${longDate(SNAPSHOT.taken_at)}.`;
 
 // Markdown stand-ins for the live components, so llms.txt and "Copy for AI" carry the same facts as the page.
-const MARKDOWN: Record<string, () => string> = {
+const MARKDOWN: Record<string, (slicer?: string) => string> = {
   EnginePicker() {
     const e = usable(engines)[0];
     const sample = e && sampleFor(e, printers[e.id] ?? []);
@@ -27,11 +27,9 @@ const MARKDOWN: Record<string, () => string> = {
       ...g.versions.map((v) => `| ${v.version} | ${v.releases.map((r) => `${r.profiles} (${r.status})`).join(', ')} | ${longDate(v.released)} | ${longDate(v.releases[0].retires_at)} |`),
     ].join('\n')).join('\n\n') + `\n\n${asOf}`;
   },
-  SupportedPrinters() {
-    return slicers().map((s) => {
-      const n = newestPrinters(s)!;
-      return `### ${slicerName(s)} (${n.release})\n\n${n.printers.map((p) => `- ${p.name}${p.unsupported ? ` (unsupported: ${p.unsupported})` : ''}`).join('\n')}`;
-    }).join('\n\n') + `\n\n${asOf}`;
+  SupportedPrinters(slicer) {
+    const n = slicer && newestPrinters(slicer);
+    return n ? `On ${n.release}. ${asOf}\n\n${n.printers.map((p) => `- ${p.name}${p.unsupported ? ` (unsupported: ${p.unsupported})` : ''}`).join('\n')}` : '';
   },
   EngineChangelog() {
     const { days, retiring } = changelog(engines);
@@ -44,7 +42,7 @@ const MARKDOWN: Record<string, () => string> = {
 
 /** Replaces each self-closing live component tag on its own line with its Markdown. */
 export const liveMarkdown = (md: string) =>
-  md.replace(/^[ \t]*<(EnginePicker|SupportedVersions|SupportedPrinters|EngineChangelog)[ \t]*\/>[ \t]*$/gm, (_, name: string) => MARKDOWN[name]());
+  md.replace(/^[ \t]*<(EnginePicker|SupportedVersions|SupportedPrinters|EngineChangelog)(?:[ \t]+slicer="([^"]+)")?[ \t]*\/>[ \t]*$/gm, (_, name: string, slicer?: string) => MARKDOWN[name](slicer));
 
 /** Extra search records: every printer on the printers page, every version on the slicer versions page. */
 export function liveSearch(url: string): { headings: { id: string; content: string }[]; contents: { heading: string; content: string }[] } {

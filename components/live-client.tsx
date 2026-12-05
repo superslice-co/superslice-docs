@@ -223,47 +223,42 @@ export function SupportedVersions({ engines: initial }: { engines: Engine[] }) {
 }
 
 /** Printers per slicer on its newest release, with a filter box. */
-export function SupportedPrinters({ engines: initialEngines, printers: initialPrinters }: { engines: Engine[]; printers: PrinterMap }) {
+/** One slicer's printers on its newest release. The page writes the slicer's heading, so it shows under "On this page". */
+export function SupportedPrinters({ slicer, engines: initialEngines, printers: initialPrinters }: { slicer: string; engines: Engine[]; printers: PrinterMap }) {
   const { engines, printers } = useFresh<{ engines: Engine[]; printers: PrinterMap }>({ engines: initialEngines, printers: initialPrinters }, async () => {
     const engines = await get<Engine[]>(enginesPath);
-    const ids = group(usable(engines)).map((g) => newestOf(engines, g.slicer)!.id);
-    return { engines, printers: Object.fromEntries(await Promise.all(ids.map(async (id) => [id, await get<Printer[]>(releasePath(id, 'printers'))]))) };
+    const id = newestOf(engines, slicer)?.id;
+    return { engines, printers: id ? { [id]: await get<Printer[]>(releasePath(id, 'printers')) } : {} };
   });
   const [q, setQ] = useState('');
+  const release = newestOf(engines, slicer);
+  if (!release) return null;
+  const all = printers[release.id] ?? [];
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const match = (p: Printer) => words.every((w) => `${p.name} ${p.printer_model ?? ''}`.toLowerCase().includes(w));
+  const list = all.filter((p) => words.every((w) => `${p.name} ${p.printer_model ?? ''}`.toLowerCase().includes(w)));
   return (
     <>
+      <p className="live-meta"><code>{release.id}</code> · {q ? `${list.length} of ${all.length}` : all.length} {all.length === 1 ? 'printer' : 'printers'}</p>
       <label className="live-filter">
         <Search size={14} aria-hidden="true" />
-        <input type="search" placeholder="Filter printers, such as A1 0.4" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Filter printers" />
+        <input type="search" placeholder={`Filter ${slicerName(slicer)} printers`} value={q} onChange={(e) => setQ(e.target.value)} aria-label={`Filter ${slicerName(slicer)} printers`} />
       </label>
-      {group(usable(engines)).map((g) => {
-        const release = newestOf(engines, g.slicer)!;
-        const list = (printers[release.id] ?? []).filter(match);
-        return (
-          <section key={g.slicer}>
-            <h2 id={g.slicer}>{slicerName(g.slicer)}</h2>
-            <p className="live-meta"><code>{release.id}</code> · {list.length} {list.length === 1 ? 'printer' : 'printers'}</p>
-            {list.length > 0 && (
-              <div className="table-wrap">
-                <table>
-                  <thead><tr><th>Printer</th><th>Plate types</th><th>Default process and filament</th></tr></thead>
-                  <tbody>
-                    {list.map((p) => (
-                      <tr key={p.name}>
-                        <td><code>{p.name}</code>{p.unsupported && <div className="live-muted">Unsupported: {p.unsupported}</div>}</td>
-                        <td>{p.plate_types?.join(', ') ?? 'None'}</td>
-                        <td>{p.default_process}<div className="live-muted">{p.default_filament}</div></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </section>
-        );
-      })}
+      {list.length > 0 && (
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Printer</th><th>Plate types</th><th>Default process and filament</th></tr></thead>
+            <tbody>
+              {list.map((p) => (
+                <tr key={p.name}>
+                  <td><code>{p.name}</code>{p.unsupported && <div className="live-muted">Unsupported: {p.unsupported}</div>}</td>
+                  <td>{p.plate_types?.join(', ') ?? 'None'}</td>
+                  <td>{p.default_process}<div className="live-muted">{p.default_filament}</div></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </>
   );
 }
