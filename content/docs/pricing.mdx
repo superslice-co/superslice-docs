@@ -39,7 +39,18 @@ Up to 30 lines, each with a unique `name`. `basis` is one of:
 
 Per-gram and per-hour amounts take up to 6 decimals, per-order amounts as many as the currency has, percentages 2.
 
-A variation sets a different amount when the slice uses that printer (`machine`) or filament. Name a built-in preset with `preset`, or one of yours with `preset` (its current name) or `preset_id`. A name that matches nothing is refused.
+## Variations
+
+A variation sets a different amount for its line when the slice matches it. The first match wins, so list the most specific first.
+
+| `kind` | Fields | Matches when the slice |
+|---|---|---|
+| `machine`, `process`, `filament` | `slicer`, and `preset` or `preset_id` | uses that printer, process or filament preset |
+| `supports` | `value`: `on` or `off` | came out with supports, or without. A preset or 3MF that turns them on counts. |
+| `setting` | `slicer`, `key`, `value` | changed that setting to that value in `overrides` |
+| `metadata` | `key`, `value` | was sent with that `metadata` value |
+
+Name a built-in preset with `preset`, or one of yours with `preset` (its current name) or `preset_id`. A preset name or setting key that matches nothing is refused, and so are two variations of one line that match the same thing.
 
 ## Calculation
 
