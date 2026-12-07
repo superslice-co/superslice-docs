@@ -304,6 +304,9 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .feedback + .pager { margin-top: 24px; }
 
 /* Guides: outcome box, numbered steps, dithered cards, related links. */
+/* Tutorial videos and app screenshots: ink frame, square corners, full column width. */
+.prose img, .tutorial-video { display: block; width: 100%; height: auto; border: 1px solid var(--ink); margin: 0 0 16px; }
+.tutorial-video { aspect-ratio: 16 / 9; background: #121314; margin-bottom: 24px; }
 .outcome { margin: 24px 0; padding: 16px 20px; border: 1px solid var(--ink); border-left: 6px solid var(--teal); background: var(--white); }
 .outcome-label { margin: 0 0 6px !important; font: 12px var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
 .outcome ul { margin: 0; }

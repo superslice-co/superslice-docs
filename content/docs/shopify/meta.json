@@ -1,0 +1,25 @@
+{
+  "title": "Shopify app",
+  "pages": [
+    "index",
+    "---Your settings---",
+    "prices",
+    "printers",
+    "own-profiles",
+    "quote-box",
+    "plan",
+    "---Orders---",
+    "shopper",
+    "messages",
+    "new-order",
+    "get-the-file",
+    "print",
+    "ship",
+    "quotes",
+    "unpaid-checkouts",
+    "---Help---",
+    "troubleshooting",
+    "billing",
+    "help"
+  ]
+}

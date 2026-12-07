@@ -11,7 +11,7 @@ import { Pre } from '@/components/page-parts';
 import { WhatsNew } from '@/components/whats-new';
 import { EnginePicker, SupportedPrinters, SupportedVersions } from '@/components/live-client';
 import { SNAPSHOT } from '@/lib/snapshot';
-import { Card, Cards, Outcome, Related, Steps } from '@/components/guide-parts';
+import { Card, Cards, Outcome, Related, Steps, Video } from '@/components/guide-parts';
 
 // Internal links stay client-side; tables scroll inside their own box on narrow screens.
 function A({ href = '', ...props }: ComponentProps<'a'>) {
@@ -22,6 +22,9 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
   return {
     a: A,
     pre: Pre,
+    // Markdown images from public/ arrive as static imports ({ src, width, height }); their size keeps the page from jumping.
+    img: ({ src, ...props }: Omit<ComponentProps<'img'>, 'src'> & { src?: string | { src: string; width: number; height: number } }) =>
+      typeof src === 'object' ? <img {...props} src={src.src} width={src.width} height={src.height} loading="lazy" /> : <img {...props} src={src} loading="lazy" />,
     table: (props) => <div className="table-wrap"><table {...props} /></div>,
     // A cell that is only ✓ or ✕ (roles, limits) gets a colour and a spoken label.
     td: ({ children, ...props }) =>
@@ -47,6 +50,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     Outcome,
     Related,
     Steps,
+    Video,
     ...components,
   };
 }

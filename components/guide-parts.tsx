@@ -47,6 +47,16 @@ export function Card({ title, href, icon = 'layers', art = 'peak', children }: {
   );
 }
 
+/** A narrated Shopify tutorial from the superslice-media R2 bucket. Captions are in the picture; the poster is its title card, so nothing loads until play. */
+const MEDIA = 'https://media.superslice.co/shopify';
+export function Video({ name, title }: { name: string; title: string }) {
+  return (
+    <video className="tutorial-video" controls preload="none" playsInline poster={`${MEDIA}/${name}.webp`} aria-label={title}>
+      <source src={`${MEDIA}/${name}.mp4`} type="video/mp4" />
+    </video>
+  );
+}
+
 /** Links to read next, as a bordered list at the end of a guide. */
 export function Related({ links }: { links: [title: string, href: string, note: string][] }) {
   return (
