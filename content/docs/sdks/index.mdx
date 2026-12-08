@@ -27,4 +27,4 @@ Each is on its language's package registry: npm, PyPI, Go modules, RubyGems, Pac
 - **Errors.** Every API error becomes a typed error carrying the HTTP status, the [error code](/errors), its title and the field details. There is one type per status: authentication, permission, not found, conflict, rate limit, invalid request, plan limit and server.
 - **Callbacks.** A `verify` function checks the `Superslice-Signature` header against the raw body, rejects timestamps more than 5 minutes off, and returns the event. See [Callbacks](/callbacks#verify-the-signature).
 
-Pick a release from [`GET /v1/slicers`](/api/get-slicers) rather than [`GET /v1/engines`](/api/get-engines). The engines list includes releases your org doesn't allow, and a slice that names one fails with `engine_release_not_allowed`.
+Pick a release from [`GET /v1/slicers`](/api/get-slicers) rather than [`GET /v1/engines`](/api/get-engines). The engines list includes releases your organisation doesn't allow, and a slice that names one fails with `engine_release_not_allowed`.

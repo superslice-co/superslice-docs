@@ -11,8 +11,8 @@ Two more limits return the same error.
 
 | Limit | `Retry-After` |
 |---|---|
-| 1,000 unfinished slices per org | 30 s |
-| 4 uploads at once per org | 5 s |
+| 1,000 unfinished slices per organisation | 30 s |
+| 4 uploads at once per organisation | 5 s |
 
 ## Plan limits
 
@@ -27,10 +27,10 @@ Two more limits return the same error.
 
 Slices are counted per month, on yearly plans too. Only a succeeded slice that a worker ran counts. A 3MF `model_settings: "both"` pair counts as one slice. Cache hits and preset validation slices are free.
 
-When the allowance is used up, `POST /v1/slices` returns [`slice_limit_reached`](/errors#slice_limit_reached) (`402`). Retrying doesn't help until you upgrade or buy a top-up. Top-up slices apply to the month they were bought in.
+When the monthly slice limit is reached, `POST /v1/slices` returns [`slice_limit_reached`](/errors#slice_limit_reached) (`402`). Retrying doesn't help until you upgrade or buy a top-up. Top-up slices apply to the month they were bought in.
 
 Uploading presets past the plan's limit returns [`plan_limit_reached`](/errors#plan_limit_reached) (`402`).
 
 ## Concurrency
 
-Your plan sets how many of your slices run at once. The rest wait in `queued`. A Pro org's queued slices are picked up ahead of other plans'.
+Your plan sets how many of your slices run at once. The rest wait in `queued`. A Pro organisation's queued slices are picked up ahead of other plans'.

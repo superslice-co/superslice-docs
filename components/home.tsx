@@ -136,8 +136,8 @@ type Tile = { title: string; text: string; href: string; icon: LucideIcon };
 const START: Tile[] = [
   { title: 'Quickstart', text: 'Create a key and get your first slice back in three steps.', href: '/quickstart', icon: Zap },
   { title: 'Slices', text: 'Upload a model or link one, pick the settings, read the result.', href: '/slices', icon: Layers },
-  { title: 'Catalogue', text: 'Every printer, process, filament and plate each engine knows.', href: '/catalogue', icon: BookOpen },
-  { title: 'Presets', text: 'Save a set of settings once and slice with its id.', href: '/presets', icon: FileSliders },
+  { title: 'Catalogue', text: 'Every printer, process, filament and plate type each engine knows.', href: '/catalogue', icon: BookOpen },
+  { title: 'Presets', text: 'Upload presets exported from your slicer and slice with their id.', href: '/presets', icon: FileSliders },
   { title: 'Pricing', text: 'Turn grams and minutes into a price with your own rules.', href: '/pricing', icon: ReceiptText },
   { title: 'Callbacks', text: 'Get the result pushed to your server when a slice finishes.', href: '/callbacks', icon: Webhook },
 ];

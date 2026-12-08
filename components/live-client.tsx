@@ -183,8 +183,8 @@ export function EnginePicker({ engines: initial, printers: initialPrinters }: { 
             <table>
               <thead><tr><th>engine_release</th><th>Runs on</th></tr></thead>
               <tbody>
-                <tr className={s.sample.release === null ? 'row-current' : undefined}><td>left out</td><td>The newest {slicerName(s.g.slicer)} version your org allows, on its newest presets.</td></tr>
-                <tr className={s.sample.release === s.version.version ? 'row-current' : undefined}><td><code>{`"${s.version.version}"`}</code></td><td>{s.version.version}, on the presets your org chose for it: the newest unless you fixed one.</td></tr>
+                <tr className={s.sample.release === null ? 'row-current' : undefined}><td>left out</td><td>The newest {slicerName(s.g.slicer)} version your organisation allows, on its newest presets.</td></tr>
+                <tr className={s.sample.release === s.version.version ? 'row-current' : undefined}><td><code>{`"${s.version.version}"`}</code></td><td>{s.version.version}, on the presets your organisation chose for it: the newest unless you fixed one.</td></tr>
                 <tr className={s.sample.release === s.release.id ? 'row-current' : undefined}><td><code>{`"${s.release.id}"`}</code></td><td>Exactly {s.version.version} with presets {s.release.profiles}.</td></tr>
               </tbody>
             </table>

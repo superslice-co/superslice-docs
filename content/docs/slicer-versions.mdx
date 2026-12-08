@@ -1,9 +1,9 @@
 ---
 title: Slicer versions
-description: "Choose the slicer and preset versions your slices run on: follow the latest, pin versions you trust or turn a slicer off. See what retires when."
+description: "Choose the slicer and preset versions your slices run on: follow the latest, choose versions you trust or turn a slicer off. See what retires when."
 ---
 
-Each slicer runs in two versions at once. The **slicer version** is the desktop app's version, such as Bambu Studio `02.09.02.62`. The **preset version** is the vendor's set of printer, process and filament presets for it, such as `02.09.00.89`. Vendors update presets between app releases, so one slicer version can have several preset versions.
+Each slicer runs in two versions at once. The **slicer version** is the desktop app's version, such as Bambu Studio `02.09.02.62`. The **preset version** is the vendor's set of printer, process and filament presets for it, such as `02.09.00.89`. Vendors update presets between slicer versions, so one slicer version can have several preset versions.
 
 An engine release is one slicer version with one preset version. Its id joins the two: `bambu-studio@02.09.02.62+02.09.00.89`.
 
@@ -13,7 +13,7 @@ Set each slicer in the console under **Slicer versions**, or with [`PUT /v1/slic
 
 | Mode | In the console | Slices run on |
 |---|---|---|
-| `latest` (default) | Latest | The newest release. Your slices move to each new version and preset version when it goes live. |
+| `latest` (default) | Latest | The newest release. Your slices move to each new slicer version and preset version when it goes live. |
 | `pick` | Choose | Only the slicer versions you chose, each on its newest preset version or on one preset version you fixed. |
 | `off` | Off | Nothing. Every request for that slicer gets [`slicer_off`](/errors#slicer_off). |
 
@@ -64,11 +64,11 @@ A choice must name a slicer version and preset version that are active or retiri
 
 | `engine_release` | Runs on |
 |---|---|
-| A release id, such as `"bambu-studio@02.09.01.70+02.09.00.74"` | That release, if your org allows it |
-| A slicer version, such as `"02.09.01.70"` | The release your org allows for that version: its newest preset version, or the one you fixed |
-| Left out | `default_engine_release`: the newest release your org allows |
+| A release id, such as `"bambu-studio@02.09.01.70+02.09.00.74"` | That release, if your organisation allows it |
+| A slicer version, such as `"02.09.01.70"` | The release your organisation allows for that version: its newest preset version, or the one you fixed |
+| Left out | `default_engine_release`: the newest release your organisation allows |
 
-On `latest`, your org allows only the newest release. Naming an older one returns [`engine_release_not_allowed`](/errors#engine_release_not_allowed), so choose it first.
+On `latest`, your organisation allows only the newest release. Naming an older one returns [`engine_release_not_allowed`](/errors#engine_release_not_allowed), so choose it first.
 
 A slice with a [partner preset](/presets) that isn't ready on the default release falls back to an older allowed release where it is. Naming `engine_release` turns the fallback off.
 
@@ -78,7 +78,7 @@ Use the [catalogue](/catalogue) to build a request with real printer, process an
 
 A slicer version retires 3 months after a newer version of the same slicer comes out. Each slicer keeps at least its 3 newest versions, so a version among them doesn't retire, however old it is. Preset versions follow the same rule within their slicer version: 3 months after a newer preset version, keeping the 3 newest. An exact preset version you picked doesn't age out on its own, but it retires with its slicer version.
 
-Once a version is no longer one of the 3 newest, it shows as **Retiring** with a date at least 3 months away in the table below and in [`GET /v1/engines`](/api/get-engines) as `status: "deprecated"` and `retires_at`. Owners and admins of orgs that chose it, or used it in the last 30 days, get one email.
+Once a version is no longer one of the 3 newest, it shows as **Retiring** with a date at least 3 months away in the table below and in [`GET /v1/engines`](/api/get-engines) as `status: "deprecated"` and `retires_at`. Owners and admins of organisations that chose it, or used it in the last 30 days, get one email.
 
 A retired release can't run. A request that names it, or names no release when every version you chose has retired, gets [`engine_release_retired`](/errors#engine_release_retired). Nothing moves your selection for you: choose a newer version before the date. Queued slices on a release that retires fail with `engine_release_retired` and a `slice.failed` callback, and aren't billed.
 
@@ -92,9 +92,9 @@ These are the versions a request can use today, with the date each later preset 
 
 ## Automatic updates
 
-We add each new slicer version and preset version when the vendor publishes it, after it passes our accuracy cases. On `latest`, and for chosen versions on `latest` presets, slices move to it at once. Fixed preset versions stay where they are.
+We add each new slicer version and preset version when the vendor publishes it, after it passes our accuracy cases. On `latest`, and for chosen versions on the `latest` preset version, slices move to it at once. Fixed preset versions stay where they are.
 
-Owners and admins of orgs whose slices move can get an email with the vendor's notes. It's off until each person turns it on under **Slicer updates** in the console's notification settings.
+Owners and admins of organisations whose slices move can get an email with the vendor's notes. It's off until each person turns it on under **Slicer updates** in the console's notification settings.
 
 ## Errors
 
@@ -102,4 +102,4 @@ Owners and admins of orgs whose slices move can get an email with the vendor's n
 |---|---|
 | [`slicer_off`](/errors#slicer_off) | The slicer is `off` for your org. |
 | [`engine_release_unavailable`](/errors#engine_release_unavailable) | The release or version doesn't exist or has retired, or none of the versions you chose is available. |
-| [`engine_release_not_allowed`](/errors#engine_release_not_allowed) | The release exists, but your org's mode for that slicer excludes it. |
+| [`engine_release_not_allowed`](/errors#engine_release_not_allowed) | The release exists, but your organisation's mode for that slicer excludes it. |

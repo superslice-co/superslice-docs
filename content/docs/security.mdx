@@ -32,13 +32,13 @@ New keys get all three. A storefront that only quotes needs `slices:write` and `
 
 A key can expire after 30, 90, 180 or 365 days, or never. Pick one when you create it. We email your organisation's owners and admins a week before a key expires, and after that it gets [`unauthorized`](/errors#unauthorized).
 
-To rotate, create the new key, deploy it, then revoke the old one in the console under API keys. Revoking takes effect on the next request, which gets [`unauthorized`](/errors#unauthorized).
+To rotate, create the new key, deploy it, then revoke the old one in the console under **API keys**. Revoking takes effect on the next request, which gets [`unauthorized`](/errors#unauthorized).
 
 Keys act for the organisation, not for a person. When someone leaves, their keys keep working until you revoke them. See [Roles](/roles) for who can create and revoke keys.
 
 ## Check that a callback came from us
 
-Anyone who learns your callback URL can post to it. Every real callback carries a `Superslice-Signature` header signed with your org's signing secret. Check it before you trust the body. [Callbacks](/callbacks#verify-the-signature) shows how, and every SDK has a `verify` that does it for you.
+Anyone who learns your callback URL can post to it. Every real callback carries a `Superslice-Signature` header signed with your organisation's signing secret. Check it before you trust the body. [Callbacks](/callbacks#verify-the-signature) shows how, and every SDK has a `verify` that does it for you.
 
 Callback URLs must be HTTPS and resolve to a public address.
 
@@ -46,7 +46,7 @@ Callback URLs must be HTTPS and resolve to a public address.
 
 1. Revoke it in the console. It stops working on the next request.
 2. Create a new one and deploy it.
-3. Look in the console under Jobs and Usage for slices you didn't make.
+3. Look in the console under **Slices** and **Usage** for slices you didn't make.
 4. If it was committed to a repo, remove it from the history too. A revoked key is harmless, but it tells people where to look next time.
 
 Email [hello@superslice.co](mailto:hello@superslice.co) if you see usage you can't explain.

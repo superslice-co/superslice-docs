@@ -3,7 +3,7 @@ title: Callbacks
 description: The events Superslice sends to your server when a slice finishes, how to verify each callback's signature, and how failed deliveries are retried.
 ---
 
-When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without one, it uses the webhook URL set in the console. With neither, nothing is sent. Poll `GET /v1/slices/{id}` instead.
+When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without one, it uses the default callback URL set in the console. With neither, nothing is sent. Poll `GET /v1/slices/{id}` instead.
 
 ## Events
 
@@ -11,7 +11,7 @@ When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without 
 |---|---|
 | `slice.completed` | A slice succeeds, including on a cache hit |
 | `slice.failed` | A slice fails |
-| `test` | You press Send test event in the console |
+| `test` | You press **Send test event** in the console |
 
 ```json
 {
@@ -38,9 +38,9 @@ Superslice-Signature: t=1763028004,v1=5257a869e7ecebeda32affa62cdca3fa51cad7e77a
 2. Compare it to `v1` in constant time.
 3. Reject the callback if `t` is more than 5 minutes from your clock.
 
-Use the raw bytes. Parsing and re-encoding the JSON changes them. Reveal or rotate the secret in the console under Webhooks.
+Use the raw bytes. Parsing and re-encoding the JSON changes them. Reveal or rotate the signing secret in the console under **Callbacks**.
 
-Every SDK has a `verify` that does this for you: [Node.js](https://github.com/superslice-co/superslice-node#webhooks), [Python](https://github.com/superslice-co/superslice-python#webhooks), [Go](https://github.com/superslice-co/superslice-go#webhooks), [PHP](https://github.com/superslice-co/superslice-php#webhooks), [Ruby](https://github.com/superslice-co/superslice-ruby#webhooks), [Java](https://github.com/superslice-co/superslice-java#webhooks), [.NET](https://github.com/superslice-co/superslice-dotnet#webhooks) and [Rust](https://github.com/superslice-co/superslice-rust#webhooks).
+Every SDK has a `verify` that does this for you: [Node.js](https://github.com/superslice-co/superslice-node#callbacks), [Python](https://github.com/superslice-co/superslice-python#callbacks), [Go](https://github.com/superslice-co/superslice-go#callbacks), [PHP](https://github.com/superslice-co/superslice-php#callbacks), [Ruby](https://github.com/superslice-co/superslice-ruby#callbacks), [Java](https://github.com/superslice-co/superslice-java#callbacks), [.NET](https://github.com/superslice-co/superslice-dotnet#callbacks) and [Rust](https://github.com/superslice-co/superslice-rust#callbacks).
 
 ## Retries
 

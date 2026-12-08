@@ -1,6 +1,6 @@
 ---
 title: Presets
-description: Upload your own printer, process and filament presets exported from a desktop slicer, see how they are validated, and slice with them by `preset_id`.
+description: Upload partner presets, the printer, process and filament presets exported from a desktop slicer, see how they are validated, and slice with them by `preset_id`.
 ---
 
 Partner presets are settings you exported from a desktop slicer. Name one in a slice with `{ "preset_id": "pst_..." }`.
@@ -21,11 +21,11 @@ curl https://api.superslice.co/v1/presets \
 
 Accepted files are `.json`, `.zip`, `.bbscfg`, `.bbsflmt`, `.elegoo_printer` and `.elegoo_filament` from Bambu Studio, Creality Print and ElegooSlicer, and `.ini` from PrusaSlicer. `slicer` is needed for everything except `.ini`.
 
-A preset must build on a built-in preset of that slicer. Its name can't be a built-in name ([`preset_name_reserved`](/errors#preset_name_reserved)) or another of your presets of that slicer and kind ([`preset_exists`](/errors#preset_exists)).
+A partner preset must build on a system preset of that slicer. Its name can't be a system preset's name ([`preset_name_reserved`](/errors#preset_name_reserved)) or another of your partner presets of that slicer and kind (printer, process or filament) ([`preset_exists`](/errors#preset_exists)).
 
 ## Validation
 
-Each upload is sliced as a small cube on every release your org allows. These test slices are free. A preset is `validating`, then `ready` or `failed` per release. Check its status with `GET /v1/presets/{id}`.
+Each upload is sliced as a small cube on every release your organisation allows. These validation slices are free. A preset is `validating`, then `ready` or `failed` per release. Check its status with `GET /v1/presets/{id}`.
 
 <PresetFallback>
 When a new release breaks a preset, the slice runs on the next release where it is `ready`. Naming `engine_release` skips the fallback.
@@ -33,4 +33,4 @@ When a new release breaks a preset, the slice runs on the next release where it 
 
 The slice's `engine.release` shows where it ran. A named release where the preset isn't ready returns [`preset_not_ready`](/errors#preset_not_ready).
 
-A preset fails on a release that lacks its base preset or one of its settings. This usually means the file came from a newer desktop app.
+A preset fails on a release that lacks its base preset or one of its settings. This usually means the file came from a newer slicer version.

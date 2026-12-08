@@ -9,7 +9,7 @@ New to 3D printing, or new to the API? Each term below says what it means and wh
 
 ### Model
 
-The 3D file your customer wants printed. Superslice takes `.stl` and `.3mf` files up to 95 MB. An STL is only the shape. A 3MF can also carry print settings, so see [model settings](#model-settings).
+The 3D file your customer wants printed. Superslice takes `.stl` and `.3mf` files up to 95 MB. An STL is only the shape. A 3MF can also carry process settings, so see [model settings](#model-settings).
 
 ### Slicer
 
@@ -21,11 +21,23 @@ Running a model through a slicer. The output is what tells you how long the prin
 
 ### Engine release
 
-One slicer version plus one preset version, such as `bambu-studio@02.09.01.70+02.09.00.74`. Different versions can give slightly different results for the same file. [Slicer versions](/slicer-versions) shows how to pin one.
+One slicer version plus one preset version, joined in an id such as `bambu-studio@02.09.01.70+02.09.00.74`. Different versions can give slightly different results for the same file. [Slicer versions](/slicer-versions) shows how to choose one.
+
+### Slicer version
+
+The desktop slicer's own version, such as Bambu Studio `02.09.01.70`. In the API it is `app_version`, and `engine.version` on a slice.
+
+### Preset version
+
+The vendor's set of system presets for a slicer version, such as `02.09.00.74`. Vendors update presets between slicer versions. In the API it is `presets`, and `engine.profiles` on a slice.
+
+### Retiring
+
+An older release we will stop running on a set date, at least 3 months away. The API calls it `deprecated` and gives the date in `retires_at`. After that date it is `retired`. See [Slicer versions](/slicer-versions#retirement).
 
 ### Printer preset
 
-The printer and nozzle a model is sliced for, such as `Bambu Lab A1 0.4 nozzle`. Sent as `printer`.
+The printer and nozzle a model is sliced for, such as `Bambu Lab A1 0.4 nozzle`. Sent as `printer`. Where the API lists presets by kind, a printer preset's kind is `machine`.
 
 ### Process preset
 
@@ -63,19 +75,23 @@ A preset that ships with the slicer. You name it exactly as the [catalogue](/cat
 
 ### Partner preset
 
-A preset you exported from your own desktop slicer and uploaded, so slices use your tuned settings. You name it by id, `pst_...`. See [Presets](/presets).
+A preset you exported from your own desktop slicer and uploaded, so slices use your tuned settings. "Partner" means you, the business using Superslice. You name it by id, `pst_...`. See [Presets](/presets).
+
+### Validation
+
+When you upload a partner preset, we slice a small test cube with it on every release you allow. It is `validating`, then `ready` or `failed` on each one. These validation slices are free.
 
 ### Pricing rules
 
-Your price list: a rate per gram, per hour, per order, a percentage margin and a minimum. Save them once and every slice that succeeds comes back with a `price`. See [Pricing](/pricing).
+Your price list, made of lines. Each line has a `basis`: an amount per gram (`gram`), per hour of print time (`hour`), once per slice (`order`), or a percentage of the others (`percent`). A `minimum` sets the lowest price. Save them once and every slice that succeeds comes back with a `price`, in minor units such as cents (`total_minor`). See [Pricing](/pricing).
 
 ## The API
 
 ### Slice
 
-One request to slice one model with one set of settings. It has an id starting `job_`, a `status`, and when it finishes, a `result`.
+One request to slice one model with one set of settings. It has an id starting `job_`, a `status`, and when it finishes, a `result`. A 3MF with several plates reports each one in `result.plates`.
 
-### Status
+### Slice status
 
 Where a slice is: `awaiting_model` while we download a linked file, `queued`, `processing`, then `succeeded` or `failed`.
 
@@ -85,11 +101,15 @@ Sending the same file with the same settings on the same release again. We retur
 
 ### Callback
 
-A `POST` we send to your server when a slice finishes, so you don't have to keep asking. See [Callbacks](/callbacks).
+A `POST` we send to your server when a slice finishes, so you don't have to keep asking. It goes to the request's `callback_url`, or else to the default callback URL set in the console. Each one carries an event, such as `slice.completed`, and is signed with your organisation's signing secret so you can check it came from us. The SDKs call these webhooks. See [Callbacks](/callbacks).
 
 ### Idempotency key
 
 A name you give a request, in the `Idempotency-Key` header. Send the same request twice with the same key, after a timeout for example, and you get the first slice back instead of a second one.
+
+### API key
+
+The secret your server sends in `Authorization: Bearer sk_live_...`. Create one in the console under **API keys**. Keep it on your server, never in a browser. See [Security](/security).
 
 ### Scope
 
@@ -97,4 +117,12 @@ What an API key may do: `slices:write`, `slices:read` or `catalogue:read`. See [
 
 ### Organisation
 
-Your team's account. Keys, presets, pricing rules and usage belong to the organisation, not to a person. See [Roles](/roles).
+Your business on Superslice. API keys, presets, pricing rules and usage belong to the organisation, not to a person. The Shopify app calls it your Superslice account. See [Roles](/roles).
+
+### Console
+
+The Superslice web app at [app.superslice.co](https://app.superslice.co), where you manage API keys, callbacks, presets, pricing, slicer versions, billing and members.
+
+### Plan
+
+Free, Starter or Pro. Each sets a monthly slice limit and a partner preset limit. When the monthly slice limit is reached, Starter and Pro can buy a top-up: extra slices for the rest of the month. See [Limits](/limits).

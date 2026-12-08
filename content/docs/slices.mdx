@@ -30,11 +30,11 @@ A model is kept while any slice using it is unfinished, then for 1 day. `GET /v1
 | `slicer` | yes | `bambu-studio`, `creality-print`, `elegoo-slicer` or `prusa-slicer` |
 | `printer`, `process`, `filament` | yes | A preset name from the [catalogue](/catalogue), or `{ "preset_id": "pst_..." }` for a [partner preset](/presets) |
 | `plate_type` | if the printer has plate types | A value from the catalogue for that printer |
-| `engine_release` | no | Defaults to the newest release your org allows. See [Slicer versions](/slicer-versions). |
+| `engine_release` | no | Defaults to the newest release your organisation allows. See [Slicer versions](/slicer-versions). |
 | `supports` | no | `enabled`, `type`, `build_plate_only`. Omitted fields keep the preset's value. |
 | `overrides` | no | Setting keys of the engine release, as strings. Unknown keys are rejected. `post_process` and `output_filename_format` get [`invalid_request`](/errors#invalid_request). |
 | `model_settings` | no | 3MF only. See below. |
-| `callback_url` | no | Defaults to the org's webhook URL. HTTPS and public addresses only. |
+| `callback_url` | no | Defaults to the organisation's default callback URL. HTTPS and public addresses only. |
 | `metadata` | no | Returned unchanged in results and callbacks. Up to 4 KB. |
 
 ## 3MF settings
@@ -47,7 +47,7 @@ A 3MF file carries its own process settings. `model_settings` picks which ones c
 | `model` | The 3MF's settings laid over the process preset. |
 | `both` | Two paired slices. Each names the other in `paired_slice`. The pair counts as one slice toward your [plan](/limits#plan-limits). |
 
-Printer and filament always come from the request. The default is an org setting in the console. The slice reports `settings_source` as `preset` or `model`.
+Printer and filament always come from the request. The default is an organisation setting in the console (**Settings › 3MF uploads**). The slice reports `settings_source` as `preset` or `model`.
 
 ## Idempotency
 
@@ -84,7 +84,10 @@ A request whose model and settings were sliced before answers `202` with `succee
 }
 ```
 
+- `engine.version` is the [slicer version](/glossary#slicer-version) and `engine.profiles` the [preset version](/glossary#preset-version).
+- `preset.plate` is the `plate_type` you sent, and `result.support` reports the `supports` you asked for.
 - `print_time_s` is the total time, heating included. Quote from this.
+- `plates` lists each plate of a 3MF on its own. An STL has one.
 - `model_time_s` leaves out heating and purging. Only Bambu Studio reports it.
 - `silent_time_s` is the time in silent mode. Only PrusaSlicer reports it, for printers with that mode.
 - `price` is set when [pricing](/pricing) is on, otherwise `null`.

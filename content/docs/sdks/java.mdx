@@ -59,7 +59,7 @@ if (result.getStatus().equals("succeeded")) {
 
 `wait` returns the slice when it is `succeeded` or `failed`; it does not throw on `failed`. It polls every 2 seconds for up to 10 minutes and throws `SupersliceTimeoutException` after that: `wait(id, Duration.ofSeconds(1), Duration.ofMinutes(2))`.
 
-Other ways to supply the model: `.modelId("mdl_...")` to reuse an upload, `.modelUrl("https://...", "name.stl")` to have the API download it, or `.file("name.stl", bytes)` / `.file("name.stl", inputStream)`. Your own presets: `.printerPreset("pst_...")`, `.processPreset(...)`, `.filamentPreset(...)`.
+Other ways to supply the model: `.modelId("mdl_...")` to reuse an upload, `.modelUrl("https://...", "name.stl")` to have the API download it, or `.file("name.stl", bytes)` / `.file("name.stl", inputStream)`. Partner presets: `.printerPreset("pst_...")`, `.processPreset(...)`, `.filamentPreset(...)`.
 
 To go through every slice, newest first:
 
@@ -87,7 +87,7 @@ Releases contain `@` and `+`. The library URL-encodes them; pass them as they ar
 
 ## Idempotency
 
-Pass a key as the second argument. Repeating a key returns the same slice, and a retry can never slice twice.
+Pass an idempotency key as the second argument. Repeating an idempotency key returns the same slice, and a retry can never slice twice.
 
 ```java
 Slice slice = client.slices().create(params, "order-1234");
@@ -110,7 +110,7 @@ Every error extends `SupersliceException` (unchecked) and carries `getStatus()`,
 | `ServerException` | 5xx |
 | `SupersliceConnectionException` | no response from the server |
 | `SupersliceTimeoutException` | a request or `wait` ran out of time |
-| `SignatureVerificationException` | a webhook did not verify |
+| `SignatureVerificationException` | a callback did not verify |
 
 ```java
 try {
@@ -128,7 +128,9 @@ The connection and timeout classes are prefixed to avoid clashing with `java.uti
 
 A 429 waits for `Retry-After` seconds (1 second if absent). A 5xx or a network error backs off 0.5, 1 and 2 seconds. The default is 2 retries. A `POST` is retried only when you passed an idempotency key, so a retry cannot slice twice. Creating presets (`POST /v1/presets`) is never retried. GET, PUT, PATCH and DELETE retry freely.
 
-## Webhooks
+## Callbacks
+
+The library calls them webhooks, so the code is in `Webhooks`.
 
 Pass the raw request body, before any JSON parsing, and the `Superslice-Signature` header. `verify` throws `SignatureVerificationException` when the signature is wrong or the timestamp is more than 5 minutes off, and returns the event otherwise.
 
