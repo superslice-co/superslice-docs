@@ -3,14 +3,18 @@ import type { Node } from 'fumadocs-core/page-tree';
 import { liveMarkdown } from './snapshot';
 import { source } from './source';
 
+const SITE = 'https://docs.superslice.co';
+// Agents fetch these files on their own, so every link must work without the page they came from.
+const absolute = (md: string) => md.replace(/\]\(\//g, `](${SITE}/`);
+
 // The API reference pages are rendered from openapi.json, so their Markdown is only the heading and summary.
 // They appear in llms.txt and stay out of llms-full.txt.
 export const llmsOutput = llms(source, {
   section: () => false,
-  renderUrl: (item) => item.url,
+  renderUrl: (item) => SITE + item.url,
   renderPage: async (page) => {
     const body = page.url.startsWith('/api/') ? '' : liveMarkdown(await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '');
-    return `# ${page.data.title}\n\n${page.data.description ? `${page.data.description}\n\n` : ''}${body}`.trim();
+    return absolute(`# ${page.data.title}\n\n${page.data.description ? `${page.data.description}\n\n` : ''}${body}`).trim();
   },
 });
 

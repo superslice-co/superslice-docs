@@ -1,0 +1,52 @@
+---
+title: Coding agents
+description: Install the Superslice skill so Claude Code, Codex, Cursor or another coding agent can write your integration, or point any agent at the docs as plain text.
+---
+
+A coding agent can write your Superslice integration for you. Give it the Superslice skill and it knows the rules that matter before it writes a line: where the key lives, where the preset names come from, and how to check a callback.
+
+## Install the skill
+
+The skill is open source at [superslice-co/superslice-skills](https://github.com/superslice-co/superslice-skills).
+
+In Claude Code:
+
+```text title="Claude Code"
+/plugin marketplace add superslice-co/superslice-skills
+/plugin install superslice@superslice
+```
+
+In Codex, Cursor, and other agents that read `SKILL.md` files:
+
+```bash title="Terminal"
+npx skills add superslice-co/superslice-skills
+```
+
+Then ask for what you want, for example:
+
+> Add instant 3D print quotes to this app with Superslice. Customers upload an STL and see a price. We print on a Bambu Lab A1 with Bambu PLA Basic.
+
+Put your [API key](/security) in `SUPERSLICE_API_KEY` on your server first, so the agent can run a real slice to check its work.
+
+## What the skill teaches
+
+- Keep the API key on the server, never in browser code or a committed file.
+- Look up printer, process, filament and plate type names in the [catalogue](/catalogue) instead of guessing them.
+- Use the [SDK](/sdks) for your language when there is one.
+- Send an `Idempotency-Key` with every slice, so a retry never slices twice.
+- Poll for a customer who is waiting, and use [callbacks](/callbacks) for background orders, verified against the raw body, with repeat events skipped.
+- Read the price in minor units and let the currency decide the decimals.
+- Turn [error codes](/errors) into messages a customer understands.
+- Before finishing, search the code for a leaked key and run one real slice.
+
+## Without the skill
+
+Any agent can read these docs as plain text:
+
+| File | What it holds |
+|---|---|
+| [llms.txt](https://docs.superslice.co/llms.txt) | Every page, with a one-line summary and its link |
+| [llms-full.txt](https://docs.superslice.co/llms-full.txt) | Every guide in full, in one Markdown file |
+| [openapi.json](https://api.superslice.co/openapi.json) | The API's OpenAPI description |
+
+The [home page](/) has a prompt you can paste that points an agent at them.

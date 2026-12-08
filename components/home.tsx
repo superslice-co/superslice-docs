@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
-import { Activity, BookOpen, ChevronDown, ChevronRight, FileSliders, Layers, LifeBuoy, ReceiptText, ScrollText, Webhook, Zap, type LucideIcon } from 'lucide-react';
+import { Activity, BookOpen, ChevronDown, ChevronRight, FileSliders, Layers, LifeBuoy, ReceiptText, ScrollText, Terminal, Webhook, Zap, type LucideIcon } from 'lucide-react';
 import { CopyButton } from './page-parts';
 import { DitherField, type Blob } from './dither-field';
 
@@ -94,12 +94,29 @@ const PROMPT = `Add the Superslice API to this project. Read https://docs.supers
 5. Handle every error code on https://docs.superslice.co/errors, and on 429 wait for Retry-After before retrying.
 6. Show me the first successful result: print_time_s and filament_g.`;
 
+const INSTALLS = [
+  { label: 'Claude Code', code: '/plugin marketplace add superslice-co/superslice-skills\n/plugin install superslice@superslice' },
+  { label: 'Codex, Cursor and others', code: 'npx skills add superslice-co/superslice-skills' },
+];
+
 export function AgentPrompt() {
   const [open, setOpen] = useState(false);
   return (
     <section className="home-section">
       <h2>Set up your coding agent</h2>
-      <p className="section-lede">Give this prompt to Claude Code, Cursor, Codex or any coding agent. It reads the docs and builds the first slice with you.</p>
+      <p className="section-lede">Install the Superslice skill in Claude Code, Codex, Cursor or any agent that reads skills. It learns the API and builds the first slice with you. <Link href="/coding-agents">How it works</Link></p>
+      <div className="installs">
+        {INSTALLS.map(({ label, code }) => (
+          <div key={label} className="prompt" data-open>
+            <div className="prompt-head">
+              <span><Terminal size={14} aria-hidden="true" />{label}</span>
+              <CopyButton text={code} label="Copy command" />
+            </div>
+            <pre className="prompt-body">{code}</pre>
+          </div>
+        ))}
+      </div>
+      <p className="section-lede">Agent without skills? Give it this prompt instead.</p>
       <div className="prompt" data-open={open || undefined}>
         <div className="prompt-head">
           <span><ScrollText size={14} aria-hidden="true" />Agent prompt</span>
