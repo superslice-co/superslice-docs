@@ -11,15 +11,10 @@
     "---Orders---",
     "shopper",
     "messages",
-    "new-order",
-    "get-the-file",
-    "print",
-    "ship",
+    "orders",
     "quotes",
     "unpaid-checkouts",
     "---Help---",
-    "troubleshooting",
-    "billing",
-    "help"
+    "troubleshooting"
   ]
 }

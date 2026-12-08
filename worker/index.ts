@@ -11,6 +11,16 @@ interface Env {
 
 const ERROR_CODE = /^\/errors\/([a-z_]+)\/?$/;
 
+// Pages merged into others on 8 Dec 2026. The Shopify app and old emails still link the old paths.
+const MOVED: Record<string, string> = {
+  '/shopify/new-order': '/shopify/orders#new-order',
+  '/shopify/get-the-file': '/shopify/orders#get-the-file',
+  '/shopify/print': '/shopify/orders#print',
+  '/shopify/ship': '/shopify/orders#ship',
+  '/shopify/billing': '/shopify/plan',
+  '/shopify/help': '/shopify/troubleshooting#help',
+};
+
 async function feedback(req: Request, env: Env): Promise<Response> {
   if (req.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
   if (new URL(req.url).origin !== req.headers.get('Origin')) return new Response(null, { status: 403 });
@@ -53,6 +63,8 @@ export default {
     if (url.pathname === '/api/feedback') return feedback(req, env);
     const code = ERROR_CODE.exec(url.pathname)?.[1];
     if (code) return Response.redirect(`${url.origin}/errors#${code}`, 301);
+    const moved = MOVED[url.pathname.replace(/\/$/, '')];
+    if (moved) return Response.redirect(`${url.origin}${moved}`, 301);
     return page(req, env, url);
   },
 };
