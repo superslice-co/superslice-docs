@@ -2,10 +2,11 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { Check, ChevronDown, Search } from 'lucide-react';
+import { LangSwitch, useLang } from './lang-tabs';
 import { CopyButton } from './page-parts';
 import {
-  defaultPrinter, enginesPath, get, group, newestOf, releaseNotesUrl, releasePath, retiringText, sampleBody,
-  sampleCurl, slicerName, usable, type Engine, type Preset, type Printer, type PrinterMap, type Sample, type Status,
+  defaultPrinter, enginesPath, get, group, LANGS, newestOf, releaseNotesUrl, releasePath, retiringText, sampleBody,
+  sampleCalls, slicerName, usable, type Engine, type Preset, type Printer, type PrinterMap, type Sample, type Status,
 } from '@/lib/live';
 
 /** Starts from the build-time snapshot, then swaps in the API's answer once it arrives. */
@@ -138,6 +139,7 @@ export function EnginePicker({ engines: initial, printers: initialPrinters }: { 
   const [lists, setLists] = useState<Lists>({ printers: initialPrinters, presets: {} });
   const s = useMemo(() => settle(choice, engines, lists), [choice, engines, lists]);
   const set = (k: keyof Choice) => (v: string) => setChoice((c) => ({ ...c, [k]: v }));
+  const [lang] = useLang();
 
   const release = s?.release.id;
   const printer = s?.printer?.name;
@@ -177,8 +179,9 @@ export function EnginePicker({ engines: initial, printers: initialPrinters }: { 
       {s.failed && <p className="picker-note">The API didn&apos;t answer, so process and filament show the printer&apos;s defaults.</p>}
       {s.sample && (
         <>
-          <Code title="curl" text={sampleCurl(s.sample)} />
-          <Code title="request" text={JSON.stringify(sampleBody(s.sample), null, 2)} />
+          <LangSwitch />
+          <Code title={LANGS.find((l) => l.id === lang)!.label} text={sampleCalls(s.sample, { file: 'bracket.stl' })[lang]} />
+          {lang === 'curl' && <Code title="request" text={JSON.stringify(sampleBody(s.sample), null, 2)} />}
           <div className="table-wrap">
             <table>
               <thead><tr><th>engine_release</th><th>Runs on</th></tr></thead>

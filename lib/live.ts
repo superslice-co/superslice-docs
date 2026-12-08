@@ -104,6 +104,59 @@ export const sampleCurl = (s: Sample) =>
     `  -F ${shellQuote(`request=${JSON.stringify(sampleBody(s))}`)}`,
   ].join(' \\\n');
 
+export type Lang = 'curl' | 'node' | 'python';
+export const LANGS: { id: Lang; label: string }[] = [
+  { id: 'curl', label: 'curl' },
+  { id: 'node', label: 'Node.js' },
+  { id: 'python', label: 'Python' },
+];
+
+/** The model as a file uploaded from disk, or as a public URL the API downloads. */
+export type ModelSource = { file: string } | { url: string };
+
+/** Creating a slice with curl and with the Node.js and Python SDKs. `wait` adds the SDKs' wait for the result. */
+export function sampleCalls(s: Sample, model: ModelSource, wait = false): Record<Lang, string> {
+  const body = sampleBody(s);
+  const lines = (indent: string, sep: string, quote: (k: string) => string) =>
+    Object.entries(body).map(([k, v]) => `${indent}${quote(k)}${sep}${JSON.stringify(v)},`).join('\n');
+  const curl = 'file' in model
+    ? sampleCurl(s).replace('@bracket.stl', `@${model.file}`)
+    : [
+        `curl ${API}/v1/slices`,
+        `  -H "Authorization: Bearer $SUPERSLICE_API_KEY"`,
+        `  -H "Content-Type: application/json"`,
+        `  -d '${JSON.stringify({ model: { source_url: model.url }, ...body }, null, 2).replace(/\n/g, '\n  ').replaceAll("'", `'\\''`)}'`,
+      ].join(' \\\n');
+  const node = [
+    '// npm install @superslice-co/node',
+    'import Superslice from "@superslice-co/node";',
+    '',
+    'const client = new Superslice({ apiKey: process.env.SUPERSLICE_API_KEY });',
+    '',
+    'const slice = await client.slices.create({',
+    lines('  ', ': ', (k) => k),
+    'file' in model ? `  file: ${JSON.stringify(`./${model.file}`)},` : `  model: { source_url: ${JSON.stringify(model.url)} },`,
+    '});',
+    ...(wait ? ['', 'const done = await client.slices.wait(slice.id);', 'console.log(done.result); // { print_time_s, filament_g }'] : []),
+  ].join('\n');
+  const python = [
+    '# pip install superslice',
+    'from superslice import Superslice',
+    '',
+    'client = Superslice()  # reads SUPERSLICE_API_KEY',
+    '',
+    'slice = client.slices.create(',
+    '    {',
+    lines('        ', ': ', (k) => JSON.stringify(k)),
+    ...('url' in model ? [`        "model": {"source_url": ${JSON.stringify(model.url)}},`] : []),
+    '    },',
+    ...('file' in model ? [`    file=${JSON.stringify(model.file)},`] : []),
+    ')',
+    ...(wait ? ['', 'done = client.slices.wait(slice["id"])', 'print(done["result"])  # print_time_s, filament_g'] : []),
+  ].join('\n');
+  return { curl, node, python };
+}
+
 /** A printer to start from: a supported 0.4 mm nozzle where there is one. */
 export const defaultPrinter = (printers: Printer[]) => {
   const ok = printers.filter((p) => !p.unsupported);

@@ -1,6 +1,6 @@
 // The engine catalogue as scripts/snapshot-engines.mjs saved it at build time, for server rendering, search and llms.txt.
 import data from '@/data/engines.json';
-import { group, longDate, newestOf, retiringText, sampleCurl, sampleFor, slicerName, usable, type Engine, type PrinterMap } from './live';
+import { group, longDate, newestOf, retiringText, sampleCalls, sampleFor, slicerName, usable, type Engine, type PrinterMap } from './live';
 
 export const SNAPSHOT = data as { taken_at: string; engines: Engine[]; printers: PrinterMap };
 const { engines, printers } = SNAPSHOT;
@@ -18,7 +18,9 @@ const MARKDOWN: Record<string, (slicer?: string) => string> = {
   EnginePicker() {
     const e = usable(engines)[0];
     const sample = e && sampleFor(e, printers[e.id] ?? []);
-    return sample ? `${asOf} Every value below is a real name on ${e.id}.\n\n\`\`\`bash\n${sampleCurl(sample)}\n\`\`\`` : '';
+    if (!sample) return '';
+    const code = sampleCalls(sample, { file: 'bracket.stl' });
+    return `${asOf} Every value below is a real name on ${e.id}.\n\n\`\`\`bash\n${code.curl}\n\`\`\`\n\n\`\`\`ts\n${code.node}\n\`\`\`\n\n\`\`\`python\n${code.python}\n\`\`\``;
   },
   SupportedVersions() {
     const retiring = engines.filter((e) => e.status === 'deprecated');

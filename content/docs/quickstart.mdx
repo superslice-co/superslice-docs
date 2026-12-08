@@ -1,41 +1,65 @@
 ---
 title: Quickstart
-description: "Get your first slice from the Superslice API in three steps: create an API key, send a 3D model with its settings, then read the print time and filament."
+description: "Get your first slice from the Superslice API in four steps: create an API key, download a sample model, send it with its settings, then read the print time and filament."
 ---
+
+Want to see a result before you write code? In the Superslice console, open [Slices](https://app.superslice.co/jobs) and click **Try a slice**.
 
 ## 1. Create a key
 
-In [app.superslice.co](https://app.superslice.co), open **API keys** and create one. The full key is shown once. A key has scopes: `slices:write` creates models and slices, `slices:read` reads them, `catalogue:read` reads the catalogue. New keys get all three.
+In the [Superslice console](https://app.superslice.co/keys), open **API keys** and create one. The full key is shown once. A key has scopes: `slices:write` creates slices and changes settings, `slices:read` reads them, and `catalogue:read` reads the catalogue. New keys get all three.
 
 ```bash
 export SUPERSLICE_API_KEY=sk_live_...
 ```
 
-## 2. Create a slice
+## 2. Download a sample model
 
-Pick a slicer and a printer. The command below fills in real preset names from the [catalogue](/catalogue). Save a model as `bracket.stl`, then run the command.
+Download our sample bracket into the folder you run the next commands from:
+
+```bash
+curl -O https://docs.superslice.co/samples/bracket.stl
+```
+
+## 3. Create a slice
+
+Pick a slicer and a printer. The code below fills in real preset names from the [catalogue](/catalogue) and uploads `bracket.stl`. Pick curl, Node.js or Python. Your choice applies to every code sample in these docs.
 
 <EnginePicker />
 
-To get a callback when the slice finishes, add `"callback_url": "https://shop.example.com/hooks/superslice"` to the request. Send an `Idempotency-Key` header, such as your order number, so a retry doesn't slice twice.
+To get a callback when the slice finishes, add `"callback_url": "https://shop.example.com/hooks/superslice"` to the request. In production, send an `Idempotency-Key` with each request, one per quote request, so a retry doesn't slice twice. See [Idempotency](/slices#idempotency).
 
-## 3. Get the result
+## 4. Get the result
 
 <QuickstartFlow>
 Create the slice, get `202 queued`, then receive `slice.completed` at your `callback_url`, or poll `GET /v1/slices/{id}` until `status` is `succeeded` or `failed`.
 </QuickstartFlow>
 
-Either way you get the same slice object. For the callback, see [Callbacks](/callbacks).
+Either way you get the same slice object. For the callback, see [Callbacks](/callbacks). To poll, use the `id` from step 3. The SDKs' `wait` polls for you.
+
+<LangTabs>
 
 ```bash
 curl https://api.superslice.co/v1/slices/job_01936f... \
   -H "Authorization: Bearer $SUPERSLICE_API_KEY"
 ```
 
+```ts
+const done = await client.slices.wait(slice.id);
+console.log(done.status, done.result);
+```
+
+```python
+done = client.slices.wait(slice["id"])
+print(done["status"], done["result"])
+```
+
+</LangTabs>
+
 ```json
 {
   "id": "job_01936f...",
   "status": "succeeded",
-  "result": { "print_time_s": 1208, "filament_g": 7.92 }
+  "result": { "print_time_s": 1549, "filament_g": 3.73 }
 }
 ```

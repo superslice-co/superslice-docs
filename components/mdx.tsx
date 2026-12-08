@@ -7,6 +7,7 @@ import { QuickstartFlow } from '@/components/diagrams/quickstart-flow';
 import { SliceStatus } from '@/components/diagrams/slice-status';
 import { ApiOperation } from '@/components/api-operation';
 import { AgentPrompt, Hero, MoreResources, StartBuilding } from '@/components/home';
+import { LangTabs } from '@/components/lang-tabs';
 import { Pre } from '@/components/page-parts';
 import { WhatsNew } from '@/components/whats-new';
 import { EnginePicker, SupportedPrinters, SupportedVersions } from '@/components/live-client';
@@ -39,6 +40,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     SupportedPrinters: ({ slicer }: { slicer: string }) => <SupportedPrinters slicer={slicer} engines={SNAPSHOT.engines} printers={SNAPSHOT.printers} />,
     SupportedVersions: () => <SupportedVersions engines={SNAPSHOT.engines} />,
     Hero,
+    LangTabs,
     MoreResources,
     PresetFallback,
     QuickstartFlow,

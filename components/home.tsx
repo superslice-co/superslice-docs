@@ -1,52 +1,22 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { LANGS, sampleCalls, type Sample } from '@/lib/live';
+import { LangSwitch, useLang } from './lang-tabs';
 import { Activity, BookOpen, ChevronDown, ChevronRight, FileSliders, Layers, LifeBuoy, ReceiptText, ScrollText, Terminal, Webhook, Zap, type LucideIcon } from 'lucide-react';
 import { CopyButton } from './page-parts';
 import { DitherField, type Blob } from './dither-field';
 
-const SETTINGS = {
-  model: { source_url: 'https://example.com/bracket.stl' },
+// Copy-paste ready: a real sample file, and a plate type, which the A1 needs.
+const SAMPLE: Sample = {
   slicer: 'bambu-studio',
+  release: null,
   printer: 'Bambu Lab A1 0.4 nozzle',
   process: '0.20mm Standard @BBL A1',
   filament: 'Bambu PLA Basic @BBL A1',
+  plate: 'Textured PEI Plate',
 };
-const json = (indent: string) => JSON.stringify(SETTINGS, null, 2).replace(/\n/g, `\n${indent}`);
-
-const SAMPLES: { id: string; label: string; code: string }[] = [
-  {
-    id: 'curl',
-    label: 'curl',
-    code: `curl https://api.superslice.co/v1/slices \\
-  -H "Authorization: Bearer $SUPERSLICE_API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '${json('  ')}'`,
-  },
-  {
-    id: 'js',
-    label: 'JavaScript',
-    code: `const res = await fetch('https://api.superslice.co/v1/slices', {
-  method: 'POST',
-  headers: {
-    Authorization: \`Bearer \${process.env.SUPERSLICE_API_KEY}\`,
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify(${json('  ')}),
-});`,
-  },
-  {
-    id: 'python',
-    label: 'Python',
-    code: `import os, requests
-
-res = requests.post(
-    "https://api.superslice.co/v1/slices",
-    headers={"Authorization": f"Bearer {os.environ['SUPERSLICE_API_KEY']}"},
-    json=${json('    ')},
-)`,
-  },
-];
+const CALLS = sampleCalls(SAMPLE, { url: 'https://docs.superslice.co/samples/bracket.stl' }, true);
 
 // Halftone in two opposite corners, clear of the headline, buttons and code.
 const HERO_FIELD: Blob[] = [
@@ -57,8 +27,7 @@ const HERO_FIELD: Blob[] = [
 ];
 
 export function Hero() {
-  const [tab, setTab] = useState(SAMPLES[0].id);
-  const sample = SAMPLES.find((s) => s.id === tab) ?? SAMPLES[0];
+  const [lang] = useLang();
   return (
     <section className="hero">
       <DitherField blobs={HERO_FIELD} color="#5fae93" className="hero-dither" />
@@ -71,14 +40,10 @@ export function Hero() {
         </div>
       </div>
       <div className="hero-code">
-        <div className="segmented" role="tablist" aria-label="Language">
-          {SAMPLES.map((s) => (
-            <button key={s.id} role="tab" aria-selected={s.id === tab} aria-pressed={s.id === tab} onClick={() => setTab(s.id)}>{s.label}</button>
-          ))}
-        </div>
+        <LangSwitch />
         <div className="window">
-          <p className="window-title"><span>terminal</span><CopyButton text={sample.code} label="Copy code" /></p>
-          <pre><code>{sample.code}</code></pre>
+          <p className="window-title"><span>{LANGS.find((l) => l.id === lang)!.label}</span><CopyButton text={CALLS[lang]} label="Copy code" /></p>
+          <pre><code>{CALLS[lang]}</code></pre>
         </div>
       </div>
     </section>
@@ -89,7 +54,7 @@ const PROMPT = `Add the Superslice API to this project. Read https://docs.supers
 
 1. Read the API key from the SUPERSLICE_API_KEY environment variable. Never hardcode it or commit it.
 2. Pick the slicer, printer, process and filament from GET /v1/engines and its catalogue endpoints, not from memory.
-3. Create a slice with POST /v1/slices. Send an Idempotency-Key so a retry never slices twice.
+3. Create a slice with POST /v1/slices. Send one Idempotency-Key per quote request, such as the order id plus the line item id, so a retry never slices twice.
 4. Take the result from the callback_url, or poll GET /v1/slices/{id} until status is succeeded or failed.
 5. Handle every error code on https://docs.superslice.co/errors, and on 429 wait for Retry-After before retrying.
 6. Show me the first successful result: print_time_s and filament_g.`;
@@ -138,7 +103,7 @@ const START: Tile[] = [
   { title: 'Slices', text: 'Upload a model or link one, pick the settings, read the result.', href: '/slices', icon: Layers },
   { title: 'Catalogue', text: 'Every printer, process, filament and plate type each engine knows.', href: '/catalogue', icon: BookOpen },
   { title: 'Presets', text: 'Upload presets exported from your slicer and slice with their id.', href: '/presets', icon: FileSliders },
-  { title: 'Pricing', text: 'Turn grams and minutes into a price with your own rules.', href: '/pricing', icon: ReceiptText },
+  { title: 'Pricing rules', text: 'Turn grams and minutes into a price with your own rules.', href: '/pricing', icon: ReceiptText },
   { title: 'Callbacks', text: 'Get the result pushed to your server when a slice finishes.', href: '/callbacks', icon: Webhook },
 ];
 
