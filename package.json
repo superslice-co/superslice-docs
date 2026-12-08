@@ -11,7 +11,8 @@
     "sync:openapi": "curl -fsS https://api.superslice.co/openapi.json | node -e \"let s='';process.stdin.on('data',d=>s+=d).on('end',()=>process.stdout.write(JSON.stringify(JSON.parse(s),null,2)+'\\n'))\" > openapi.json && npm run generate",
     "preview": "npm run build && wrangler dev",
     "deploy": "npm run build && wrangler deploy",
-    "snapshot": "node scripts/snapshot-engines.mjs"
+    "snapshot": "node scripts/snapshot-engines.mjs",
+    "postbuild": "node scripts/markdown.mjs"
   },
   "dependencies": {
     "@types/mdx": "^2.0.14",
