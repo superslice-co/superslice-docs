@@ -51,7 +51,7 @@ Printer and filament always come from the request. The default is an organisatio
 
 ## Idempotency
 
-Send an `Idempotency-Key` header. Repeating a key returns the same slice. The same key with a different body returns [`idempotency_conflict`](/errors#idempotency_conflict). For an upload, the file's bytes must match too.
+Send an `Idempotency-Key` header, one per quote request, such as the order id plus the line item id. Repeating a key returns the same slice. The same key with a different body returns [`idempotency_conflict`](/errors#idempotency_conflict). For an upload, the file's bytes must match too.
 
 ## The slice object
 

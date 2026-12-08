@@ -22,7 +22,7 @@ Each is on its language's package registry: npm, PyPI, Go modules, RubyGems, Pac
 
 - **Your key.** Every client reads `SUPERSLICE_API_KEY` when you don't pass a key, and refuses to start without one.
 - **Waiting for a result.** A `wait` method polls a slice until it has `succeeded` or `failed`. For production, use a [callback](/callbacks) instead.
-- **Idempotency.** Pass an idempotency key when you create a slice, such as your order number. Sending the same request again returns the same slice. The same key with different settings is an `idempotency_conflict`.
+- **Idempotency.** Pass an idempotency key when you create a slice, one per quote request, such as the order id plus the line item id. Sending the same request again returns the same slice. The same key with different settings is an `idempotency_conflict`.
 - **Retries.** On `429` the client waits for `Retry-After`. On `5xx` and network errors it backs off, starting at 0.5 s and doubling. The default is two retries. Creating a slice is retried only when you passed an idempotency key, so a retry can never slice twice.
 - **Errors.** Every API error becomes a typed error carrying the HTTP status, the [error code](/errors), its title and the field details. There is one type per status: authentication, permission, not found, conflict, rate limit, invalid request, plan limit and server.
 - **Callbacks.** A `verify` function checks the `Superslice-Signature` header against the raw body, rejects timestamps more than 5 minutes off, and returns the event. See [Callbacks](/callbacks#verify-the-signature).

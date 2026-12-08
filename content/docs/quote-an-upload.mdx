@@ -68,16 +68,18 @@ curl -X PUT https://api.superslice.co/v1/pricing \
   }'
 ```
 
-[Pricing](/pricing) covers per-filament rates and how the total is rounded.
+[Pricing rules](/pricing) covers per-filament rates and how the total is rounded.
 
 ### Send the upload
 
-Post the customer's file with your saved settings. Use the order or cart id as the `Idempotency-Key`: if your request times out and you send it again, you get the same slice back, not a second one.
+Post the customer's file with your saved settings. Send an `Idempotency-Key` that is unique to this quote request, such as the order id plus the line item id, or a UUID you save with the line. If the request times out and you send it again with the same key, you get the same slice back, not a second one.
+
+Don't reuse one order or cart id for every file in it. The same key with a different file or settings returns `409` [`idempotency_conflict`](/errors#idempotency_conflict), so the second file in an order, or a shopper who changes material, would get an error instead of a quote.
 
 ```bash
 curl https://api.superslice.co/v1/slices \
   -H "Authorization: Bearer $SUPERSLICE_API_KEY" \
-  -H "Idempotency-Key: order-1042" \
+  -H "Idempotency-Key: order-1042-line-1" \
   -F file=@bracket.stl \
   -F 'request={"slicer":"bambu-studio","printer":"Bambu Lab A1 0.4 nozzle","process":"0.20mm Standard @BBL A1","filament":"Bambu PLA Basic @BBL A1","plate_type":"Textured PEI Plate","callback_url":"https://shop.example.com/hooks/superslice","metadata":{"order_id":"1042"}}'
 ```
@@ -149,7 +151,7 @@ Every code is on the [Errors](/errors) page.
 <Related links={[
   ['Build a quoting page', '/build-a-quoting-page', 'Put this behind an upload form on your site'],
   ['Slices', '/slices', 'Every field you can send, and the full result'],
-  ['Pricing', '/pricing', 'Per-filament rates, minimums and rounding'],
+  ['Pricing rules', '/pricing', 'Per-filament rates, minimums and rounding'],
   ['Callbacks', '/callbacks', 'Events, signatures and retries'],
   ['Security', '/security', 'Where the key lives and what it may do'],
 ]} />

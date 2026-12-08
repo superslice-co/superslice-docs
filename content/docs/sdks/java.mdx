@@ -90,8 +90,10 @@ Releases contain `@` and `+`. The library URL-encodes them; pass them as they ar
 Pass an idempotency key as the second argument. Repeating an idempotency key returns the same slice, and a retry can never slice twice.
 
 ```java
-Slice slice = client.slices().create(params, "order-1234");
+Slice slice = client.slices().create(params, "order-1234-line-1");
 ```
+
+Use one key per quote request, such as the order id plus the line item id, or a UUID you save with the line. A second file in the same order, or a shopper who changes the file or settings, needs a new key. The same key with a different file or settings throws `ConflictException` (`idempotency_conflict`).
 
 ## Errors
 
