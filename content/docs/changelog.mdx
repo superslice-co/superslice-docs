@@ -5,6 +5,14 @@ description: "Every change to Superslice, newest first: new endpoints, new field
 
 Changes to Superslice itself, newest first. New slicer and preset versions go live almost every day, so they are listed on [Slicer versions](/slicer-versions#supported-versions), with a link to each vendor's release notes.
 
+## 9 December 2026
+
+- [Slices](/slices#settings): `scale` resizes the model, from 10% to 1000%, and `orient` lets the slicer turn it to need the fewest supports. Both are echoed on the slice.
+- [Slices](/slices#settings): a request that doesn't set `supports.enabled` follows the organisation's new Supports setting in the console: Automatic, As the preset says or Never.
+- [Callbacks](/callbacks): add up to 5 callback URLs in the console. Each one gets every result.
+- [Roles](/roles): owners and admins can change a member's role in the console, and anyone but the last owner can leave an organisation.
+- [SDKs](/sdks) 1.1.3 send `scale` and `orient` and read them back.
+
 ## 8 December 2026
 
 - [Coding agents](/coding-agents): install the Superslice skill in Claude Code, Codex, Cursor and other agents, so they write your integration the right way.

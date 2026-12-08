@@ -16,11 +16,14 @@ Every member of an organisation has one role. API keys act for the organisation 
 | Change organisation name, logo, alert email, alerts and 3MF setting | ✓ | ✓ | ✕ |
 | Change plan, buy top-ups, manage payment details, download invoices, refund | ✓ | ✓ | ✕ |
 | Invite and remove members | ✓ | ✓ | ✕ |
+| Change a member's role | ✓ | ✓ | ✕ |
 | Delete the organisation | ✓ | ✕ | ✕ |
 
 Notes:
 
 - Invites are for the admin or member role.
-- The owner can't be removed. Nobody removes themselves. The owner deletes the organisation instead.
+- Only an owner can make someone an owner or change an owner's role. An admin changes admins and members.
+- Owners can't be removed by others. An organisation can have more than one owner, and its last owner stays one.
+- Anyone can leave an organisation in **Members**, except its last owner, who deletes the organisation instead.
 - Anyone can delete their own account in Settings. That takes them out of every organisation. An owner whose organisation still has other members must remove them or delete the organisation first.
 - Members who try a restricted action get [`forbidden`](/errors#forbidden).

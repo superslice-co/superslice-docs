@@ -32,7 +32,7 @@ The request was refused. No slice was created and nothing was billed.
 | 400 | <span id="preset_incompatible">`preset_incompatible`</span> | The presets don't work together, or the filament has no density. Also a slice failure code. |
 | 400 | <span id="preset_not_ready">`preset_not_ready`</span> | A partner preset works on none of the releases this slice could run on, or on the `engine_release` you named. |
 | 400 | <span id="preset_base_unsupported">`preset_base_unsupported`</span> | A partner preset has no single system base preset |
-| 400 | <span id="unsupported_feature">`unsupported_feature`</span> | The printer can't be sliced, such as the Creality CR-30 belt printer. Also a slice failure code. |
+| 400 | <span id="unsupported_feature">`unsupported_feature`</span> | The printer can't be sliced, such as the Creality CR-30 belt printer, or the slicer can't do what was asked, such as `orient` on PrusaSlicer. Also a slice failure code. |
 | 401 | <span id="unauthorized">`unauthorized`</span> | The API key is missing, wrong, revoked or expired |
 | 402 | <span id="slice_limit_reached">`slice_limit_reached`</span> | The organisation used its slices for this month. Upgrade or buy a top-up. See [Plans and limits](/limits). |
 | 402 | <span id="plan_limit_reached">`plan_limit_reached`</span> | The plan's preset limit is reached. Upgrade or delete partner presets. |
