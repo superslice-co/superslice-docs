@@ -626,7 +626,18 @@
           "plate_type": {
             "type": "string"
           },
+          "scale": {
+            "description": "The model's size in percent, 10 to 1000; 100 is as uploaded. Not available on creality-print",
+            "type": "number",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "orient": {
+            "description": "Let the slicer turn the model to the orientation it prints best in. Only bambu-studio and elegoo-slicer can",
+            "type": "boolean"
+          },
           "supports": {
+            "description": "Omitted fields keep the preset's value. Without enabled, the organisation's supports setting decides",
             "type": "object",
             "properties": {
               "enabled": {
@@ -803,7 +814,18 @@
           "plate_type": {
             "type": "string"
           },
+          "scale": {
+            "description": "The model's size in percent, 10 to 1000; 100 is as uploaded. Not available on creality-print",
+            "type": "number",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "orient": {
+            "description": "Let the slicer turn the model to the orientation it prints best in. Only bambu-studio and elegoo-slicer can",
+            "type": "boolean"
+          },
           "supports": {
+            "description": "Omitted fields keep the preset's value. Without enabled, the organisation's supports setting decides",
             "type": "object",
             "properties": {
               "enabled": {
@@ -960,6 +982,17 @@
             "additionalProperties": {
               "type": "string"
             }
+          },
+          "scale": {
+            "description": "The model's size in percent; null when sliced as uploaded",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "orient": {
+            "type": "boolean",
+            "description": "Whether the slicer chose the model's orientation"
           },
           "result": {
             "anyOf": [
@@ -1224,6 +1257,8 @@
           "engine",
           "preset",
           "overrides",
+          "scale",
+          "orient",
           "result",
           "error",
           "price",
@@ -3557,6 +3592,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/PlateTypeList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
                 }
               }
             }
