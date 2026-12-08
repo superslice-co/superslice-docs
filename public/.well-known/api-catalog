@@ -1,0 +1,10 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://api.superslice.co/v1",
+      "service-desc": [{ "href": "https://api.superslice.co/openapi.json", "type": "application/vnd.oai.openapi+json" }],
+      "service-doc": [{ "href": "https://docs.superslice.co", "type": "text/html" }],
+      "status": [{ "href": "https://status.superslice.co", "type": "text/html" }]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# RFC 9727 API catalog: where agents find the API's OpenAPI spec and docs.
+/.well-known/api-catalog
+  Content-Type: application/linkset+json
+
+# The home page points agents at the API catalog, the spec and llms.txt (RFC 8288 Link headers).
+/
+  Link: </.well-known/api-catalog>; rel="api-catalog", <https://api.superslice.co/openapi.json>; rel="service-desc"; type="application/vnd.oai.openapi+json", </llms.txt>; rel="describedby"; type="text/markdown"
