@@ -24,6 +24,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <Shell tabs={tabsOf(tree)} active={tabFor(page.url)} url={page.url}>
+      {!home && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs(page.url, page.data.title)) }} />}
       <div className={home ? 'page page-home' : page.data.full ? 'page page-full' : 'page'}>
         <article className="article">
           {!home && (
@@ -61,5 +62,21 @@ export async function generateMetadata({ params }: Props) {
     title: page.url === '/' ? { absolute: 'Superslice Docs' } : page.data.title,
     description: page.data.description,
     alternates: { canonical: page.url },
+    // Repeats the layout's openGraph: a page's openGraph replaces it rather than merging.
+    openGraph: { type: 'article', url: page.url, siteName: 'Superslice Docs', images: [{ url: '/og.png', width: 1200, height: 630 }] },
+  };
+}
+
+const SITE = 'https://docs.superslice.co';
+
+/** schema.org breadcrumbs: Docs, then the section's own page when there is one (/shopify, /sdks), then this page. */
+function breadcrumbs(url: string, title: string) {
+  const parts = url.split('/').filter(Boolean);
+  const parent = parts.length > 1 ? source.getPage(parts.slice(0, -1)) : undefined;
+  const crumbs: [string, string][] = [['Docs', '/'], ...(parent ? [[parent.data.title, parent.url] as [string, string]] : []), [title, url]];
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${SITE}${path === '/' ? '' : path}` })),
   };
 }

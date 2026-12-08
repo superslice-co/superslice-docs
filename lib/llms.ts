@@ -6,6 +6,8 @@ import { source } from './source';
 const SITE = 'https://docs.superslice.co';
 // Agents fetch these files on their own, so every link must work without the page they came from.
 const absolute = (md: string) => md.replace(/\]\(\//g, `](${SITE}/`);
+// <Card title="…" href="…" …>text</Card>, on one line or with the text on the next, becomes a Markdown list link.
+const MDX_CARD = /^[ \t]*<Card title="([^"]+)" href="([^"]+)"[^>]*>[ \t]*\n?([^\n]*?)(?:<\/Card>)?[ \t]*$/gm;
 
 // The API reference pages are rendered from openapi.json, so their Markdown is only the heading and summary.
 // They appear in llms.txt and stay out of llms-full.txt.
@@ -13,7 +15,7 @@ export const llmsOutput = llms(source, {
   section: () => false,
   renderUrl: (item) => SITE + item.url,
   renderPage: async (page) => {
-    const body = page.url.startsWith('/api/') ? '' : liveMarkdown(await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '');
+    const body = page.url.startsWith('/api/') ? '' : liveMarkdown(await page.data.getText('processed')).replace(/^\s*<\/?[A-Z]\w*\s*\/?>\s*$/gm, '').replace(MDX_CARD, '- [$1]($2): $3').replace(/ \[#[\w-]+\]$/gm, '');
     return absolute(`# ${page.data.title}\n\n${page.data.description ? `${page.data.description}\n\n` : ''}${body}`).trim();
   },
 });

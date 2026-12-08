@@ -1,6 +1,6 @@
 ---
 title: Catalogue
-description: Every printer, process, filament and plate type each slicer engine release knows, how to look up the exact names for a slice request, and a request builder that fills them in.
+description: "Look up the exact printer, process, filament and plate type names each slicer release knows, and fill in a slice request with the builder."
 ---
 
 Look names up here, then use them verbatim in [`POST /v1/slices`](/slices). These endpoints need no API key and answer from any origin, so a browser page can call them directly. Answers are cached for 5 minutes, and requests without a key are rate limited per client address. A key, if you send one, must be valid and have the `catalogue:read` scope.

@@ -49,11 +49,27 @@ export function Card({ title, href, icon = 'layers', art = 'peak', children }: {
 
 /** A narrated Shopify tutorial from the superslice-media R2 bucket. Captions are in the picture; the poster is its title card, so nothing loads until play. */
 const MEDIA = 'https://media.superslice.co/shopify';
+// The day the tutorials were published. A re-render keeps the date: the video is the same lesson.
+const PUBLISHED = '2026-12-07';
+const videoObject = (name: string, title: string) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: title,
+  description: `${title}: a narrated walkthrough of the Superslice app for Shopify.`,
+  thumbnailUrl: `${MEDIA}/${name}.webp`,
+  contentUrl: `${MEDIA}/${name}.mp4`,
+  uploadDate: PUBLISHED,
+});
 export function Video({ name, title }: { name: string; title: string }) {
   return (
+    <>
+    {/* The poster is the largest thing in view on a guide page: React hoists this to <head> so it loads before the scripts. */}
+    <link rel="preload" as="image" href={`${MEDIA}/${name}.webp`} fetchPriority="high" />
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(videoObject(name, title)) }} />
     <video className="tutorial-video" controls preload="none" playsInline poster={`${MEDIA}/${name}.webp`} aria-label={title}>
       <source src={`${MEDIA}/${name}.mp4`} type="video/mp4" />
     </video>
+    </>
   );
 }
 
