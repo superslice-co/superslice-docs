@@ -29,7 +29,7 @@ async function feedback(req: Request, env: Env): Promise<Response> {
 // AI agents that send `Accept: text/markdown` get a guide as Markdown (written by
 // scripts/markdown.mjs); browsers and API reference pages get HTML. `Vary: Accept` keeps caches apart.
 async function page(req: Request, env: Env, url: URL): Promise<Response> {
-  const wantsMarkdown = req.method === 'GET' && /\btext\/markdown\b/i.test(req.headers.get('Accept') ?? '');
+  const wantsMarkdown = (req.method === 'GET' || req.method === 'HEAD') && /\btext\/markdown\b/i.test(req.headers.get('Accept') ?? '');
   if (wantsMarkdown && !url.pathname.startsWith('/api/')) {
     const path = url.pathname.replace(/\/$/, '');
     const md = await env.ASSETS.fetch(new Request(new URL(path ? `${path}.md` : '/index.md', url), req));
