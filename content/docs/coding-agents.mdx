@@ -64,6 +64,7 @@ In Codex, add this to `~/.codex/config.toml`:
 command = "npx"
 args = ["-y", "@superslice-co/mcp"]
 env_vars = ["SUPERSLICE_API_KEY"]
+tool_timeout_sec = 300 # uploading presets and slicing wait up to a few minutes
 ```
 
 The docs and catalogue tools work without a key. Tools that change your organisation, such as pricing rules and partner presets, act on your live organisation, so your agent asks before it uses them. A slice the agent makes counts toward your [plan](/limits#plan-limits), except a repeat of the same file and settings, which is free.
