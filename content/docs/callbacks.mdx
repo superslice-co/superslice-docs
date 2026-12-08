@@ -3,7 +3,7 @@ title: Callbacks
 description: The events Superslice sends to your server when a slice finishes, how to verify each callback's signature, and how failed deliveries are retried.
 ---
 
-When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without one, it uses the default callback URL set in the console. With neither, nothing is sent. Poll `GET /v1/slices/{id}` instead.
+When a slice finishes, Superslice sends a `POST` to its `callback_url`. Without one, it goes to every callback URL set in the console (up to five), each as its own delivery with its own `event_id`. With neither, nothing is sent. Poll `GET /v1/slices/{id}` instead.
 
 ## Events
 

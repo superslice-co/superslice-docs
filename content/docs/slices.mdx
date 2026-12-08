@@ -34,7 +34,7 @@ A model is kept while any slice using it is unfinished, then for 1 day. `GET /v1
 | `supports` | no | `enabled`, `type`, `build_plate_only`. Omitted fields keep the preset's value. Without `enabled`, the organisation's Supports setting in the console (General) decides: Automatic turns them on, so the slicer adds them only where the model overhangs. |
 | `overrides` | no | Setting keys of the engine release, as strings. Unknown keys are rejected. `post_process` and `output_filename_format` get [`invalid_request`](/errors#invalid_request). |
 | `model_settings` | no | 3MF only. See below. |
-| `callback_url` | no | Defaults to the organisation's default callback URL. HTTPS and public addresses only. |
+| `callback_url` | no | Without it, the result goes to each callback URL set in the console. HTTPS and public addresses only. |
 | `metadata` | no | Returned unchanged in results and callbacks. Up to 4 KB. |
 
 ## 3MF settings

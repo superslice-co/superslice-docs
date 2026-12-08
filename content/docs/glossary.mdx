@@ -101,7 +101,7 @@ Sending the same file with the same settings on the same release again. We retur
 
 ### Callback
 
-A `POST` we send to your server when a slice finishes, so you don't have to keep asking. It goes to the request's `callback_url`, or else to the default callback URL set in the console. Each one carries an event, such as `slice.completed`, and is signed with your organisation's signing secret so you can check it came from us. The SDKs call these webhooks. See [Callbacks](/callbacks).
+A `POST` we send to your server when a slice finishes, so you don't have to keep asking. It goes to the request's `callback_url`, or else to each callback URL set in the console. Each one carries an event, such as `slice.completed`, and is signed with your organisation's signing secret so you can check it came from us. The SDKs call these webhooks. See [Callbacks](/callbacks).
 
 ### Idempotency key
 
