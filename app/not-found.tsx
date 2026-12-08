@@ -22,6 +22,7 @@ export default function NotFound() {
                 ['SDKs', '/sdks', 'Libraries for Node.js, Python, Go and five more.'],
                 ['API reference', '/api/post-slices', 'Every endpoint, with request and response.'],
                 ['Errors', '/errors', 'What each error code means and what to do.'],
+                ['Shopify app', '/shopify', 'Set up instant quotes on your Shopify store.'],
               ]}
             />
         </article>

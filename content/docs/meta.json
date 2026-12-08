@@ -9,9 +9,7 @@
     "---Build---",
     "quote-an-upload",
     "build-a-quoting-page",
-    "---Shop apps---",
-    "shopify",
-    "---Guides---",
+    "---Concepts---",
     "slices",
     "catalogue",
     "printers",
@@ -20,12 +18,17 @@
     "slicer-versions",
     "callbacks",
     "---Reference---",
+    "console",
     "errors",
     "limits",
+    "plans-and-billing",
     "roles",
     "security",
     "glossary",
     "changelog",
-    "api"
+    "---API reference---",
+    "api",
+    "---Shopify app---",
+    "shopify"
   ]
 }

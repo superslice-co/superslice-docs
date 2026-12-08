@@ -1,4 +1,4 @@
-import type { Folder, Node, Root } from 'fumadocs-core/page-tree';
+import type { Node, Root } from 'fumadocs-core/page-tree';
 
 /** Plain, serialisable sidebar entries: what the client shell renders. */
 export type NavEntry =
@@ -6,7 +6,8 @@ export type NavEntry =
   | { type: 'page'; name: string; url: string }
   | { type: 'folder'; name: string; children: NavEntry[] };
 
-export type Tab = { id: 'guides' | 'api'; label: string; url: string; entries: NavEntry[] };
+export type TabId = 'guides' | 'api' | 'shopify';
+export type Tab = { id: TabId; label: string; url: string; entries: NavEntry[] };
 
 const text = (n: unknown) => (typeof n === 'string' ? n : '');
 
@@ -35,15 +36,38 @@ const foldLabels = (entries: NavEntry[]): NavEntry[] =>
     return out;
   }, []);
 
-// The API reference is the `api` folder of the one page tree; everything else is a guide.
-export function tabsOf(tree: Root): Tab[] {
-  const api = tree.children.find((n): n is Folder => n.type === 'folder' && tabFor(firstUrl(toEntries(n.children))) === 'api');
-  const guides = toEntries(tree.children.filter((n) => n !== api));
-  const reference = foldLabels(toEntries(api?.children ?? []));
-  return [
-    { id: 'guides', label: 'Guides', url: '/', entries: guides },
-    { id: 'api', label: 'API reference', url: firstUrl(reference), entries: reference },
-  ];
+// Developers read Guides and the API reference; shop owners read the Shopify app tab and never need the other two.
+export const tabFor = (url: string): TabId =>
+  url.startsWith('/api/') ? 'api' : url === '/shopify' || url.startsWith('/shopify/') ? 'shopify' : 'guides';
+
+const urlOf = (n: Node): string | undefined =>
+  n.type === 'page' ? n.url : n.type === 'folder' ? (n.index?.url ?? n.children.map(urlOf).find(Boolean)) : undefined;
+
+/** The page tree split per tab. The `api` and `shopify` folders are unwrapped, and the separator above each stays out of its tab. */
+function split(tree: Root): Record<TabId, Node[]> {
+  const out: Record<TabId, Node[]> = { guides: [], api: [], shopify: [] };
+  let labels: Node[] = [];
+  for (const n of tree.children) {
+    const url = urlOf(n);
+    if (url === undefined) { labels.push(n); continue; }
+    const id = tabFor(url);
+    if (id !== 'guides' && n.type === 'folder') out[id].push(...(n.index ? [n.index] : []), ...n.children);
+    else out[id].push(...labels, n);
+    labels = [];
+  }
+  return out;
 }
 
-export const tabFor = (url: string): Tab['id'] => (url.startsWith('/api/') ? 'api' : 'guides');
+/** One tab's part of the tree, so Previous and Next stay inside the tab. */
+export const tabTree = (tree: Root, id: TabId): Root => ({ ...tree, children: split(tree)[id] });
+
+export function tabsOf(tree: Root): Tab[] {
+  const parts = split(tree);
+  const reference = foldLabels(toEntries(parts.api));
+  const shopify = toEntries(parts.shopify);
+  return [
+    { id: 'guides', label: 'Guides', url: '/', entries: toEntries(parts.guides) },
+    { id: 'api', label: 'API reference', url: firstUrl(reference), entries: reference },
+    { id: 'shopify', label: 'Shopify app', url: firstUrl(shopify), entries: shopify },
+  ];
+}

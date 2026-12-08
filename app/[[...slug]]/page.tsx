@@ -6,7 +6,7 @@ import { Feedback } from '@/components/feedback';
 import { getMDXComponents } from '@/components/mdx';
 import { CopyPage, Toc } from '@/components/page-parts';
 import { Shell } from '@/components/shell';
-import { tabFor, tabsOf } from '@/lib/nav';
+import { tabFor, tabTree, tabsOf } from '@/lib/nav';
 import { liveMarkdown } from '@/lib/snapshot';
 import { source } from '@/lib/source';
 
@@ -17,13 +17,14 @@ export default async function Page({ params }: Props) {
   if (!page) notFound();
   const tree = source.getPageTree();
   const MDX = page.data.body;
-  const isApi = tabFor(page.url) === 'api';
+  const tab = tabFor(page.url);
+  const isApi = tab === 'api';
   const home = page.url === '/';
   const markdown = isApi ? '' : liveMarkdown(await page.data.getText('processed'));
-  const { previous, next } = findNeighbour(tree, page.url);
+  const { previous, next } = findNeighbour(tabTree(tree, tab), page.url);
 
   return (
-    <Shell tabs={tabsOf(tree)} active={tabFor(page.url)} url={page.url}>
+    <Shell tabs={tabsOf(tree)} active={tab} url={page.url}>
       {!home && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs(page.url, page.data.title)) }} />}
       <div className={home ? 'page page-home' : page.data.full ? 'page page-full' : 'page'}>
         <article className="article">
