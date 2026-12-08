@@ -30,3 +30,16 @@ export async function fullText(): Promise<string> {
     .filter((p) => p && !p.url.startsWith('/api/'));
   return (await Promise.all(pages.map((p) => llmsOutput.page(p!)))).join('\n\n');
 }
+
+/** Every page with its Markdown, for tools that search the docs or read one page (the Superslice MCP server). */
+export async function pagesJson() {
+  const pages = urls(source.getPageTree().children)
+    .map((url) => source.getPage(url === '/' ? [] : url.slice(1).split('/')))
+    .filter((p) => p !== undefined);
+  return Promise.all(pages.map(async (p) => ({
+    url: SITE + p.url,
+    title: p.data.title,
+    description: p.data.description ?? '',
+    markdown: await llmsOutput.page(p),
+  })));
+}
