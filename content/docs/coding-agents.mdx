@@ -1,6 +1,6 @@
 ---
 title: Coding agents
-description: Install the Superslice skill so Claude Code, Codex, Cursor or another coding agent can write your integration, or point any agent at the docs as plain text.
+description: Install the Superslice skill and MCP server so Claude Code, Codex, Cursor or another coding agent can write your integration, search these docs and slice test models.
 ---
 
 A coding agent can write your Superslice integration for you. Give it the Superslice skill and it knows the rules that matter before it writes a line: where the key lives, where the preset names come from, and how to check a callback.
@@ -38,6 +38,35 @@ Put your [API key](/security) in `SUPERSLICE_API_KEY` on your server first, so t
 - Read the price in minor units and let the currency decide the decimals.
 - Turn [error codes](/errors) into messages a customer understands.
 - Before finishing, search the code for a leaked key and run one real slice.
+
+## MCP server
+
+The [Superslice MCP server](https://github.com/superslice-co/superslice-mcp) gives your agent tools for these docs and the whole API. It can search and read the docs, look up catalogue names, upload your [partner presets](/presets), set [pricing rules](/pricing), change [slicer versions](/slicer-versions), and slice a test model from your project to check its work.
+
+In Claude Code, the plugin above already includes it. In other agents, run `npx -y @superslice-co/mcp` as an MCP server with `SUPERSLICE_API_KEY` in its environment. In Cursor, add this to `.cursor/mcp.json`:
+
+```json title=".cursor/mcp.json"
+{
+  "mcpServers": {
+    "superslice": {
+      "command": "npx",
+      "args": ["-y", "@superslice-co/mcp"],
+      "env": { "SUPERSLICE_API_KEY": "${env:SUPERSLICE_API_KEY}" }
+    }
+  }
+}
+```
+
+In Codex, add this to `~/.codex/config.toml`:
+
+```toml title="~/.codex/config.toml"
+[mcp_servers.superslice]
+command = "npx"
+args = ["-y", "@superslice-co/mcp"]
+env_vars = ["SUPERSLICE_API_KEY"]
+```
+
+The docs and catalogue tools work without a key. Tools that change your organisation, such as pricing rules and partner presets, act on your live account, so your agent asks before it uses them. A test slice counts toward your [plan](/limits#plan-limits), except a repeat of the same file and settings, which is free.
 
 ## Without the skill
 
