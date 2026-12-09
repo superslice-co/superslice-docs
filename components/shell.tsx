@@ -45,7 +45,7 @@ export function Shell({ tabs, active, url, children }: { tabs: Tab[]; active: Ta
         </Link>
         <nav className="tabs" aria-label="Sections">
           {tabs.map((t) => (
-            <Link key={t.id} href={t.url} className="tab" aria-current={t.id === active ? 'page' : undefined}>{t.label}</Link>
+            <Link key={t.id} href={t.url} className="tab" aria-current={t.id === active ? 'page' : undefined}><TabIcon tab={t} />{t.label}</Link>
           ))}
         </nav>
         <div className="top-actions">
@@ -63,7 +63,7 @@ export function Shell({ tabs, active, url, children }: { tabs: Tab[]; active: Ta
       <aside className="sidebar" id="sidebar">
         <nav className="segmented side-tabs" aria-label="Sections">
           {tabs.map((t) => (
-            <Link key={t.id} href={t.url} aria-current={t.id === active ? 'page' : undefined}>{t.label}</Link>
+            <Link key={t.id} href={t.url} aria-current={t.id === active ? 'page' : undefined}><TabIcon tab={t} />{t.label}</Link>
           ))}
         </nav>
         <Sidebar tab={tab} url={url} filterRef={filter} />
@@ -78,6 +78,9 @@ export function Shell({ tabs, active, url, children }: { tabs: Tab[]; active: Ta
     </div>
   );
 }
+
+// The label names the store, so the logo is decoration for screen readers.
+const TabIcon = ({ tab }: { tab: Tab }) => (tab.icon ? <img className="tab-icon" src={tab.icon} alt="" width={15} height={15} /> : null);
 
 function Sidebar({ tab, url, filterRef }: { tab: Tab; url: string; filterRef: React.RefObject<HTMLInputElement | null> }) {
   const [q, setQ] = useState('');

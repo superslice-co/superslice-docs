@@ -92,6 +92,7 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 :root[data-theme='dark'] .logo { filter: invert(0.93); }
 .docs-chip { font: 12px var(--mono); border: 1px solid var(--ink); padding: 0 6px; line-height: 20px; }
 .tabs { display: flex; align-self: stretch; gap: 4px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.tab-icon { flex: none; margin-right: 6px; }
 .tab { display: flex; align-items: center; padding: 0 8px; font-size: 14px; color: var(--muted); text-decoration: none; white-space: nowrap; border-bottom: 2px solid transparent; margin-bottom: -1px; }
 .tab:hover { color: var(--ink); }
 .tab[aria-current='page'] { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
@@ -170,7 +171,7 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 
 /* Section switch inside the drawer, for screens too narrow for the top-bar tabs. */
 .sidebar .side-tabs { display: none; margin: 12px 12px 0; }
-.side-tabs a { flex: 1; display: grid; place-items: center; height: 30px; font-size: 13px; text-decoration: none; border-right: 1px solid var(--ink); }
+.side-tabs a { flex: 1; display: flex; align-items: center; justify-content: center; height: 30px; font-size: 13px; text-decoration: none; border-right: 1px solid var(--ink); }
 .side-tabs a:last-child { border-right: 0; }
 .side-tabs a[aria-current='page'] { background: var(--ink); color: var(--paper); }
 
@@ -499,7 +500,10 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
   .layer-body { grid-column: 1 / -1; }
   .layer-go { display: none; }
   .tabs { display: none; }
-  .sidebar .side-tabs { display: flex; }
+  /* Four sections don't fit one row on a phone: two rows of two. */
+  .sidebar .side-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+  .side-tabs a:nth-child(2n) { border-right: 0; }
+  .side-tabs a:nth-child(-n + 2) { border-bottom: 1px solid var(--ink); }
   .hero { padding: 24px 18px 28px; }
   .hero h1 { font-size: 28px; }
   .tiles, .resources { grid-template-columns: minmax(0, 1fr); }

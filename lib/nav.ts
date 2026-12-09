@@ -6,8 +6,9 @@ export type NavEntry =
   | { type: 'page'; name: string; url: string }
   | { type: 'folder'; name: string; children: NavEntry[] };
 
-export type TabId = 'guides' | 'api' | 'shopify' | 'woocommerce' | 'nocode';
-export type Tab = { id: TabId; label: string; url: string; entries: NavEntry[] };
+export type TabId = 'guides' | 'api' | 'shopify' | 'woocommerce';
+/** `icon` is the store's logo: shop owners spot their platform's mark before they read the label. */
+export type Tab = { id: TabId; label: string; url: string; entries: NavEntry[]; icon?: string };
 
 const text = (n: unknown) => (typeof n === 'string' ? n : '');
 
@@ -36,14 +37,14 @@ const foldLabels = (entries: NavEntry[]): NavEntry[] =>
     return out;
   }, []);
 
-// Developers read Guides and the API reference. Shop owners read their store's tab, and no-code users the No-code tab:
-// none of them need the developer pages.
+// Developers read Guides and the API reference; shop owners read their store's tab and never need the other two. No-code
+// tools stay in Guides: their users already work with API keys and catalogue names. With a third store, fold the store
+// tabs into one Stores tab rather than growing the bar.
 const under = (url: string, base: string) => url === base || url.startsWith(`${base}/`);
 export const tabFor = (url: string): TabId =>
   url.startsWith('/api/') ? 'api'
   : under(url, '/shopify') ? 'shopify'
   : under(url, '/woocommerce') ? 'woocommerce'
-  : under(url, '/zapier') || under(url, '/n8n') ? 'nocode'
   : 'guides';
 
 const urlOf = (n: Node): string | undefined =>
@@ -51,14 +52,14 @@ const urlOf = (n: Node): string | undefined =>
 
 /** The page tree split per tab. Each tab's folder is unwrapped, and the separator above it stays out of the tab. */
 function split(tree: Root): Record<TabId, Node[]> {
-  const out: Record<TabId, Node[]> = { guides: [], api: [], shopify: [], woocommerce: [], nocode: [] };
+  const out: Record<TabId, Node[]> = { guides: [], api: [], shopify: [], woocommerce: [] };
   let labels: Node[] = [];
   for (const n of tree.children) {
     const url = urlOf(n);
     if (url === undefined) { labels.push(n); continue; }
     const id = tabFor(url);
     if (id !== 'guides' && n.type === 'folder') out[id].push(...(n.index ? [n.index] : []), ...n.children);
-    else out[id].push(...(id === 'guides' ? labels : []), n);
+    else out[id].push(...labels, n);
     labels = [];
   }
   return out;
@@ -70,15 +71,14 @@ export const tabTree = (tree: Root, id: TabId): Root => ({ ...tree, children: sp
 export function tabsOf(tree: Root): Tab[] {
   const parts = split(tree);
   const reference = foldLabels(toEntries(parts.api));
-  const tab = (id: TabId, label: string): Tab => {
+  const store = (id: TabId, label: string): Tab => {
     const entries = toEntries(parts[id]);
-    return { id, label, url: firstUrl(entries), entries };
+    return { id, label, url: firstUrl(entries), entries, icon: `/stores/${id}.svg` };
   };
   return [
     { id: 'guides', label: 'Guides', url: '/', entries: toEntries(parts.guides) },
     { id: 'api', label: 'API reference', url: firstUrl(reference), entries: reference },
-    tab('shopify', 'Shopify app'),
-    tab('woocommerce', 'WooCommerce plugin'),
-    tab('nocode', 'No-code'),
+    store('shopify', 'Shopify'),
+    store('woocommerce', 'WooCommerce'),
   ];
 }
