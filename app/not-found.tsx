@@ -23,6 +23,7 @@ export default function NotFound() {
                 ['API reference', '/api/post-slices', 'Every endpoint, with request and response.'],
                 ['Errors', '/errors', 'What each error code means and what to do.'],
                 ['Shopify app', '/shopify', 'Set up instant quotes on your Shopify store.'],
+                ['WooCommerce plugin', '/woocommerce', 'Set up instant quotes on your WooCommerce shop.'],
               ]}
             />
         </article>
