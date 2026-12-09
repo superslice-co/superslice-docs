@@ -1,0 +1,61 @@
+---
+title: Zapier
+description: Slice 3D files and get print prices in Zaps, and start a Zap when a slice finishes.
+---
+
+The Superslice integration for Zapier slices files in your Zaps and starts Zaps when slices finish. Use it to price files that arrive by email, form or cloud storage, and send the price on without writing code.
+
+## Get the integration [#get-it]
+
+The integration is in early access and isn't listed in Zapier's app directory yet. Email [hello@superslice.co](mailto:hello@superslice.co) for an invite. The invite link adds Superslice to your Zapier account, and it then shows up when you add a step.
+
+## Connect [#connect]
+
+1. Create an API key in the [console](https://app.superslice.co) under **API keys**.
+2. In a Zap, add a Superslice step and choose **Sign in**.
+3. Paste the key into **API key**.
+
+## Slice a File [#slice-a-file]
+
+An action that slices one file and waits for the result. What each setting means is on [Slices](/slices#settings). The action's own fields:
+
+| Field | What to put |
+| --- | --- |
+| File | Required. An STL or 3MF file from an earlier step, or a public link to one |
+| File name | Rarely needed. Without it, the name comes from the download, or the action tells STL and 3MF apart by the file's contents |
+| Slicer | Required. Bambu Studio, PrusaSlicer, Creality Print or ElegooSlicer |
+| Printer, Process, Filament | Required. The lists show the [catalogue](/catalogue) for your organisation's default [slicer version](/slicer-versions) |
+| Build plate | Appears, and is required, only when the printer takes more than one plate |
+| Size (%) | Leave empty for the size the file was made at |
+
+The Zap waits until the slice finishes, then gives the next steps the whole [slice](/slices#the-slice-object), plus two fields ready for an email or a sheet:
+
+- `price_total`, such as `8.50`, from your [pricing rules](/pricing). Empty when pricing is off.
+- `print_time`, such as `1 h 2 min`.
+
+Filament weight is in **Result Filament G**.
+
+## Slice Finished [#slice-finished]
+
+A trigger that starts a Zap when a slice succeeds or fails, whether it came from the API, the console or a store plugin. Zapier checks your 100 newest slices every 1 to 15 minutes, depending on your Zapier plan.
+
+There's no Zapier step to look up a slice by its ID yet. **Slice a File** already waits for its result.
+
+## Example [#example]
+
+**Gmail: New Attachment** → **Superslice: Slice a File** with the attachment as **File** → **Gmail: Reply to Email** with `Your print costs {{price_total}} and takes {{print_time}}.`
+
+## Troubleshooting [#troubleshooting]
+
+The step shows Superslice's message. The common ones:
+
+| Message | What to do |
+| --- | --- |
+| The API key is wrong or was revoked | Create a new key and reconnect Superslice |
+| Your organisation has no … version turned on | The lists can't load for that slicer. Turn on a version in the console under **Slicing setup › Slicer versions**, or pick another slicer |
+| "…" needs plate_type: one of … | The printer takes more than one plate. Refresh the fields and pick a **Build plate** |
+| this organisation has used all … slices | Your plan's slices for the month are used. See [Plans and limits](/limits) |
+
+A slice that fails stops the Zap with its reason, such as a file that isn't a valid STL. Codes are on [Errors](/errors#failure-codes). Over a [rate limit](/limits), Zapier waits and tries the step again by itself.
+
+Each slice counts toward your plan's [limits](/limits), like any other slice.
