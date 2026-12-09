@@ -558,6 +558,7 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .printers-table table { table-layout: fixed; width: 100%; }
 .nozzles { display: flex; flex-wrap: wrap; gap: 4px; }
 .printers-table td { vertical-align: top; }
+.printers-table .printers-vendor th { color: var(--ink); font-weight: 600; padding-top: 16px; }
 .prose td.cell-yes { color: var(--teal-deep); font-weight: 700; }
 .prose td.cell-no { color: var(--muted); }
 .prose tr.row-current td { background: color-mix(in srgb, var(--teal) 14%, transparent); }

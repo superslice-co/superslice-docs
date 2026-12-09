@@ -19,7 +19,7 @@ curl https://api.superslice.co/v1/presets \
   -F slicer=bambu-studio
 ```
 
-Accepted files are `.json`, `.zip`, `.bbscfg`, `.bbsflmt`, `.elegoo_printer` and `.elegoo_filament` from Bambu Studio, Creality Print and ElegooSlicer, and `.ini` from PrusaSlicer. `slicer` is needed for everything except `.ini`.
+Accepted files are `.json`, `.zip`, `.bbscfg`, `.bbsflmt`, `.elegoo_printer`, `.elegoo_filament`, `.orca_printer` and `.orca_filament` from Bambu Studio, Creality Print, ElegooSlicer and OrcaSlicer, and `.ini` from PrusaSlicer. `slicer` is needed for everything except `.ini`.
 
 A partner preset must build on a system preset of that slicer. Its name can't be a system preset's name ([`preset_name_reserved`](/errors#preset_name_reserved)) or another of your partner presets of that slicer and kind (printer, process or filament) ([`preset_exists`](/errors#preset_exists)).
 

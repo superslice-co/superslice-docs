@@ -8,7 +8,7 @@ Look names up here, then use them verbatim in [`POST /v1/slices`](/slices). Thes
 | Endpoint | Returns |
 |---|---|
 | `GET /v1/engines` | Engine releases, newest first per slicer, with status, release dates, retirement date and the vendor's notes. Add `?status=all` to include retired releases. |
-| `GET /v1/engines/{release}/printers` | Printer presets, with each printer's plate types and default process and filament |
+| `GET /v1/engines/{release}/printers` | Printer presets, with each printer's `vendor` (the brand folder its preset ships in, such as `BBL` or `Voron`), plate types and default process and filament |
 | `GET /v1/engines/{release}/processes?printer=...` | Process presets for a printer |
 | `GET /v1/engines/{release}/filaments?printer=...` | Filament presets for a printer |
 | `GET /v1/engines/{release}/plate-types?printer=...` | Plate types for a printer |

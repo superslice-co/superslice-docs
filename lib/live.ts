@@ -18,6 +18,8 @@ export type Engine = {
 };
 export type Printer = {
   name: string;
+  /** The brand folder the preset ships in, such as BBL or Voron. Missing from snapshots taken before the API had it. */
+  vendor?: string;
   printer_model: string | null;
   plate_types: string[] | null;
   default_process: string | null;
@@ -32,6 +34,7 @@ export const SLICER_NAMES: Record<string, string> = {
   'bambu-studio': 'Bambu Studio',
   'creality-print': 'Creality Print',
   'elegoo-slicer': 'ElegooSlicer',
+  'orca-slicer': 'OrcaSlicer',
   'prusa-slicer': 'PrusaSlicer',
 };
 export const slicerName = (s: string) => SLICER_NAMES[s] ?? s;
@@ -41,6 +44,7 @@ export function releaseNotesUrl(slicer: string, version: string): string | null 
   if (slicer === 'bambu-studio') return `https://github.com/bambulab/BambuStudio/releases/tag/v${version}`;
   if (slicer === 'creality-print') return `https://github.com/CrealityOfficial/CrealityPrint/releases/tag/v${version.split('.').slice(0, 3).join('.')}`;
   if (slicer === 'elegoo-slicer') return `https://github.com/elegooofficial/ElegooSlicer/releases/tag/v${version}`;
+  if (slicer === 'orca-slicer') return `https://github.com/OrcaSlicer/OrcaSlicer/releases/tag/v${version}`;
   if (slicer === 'prusa-slicer') return `https://github.com/prusa3d/PrusaSlicer/releases/tag/version_${version}`;
   return null;
 }

@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { Fragment, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import Link from 'next/link';
 import { Check, ChevronDown, Search } from 'lucide-react';
 import { LangSwitch, useLang } from './lang-tabs';
@@ -257,10 +257,10 @@ export function SupportedVersions({ engines: initial }: { engines: Engine[] }) {
 // One row per printer: the name without its nozzle size, with every nozzle the slicer has a profile for.
 // The full name a request sends is the row's name plus " 0.4 nozzle", or the name alone for "default".
 function byPrinter(list: Printer[]) {
-  const rows = new Map<string, { base: string; plates: string[]; nozzles: { name: string; size: string | null; unsupported?: string }[] }>();
+  const rows = new Map<string, { base: string; vendor: string; plates: string[]; nozzles: { name: string; size: string | null; unsupported?: string }[] }>();
   for (const p of list) {
     const [, base, size] = /^(.*?)(?: ([\d.]+) nozzle)?$/.exec(p.name)!;
-    const row = rows.get(base) ?? { base, plates: p.plate_types ?? [], nozzles: [] };
+    const row = rows.get(base) ?? { base, vendor: p.vendor ?? '', plates: p.plate_types ?? [], nozzles: [] };
     row.nozzles.push({ name: p.name, size: size ?? null, unsupported: p.unsupported ?? undefined });
     rows.set(base, row);
   }
@@ -279,9 +279,12 @@ export function SupportedPrinters({ slicer, engines: initialEngines, printers: i
   if (!release) return null;
   const all = printers[release.id] ?? [];
   const words = q.toLowerCase().split(/\s+/).filter(Boolean);
-  const rows = byPrinter(all.filter((p) => words.every((w) => `${p.name} ${p.printer_model ?? ''}`.toLowerCase().includes(w))));
+  const rows = byPrinter(all.filter((p) => words.every((w) => `${p.name} ${p.printer_model ?? ''} ${p.vendor ?? ''}`.toLowerCase().includes(w))));
   const total = byPrinter(all).length;
   const plates = all.some((p) => p.plate_types?.length);
+  // A slicer with presets from many brands (OrcaSlicer has about 70) lists them brand by brand. Sorting is stable, so names stay in order.
+  const grouped = new Set(all.map((p) => p.vendor)).size > 1;
+  if (grouped) rows.sort((a, b) => a.vendor.localeCompare(b.vendor));
   return (
     <>
       <p className="live-meta">Version <code>{release.version}</code>, presets <code>{release.profiles}</code> · {q ? `${rows.length} of ${total}` : total} {total === 1 ? 'printer' : 'printers'}</p>
@@ -295,17 +298,20 @@ export function SupportedPrinters({ slicer, engines: initialEngines, printers: i
             <colgroup><col style={{ width: plates ? '34%' : '50%' }} /><col style={{ width: plates ? '28%' : '50%' }} />{plates && <col style={{ width: '38%' }} />}</colgroup>
             <thead><tr><th>Printer</th><th>Nozzles</th>{plates && <th>Plate types</th>}</tr></thead>
             <tbody>
-              {rows.map((r) => (
-                <tr key={r.base}>
-                  <td>{r.base}</td>
-                  <td>
-                    <span className="nozzles">
-                      {r.nozzles.map((n) => <code key={n.name} title={n.name} className={n.unsupported ? 'live-muted' : undefined}>{n.size ?? 'default'}</code>)}
-                    </span>
-                    {r.nozzles.filter((n) => n.unsupported).map((n) => <div key={n.name} className="live-muted">{n.size ?? 'default'}: {n.unsupported}</div>)}
-                  </td>
-                  {plates && <td>{r.plates.length ? r.plates.join(', ') : 'None'}</td>}
-                </tr>
+              {rows.map((r, i) => (
+                <Fragment key={r.base}>
+                  {grouped && r.vendor !== rows[i - 1]?.vendor && <tr className="printers-vendor"><th colSpan={plates ? 3 : 2} scope="colgroup">{r.vendor}</th></tr>}
+                  <tr>
+                    <td>{r.base}</td>
+                    <td>
+                      <span className="nozzles">
+                        {r.nozzles.map((n) => <code key={n.name} title={n.name} className={n.unsupported ? 'live-muted' : undefined}>{n.size ?? 'default'}</code>)}
+                      </span>
+                      {r.nozzles.filter((n) => n.unsupported).map((n) => <div key={n.name} className="live-muted">{n.size ?? 'default'}: {n.unsupported}</div>)}
+                    </td>
+                    {plates && <td>{r.plates.length ? r.plates.join(', ') : 'None'}</td>}
+                  </tr>
+                </Fragment>
               ))}
             </tbody>
           </table>
