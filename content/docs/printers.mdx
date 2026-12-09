@@ -5,6 +5,8 @@ description: "Every printer each slicer supports on its newest release, with pla
 
 Each table lists the printers on a slicer's newest slicer version and preset version. For `printer` in a [slice request](/slices), send the printer name followed by its nozzle, such as `Bambu Lab A1 0.4 nozzle`. Where the nozzle says **default**, send the printer name alone. An older version may list fewer printers. Check one with [`GET /v1/engines/{release}/printers`](/api/get-engines-release-printers).
 
+Where a slicer has presets from more than one [`vendor`](/catalogue), its table lists them vendor by vendor, and the filter matches vendor names too. A greyed-out nozzle can't be sliced. The reason is under it, and a slice request for it returns [`unsupported_feature`](/errors#unsupported_feature).
+
 ## Bambu Studio [#bambu-studio]
 
 <SupportedPrinters slicer="bambu-studio" />
@@ -16,6 +18,10 @@ Each table lists the printers on a slicer's newest slicer version and preset ver
 ## ElegooSlicer [#elegoo-slicer]
 
 <SupportedPrinters slicer="elegoo-slicer" />
+
+## OrcaSlicer [#orca-slicer]
+
+<SupportedPrinters slicer="orca-slicer" />
 
 ## PrusaSlicer [#prusa-slicer]
 
