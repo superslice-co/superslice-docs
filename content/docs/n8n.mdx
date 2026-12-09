@@ -1,0 +1,46 @@
+---
+title: n8n
+description: Install the Superslice community node to slice 3D files and get print prices in n8n workflows.
+---
+
+The Superslice node for n8n slices files in your workflows, and its trigger starts a workflow when a slice finishes.
+
+## Install
+
+In n8n, open **Settings → Community nodes → Install** and enter:
+
+```text
+@superslice-co/n8n-nodes-superslice
+```
+
+Self-hosted n8n can install it now. On n8n Cloud it appears once n8n has verified it.
+
+## Connect
+
+1. Create an API key in the [console](https://app.superslice.co) under **API keys**.
+2. In n8n, add a **Superslice API** credential and paste the key. Leave **API URL** as it is.
+
+## Superslice node
+
+**Slice a File** slices one file. The file comes from an earlier node, such as an email attachment, a form upload or an HTTP download, or from a public link.
+
+| Field | What to put |
+| --- | --- |
+| File Source | **Binary File** for a file from an earlier node, **Link** for a public URL |
+| Input Binary Field | The field that holds the file, usually `data` |
+| Slicer | The slicer your printer uses |
+| Printer, Process, Filament | Choose from the lists. They show the [catalogue](/catalogue) for your organisation's default [slicer version](/slicer-versions) |
+| Build Plate | For printers that take more than one plate |
+| Wait for Result | On: the node waits until the slice finishes. Off: it returns the slice as soon as it's queued |
+
+Under **Options** you can set the file name, the size in percent and how long to wait.
+
+With **Wait for Result** on, the output is the whole [slice](/slices) plus `price_total` (such as `8.50`, from your [pricing rules](/pricing)) and `print_time` (such as `1 h 2 min`). A slice that fails stops the workflow with the reason, unless the node is set to continue on error.
+
+**Get a Slice** gets a slice by its ID, for example one you started with **Wait for Result** off.
+
+## Superslice Trigger
+
+Starts a workflow when a slice succeeds or fails, whether it came from the API, the console or a store plugin. It checks for new slices on the workflow's polling schedule.
+
+Each slice counts toward your plan's [limits](/limits), like any other slice.
