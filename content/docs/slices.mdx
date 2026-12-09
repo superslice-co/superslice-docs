@@ -27,13 +27,13 @@ A model is kept while any slice using it is unfinished, then for 1 day. `GET /v1
 | Field | Required | Notes |
 |---|---|---|
 | `model` | JSON requests | `{ "id" }` or `{ "source_url", "filename"? }`. Leave it out for an upload. |
-| `slicer` | yes | `bambu-studio`, `creality-print`, `elegoo-slicer` or `prusa-slicer` |
+| `slicer` | yes | `bambu-studio`, `creality-print`, `elegoo-slicer`, `orca-slicer` or `prusa-slicer` |
 | `printer`, `process`, `filament` | yes | A preset name from the [catalogue](/catalogue), or `{ "preset_id": "pst_..." }` for a [partner preset](/presets) |
 | `plate_type` | if the printer has plate types | A value from the catalogue for that printer |
 | `engine_release` | no | Defaults to the newest release your organisation allows. See [Slicer versions](/slicer-versions). |
 | `supports` | no | `enabled`, `type`, `build_plate_only`. Omitted fields keep the preset's value. Without `enabled`, the organisation's Supports setting in the console (General) decides: Automatic turns them on, so the slicer adds them only where the model overhangs. |
 | `scale` | no | The model's size in percent, 10 to 1000. 100 is as uploaded. Not on Creality Print. |
-| `orient` | no | `true` lets the slicer turn the model to the orientation that needs the fewest supports. Bambu Studio and ElegooSlicer only. |
+| `orient` | no | `true` lets the slicer turn the model to the orientation that needs the fewest supports. Bambu Studio, ElegooSlicer and OrcaSlicer only. |
 | `overrides` | no | Setting keys of the engine release, as strings. Unknown keys are rejected. `post_process` and `output_filename_format` get [`invalid_request`](/errors#invalid_request). |
 | `model_settings` | no | 3MF only. See below. |
 | `callback_url` | no | Without it, the result goes to each callback URL set in the console. HTTPS and public addresses only. |
