@@ -1,0 +1,109 @@
+---
+title: Set up the WooCommerce plugin
+description: "Install the Superslice plugin on your WooCommerce shop, connect it to your Superslice account and set it up, so shoppers can upload a 3D file, see a price and order the print."
+---
+
+The Superslice plugin adds a quote box to your shop. A shopper uploads a 3D file, picks a material and sees the price and print time. They add the print to the cart at that price and check out like any other order.
+
+## Before you start [#before-you-start]
+
+- WordPress 6.4 or newer, WooCommerce 8.0 or newer and PHP 7.4 or newer.
+- A WordPress user who can manage WooCommerce, such as an administrator or a shop manager.
+- A Superslice account. The Free plan includes quotes every month, and you can make an account while you connect the plugin.
+
+## Set up in a few minutes [#getting-started]
+
+<Steps>
+
+### Install
+
+In WordPress, open **Plugins** > **Add New Plugin**, search for **Superslice**, click **Install Now**, then **Activate**. If you have the plugin as a zip file, click **Upload Plugin** instead. WooCommerce must be active too. Without it, Superslice shows a notice and does nothing.
+
+### Connect
+
+Open **Superslice** in the WordPress menu and click **Connect to Superslice**. Your browser opens the Superslice console (app.superslice.co).
+
+Sign in, or make an account. The page says **Connect your WooCommerce store** and shows your shop's address. If you belong to more than one organisation, pick the one this shop should use. Click **Connect**. You need to be an owner or an admin of the organisation.
+
+You land back in WordPress, connected. If you click **Cancel** instead, WordPress says you cancelled, and you can connect again whenever you like.
+
+### Pick your slicer
+
+A slicer is the program that turns a 3D file into instructions for your printer. Not sure which one you use? Pick the one made by your printer's brand. We price with that same slicer, so our numbers match yours. You can tick more than one: Bambu Studio, PrusaSlicer, Creality Print or ElegooSlicer.
+
+### Pick your printers
+
+Tick every printer you print orders on, and every nozzle size you own. Most printers come with 0.4 mm. Printer missing? Click **Printer missing? Tell us.**
+
+### Pick your materials
+
+These are the materials shoppers can order. Generic PLA and Generic PETG are ticked for you. Generic fits most filament brands. Tick any others you offer. You can rename them and add colours later on [Printers & materials](/woocommerce/printers).
+
+### Set your prices
+
+Fill in what you charge per gram of material, per hour of printing, and your smallest order. Typical amounts are filled in for US dollars, euros, pounds, Australian and Canadian dollars and Indonesian rupiah. In any other currency the boxes start empty. The example shows what a 50 g print that takes 3 hours costs. Put 0 for anything you don't charge, then click **Finish setup**.
+
+Prices are in your shop's currency, the one set under **WooCommerce** > **Settings** > **General**.
+
+### Add the quote box to your shop
+
+The last screen offers **Create my quote page**. It makes a page called **Get a 3D print quote** with the quote box on it. Add that page to your menu. You can also put the box on product pages or anywhere with a block. See [Quote box](/woocommerce/quote-box).
+
+### Try a test quote
+
+Open **Quote box** and scroll to **Test quote**. It gives you the same choices your shoppers get. Add a 3D file, or leave it empty to price a sample box, then click **Get price**. Pricing takes up to a minute, because we slice the file with your printer and material.
+
+### Check Home
+
+**Home** shows your steps and a **Shop status** card. It says **Taking quotes** when everything is set up, and lists anything that stops shoppers getting a price, with a button to fix it.
+
+</Steps>
+
+## Guides [#guides]
+
+### Your settings [#your-settings]
+
+<Related links={[
+  ['Prices', '/woocommerce/prices', 'What you charge, and different amounts for some materials or printers.'],
+  ['Printers & materials', '/woocommerce/printers', 'How you print, what shoppers can pick, your materials and colours.'],
+  ['Your own slicer settings', '/woocommerce/own-profiles', 'Quote with the profiles you tuned in your slicer.'],
+  ['Quote box', '/woocommerce/quote-box', 'Where the box goes, 3MF files, the quote limit and test quotes.'],
+  ['Plan & usage', '/woocommerce/plan', 'Your monthly quotes, changing plan and disconnecting your shop.'],
+]} />
+
+### Orders [#orders]
+
+<Related links={[
+  ['What the shopper sees', '/woocommerce/shopper', 'Your quote box from the shopper\'s side, up to checkout.'],
+  ['Messages a shopper might see', '/woocommerce/messages', 'What each message means, and what to do.'],
+  ['Fulfil an order', '/woocommerce/orders', 'Read the order, download the 3D file, print it and ship it.'],
+  ['The Quotes page', '/woocommerce/quotes', 'Every file priced, and how many were ordered and paid.'],
+]} />
+
+### Help [#help]
+
+<Related links={[
+  ['Something\'s wrong', '/woocommerce/troubleshooting', 'The quote box isn\'t showing, a file won\'t price, caches, Cloudflare, reconnecting and how to reach us.'],
+]} />
+
+## Questions [#questions]
+
+### What is a slicer? [#what-is-a-slicer]
+
+The program that turns a 3D file into instructions for your printer, such as Bambu Studio or PrusaSlicer. It also works out how much filament a print uses and how long it takes. We run the same slicer you use, so our prices match yours.
+
+### How is a price worked out? [#how-is-a-price-worked-out]
+
+We slice the shopper's file with your printer and the material they picked. That gives the grams of filament and the print time. Your charges are added up from those, and the total never goes below your smallest order. The price comes from the quote we worked out. A shopper can't change it in their browser.
+
+### What counts as a quote? [#what-counts-as-a-quote]
+
+Each 3D file priced for a shopper is one quote, test quotes included. Your plan sets how many you get each month. The count resets on the date shown on [Plan & usage](/woocommerce/plan).
+
+### Can I connect more than one shop? [#more-than-one-shop]
+
+Yes. Each shop connects on its own, and shops connected to the same organisation share its plan and its quotes. Every shop keeps its own printers, materials and quote box settings. The prices are the organisation's, so shops in the same organisation share them too.
+
+### Which files can shoppers upload? [#files]
+
+STL and 3MF files, up to 95 MB or your server's upload limit, whichever is smaller.

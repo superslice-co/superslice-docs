@@ -1,0 +1,39 @@
+---
+title: Your own slicer settings
+description: "Quote with the printer, filament and print profiles you tuned in your own slicer, so the price matches how you really print."
+---
+
+Superslice quotes with the profiles your slicer comes with. Most shops don't need this page. Skip it if you never changed your slicer's settings.
+
+## Export your profile [#export]
+
+Your slicer calls profiles presets, so its menu says **Export Preset**.
+
+| Slicer | Menu | What you get |
+| --- | --- | --- |
+| Bambu Studio | **File** > **Export** > **Export Preset Bundle** | A printer or filament bundle |
+| ElegooSlicer | **File** > **Export** > **Export Preset Bundle** | A printer or filament bundle |
+| Creality Print | **File** > **Export** > **Export Presets** | A zip file |
+| PrusaSlicer | **File** > **Export** > **Export Config** | An .ini file |
+
+A printer bundle holds your printer with its filaments and print settings. A filament bundle holds just your filaments. Tick the profiles you changed, then save the file.
+
+## Upload it [#upload]
+
+Open **Printers & materials** and click **Your own slicer settings**. Pick which slicer the file is from, choose the file and click **Upload**. A PrusaSlicer .ini file names its slicer itself. Files can be up to 20 MB, so export only the profiles you need.
+
+## Check it worked [#profile-didnt-work]
+
+Your profile shows up below its slicer's name. We test it on that slicer first. **Checking** turns into **Ready** when quotes can use it.
+
+- A printer profile shows up as a printer you can pick.
+- A filament profile shows up as a material you can offer.
+- A print settings profile shows up as a quality, and shoppers can pick it too if you let them.
+
+If a profile says **Didn't work**, the reason is shown under it. Fix it in your slicer, export it again, delete the old one and upload the new file. To remove a profile, click **Delete**. The materials that use it are removed from your quote box, so shoppers can't pick them any more.
+
+## Limits [#limits]
+
+Your plan sets how many profiles you can keep. If it's full, delete one or change plan. Two profiles can't have the same name, so rename it in your slicer first. See [Limits](/limits).
+
+Profiles are called presets in our developer docs. Which files and settings work is listed in [Presets](/presets).

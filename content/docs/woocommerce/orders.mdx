@@ -1,0 +1,41 @@
+---
+title: Fulfil an order
+description: "From a paid quote box order to a shipped print: read the order, download the 3D file, print it with the quoted settings and mark it complete in WooCommerce."
+---
+
+A quote box order is a normal WooCommerce order with a 3D file attached. Four steps take it from paid to shipped.
+
+## A new order arrives [#new-order]
+
+When a shopper checks out, the order shows in **WooCommerce** > **Orders**, like any other. Your new-order email lists the 3D file names and links to the order.
+
+Open the order. The line says what to print. It's the product the shopper ordered, or **3D print** for a quote from the quote page or a block. Under it:
+
+- The file name.
+- Everything the shopper picked, such as material, colour, printer, nozzle, quality, infill, build plate, size and units.
+- Supports, print time and material used.
+- The shopper's note, if they left one.
+
+When the shopper ordered several copies, the quantity is on the line. Once-per-order charges and the smallest order show as separate fee lines, named after the file.
+
+## Get the 3D file [#get-the-file]
+
+Under the line, click **Download 3D file**. Your browser downloads the file, already at the size the shopper ordered. You need to be an administrator or shop manager to download it. The file isn't public: the link works only when you're signed in.
+
+If WordPress says **This file is no longer on the server**, the file was removed from your uploads folder, for example when the site was moved without that folder. Ask the shopper to send it again.
+
+### How long files stay [#files-kept]
+
+Shoppers' files are kept on your own server, in the `superslice` folder inside your uploads folder. Every day the plugin deletes the ones older than a week that no order uses. The plugin never deletes a file an order uses, not even when you uninstall it. Test quotes don't keep a file at all.
+
+## Print it [#print]
+
+1. Open the file in your slicer. It's already at the size the shopper ordered.
+2. Use the material and any picks on the order, like quality or infill. The rest comes from the printer and settings you chose in Superslice.
+3. Check the quantity on the order.
+
+With the same printer, material and settings, your slicer's print time and grams should closely match the quote.
+
+## Ship it [#ship]
+
+When the print is ready, ship it and mark the order **Completed**, as with any WooCommerce order.

@@ -1,0 +1,19 @@
+{
+  "title": "WooCommerce plugin",
+  "pages": [
+    "index",
+    "---Your settings---",
+    "prices",
+    "printers",
+    "own-profiles",
+    "quote-box",
+    "plan",
+    "---Orders---",
+    "shopper",
+    "messages",
+    "orders",
+    "quotes",
+    "---Help---",
+    "troubleshooting"
+  ]
+}

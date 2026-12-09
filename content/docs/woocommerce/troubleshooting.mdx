@@ -1,0 +1,87 @@
+---
+title: Something's wrong
+description: Fix the quote box not showing, "Instant quotes aren't available", running out of quotes, a file that won't price, page caches, Cloudflare, and connecting or reconnecting your shop.
+---
+
+Start on **Home** in the Superslice menu. **Shop status** lists anything that stops shoppers getting a price, with a button to fix it.
+
+## The quote box isn't showing [#not-showing]
+
+- If **Home** says "The quote box isn't on your shop yet", open **Quote box** and add it in one of the three places. See [Quote box](/woocommerce/quote-box).
+- For a product page, check **Quote with Superslice** is ticked under **Product data** > **General**, and that the product is published.
+- A box that says "Only you can see this. Finish setup in Superslice and this box starts giving prices." means setup isn't finished, or your prices are off. Open **Home** and finish it. Shoppers see "Instant quotes aren't available right now" until you do.
+- If the box shows **Loading…** and never changes, a plugin that delays or combines JavaScript may be holding back the box's script. See [page caches](#caches).
+
+## "Instant quotes aren't available right now" [#not-available]
+
+Shoppers see this when something on your side stops a price:
+
+- Your prices aren't set, or they're switched off in the Superslice console.
+- Your prices are in another currency than your shop's. Open **Prices** and save them again.
+- Shoppers have no materials to pick.
+- You've used all your quotes this month.
+- A profile or setting the slicer can't use. **Home** shows what Superslice said.
+
+**Home** names the problem and links to the fix.
+
+## Out of quotes [#out-of-quotes]
+
+Shoppers can't get new prices until your quotes reset or you change plan. Nothing you set up is lost. **Plan & usage** shows the reset date. See [Plan & usage](/woocommerce/plan#change-plan).
+
+## A file won't price [#file-not-priced]
+
+Usually the file is broken, too big for your printer's bed, over the size limit, or not a 3D model. The shopper sees a message asking for another file. On [Quotes](/woocommerce/quotes), the quote says **Couldn't price**.
+
+If the problem is in your setup instead, such as a profile the slicer can't load, the shopper is asked to contact you and **Home** shows what went wrong. For a profile marked **Didn't work**, see [Your own slicer settings](/woocommerce/own-profiles#profile-didnt-work).
+
+## A price looks off [#price-looks-off]
+
+- Type the quote's grams and hours into the example on [Prices](/woocommerce/prices#try-a-print) to see how your charges add up.
+- A small print is raised to your [smallest order](/woocommerce/prices#smallest-order).
+- When a print fits more than one [different amount](/woocommerce/prices#material-prices), the top one counts.
+- Quality and infill change the grams and the print time. A quote uses the shopper's picks, or your settings under [How you print](/woocommerce/printers#how-you-print).
+
+Your slicer gives different grams or time for the same file and settings? [Tell us](#help) which file it was.
+
+## Page caches [#caches]
+
+Cache and speed plugins keep a copy of each page. They can cause three problems:
+
+- You added or moved the quote box and your shop still shows the old page. Clear the cache.
+- Cart, checkout and account pages must never be cached, as WooCommerce asks. A cached cart can show a shopper someone else's quote or none at all. Exclude those pages in your cache plugin.
+- The quote box is drawn by a script. If your plugin delays, combines or minifies JavaScript and the box stays on **Loading…**, exclude Superslice's scripts from that option.
+
+## Cloudflare and visitor addresses [#cloudflare]
+
+Each visitor can price up to 10 files an hour. The plugin tells visitors apart by their address. When a shop sits behind a proxy, the address your server sees can be the proxy's for everyone. Then all your shoppers count as one visitor and share those 10 files. They see "Lots of files are being priced right now".
+
+- **Cloudflare:** nothing to set up. The plugin reads the visitor's address from Cloudflare's `CF-Connecting-IP` header, and only when the request really comes from one of Cloudflare's published addresses. If shoppers still hit the limit, your traffic probably passes through another proxy or CDN before it reaches your server.
+- **Another proxy or CDN:** a developer can return the visitor's address from the `superslice_visitor_ip` filter.
+
+Raising your [quotes per hour](/woocommerce/quote-box#quote-limit) doesn't change the 10 a visitor.
+
+## A firewall blocks the box [#firewall]
+
+The quote box talks to your shop through its REST API, at `/wp-json/superslice/v1/`. If a security plugin, a firewall or your host blocks that, or blocks large uploads, the box can't price. Shoppers see "This page needs a refresh" or "Something went wrong". Allow those requests and uploads up to your file size limit.
+
+## Connecting and reconnecting [#connecting]
+
+- "This connection link has expired or isn't valid. Start again from WordPress." The link is only good for 15 minutes, and once. Click **Connect to Superslice** again.
+- "You cancelled connecting." You clicked **Cancel** in the console. Connect again whenever you're ready.
+- "You need to be an owner or admin of an organisation to connect a store." Ask an owner or admin to connect, or to make you one.
+- "We couldn't reach Superslice." Your server can't make outgoing web requests. Check your host's firewall, then try again in a minute.
+- "Superslice no longer accepts this shop" means the shop's key was revoked or the shop was disconnected in the console. Click **Reconnect** on **Home**. Your setup is kept.
+
+If you connect to a different organisation, its prices apply and your uploaded profiles are gone, because they belonged to the old one. **Home** asks you to look over your printers and materials. The old connection is closed when the new one is made.
+
+To stop quoting, see [Disconnect this shop](/woocommerce/plan#disconnect).
+
+## Getting help [#help]
+
+Email [hello@superslice.co](mailto:hello@superslice.co) and a person answers, usually within a day. **Contact us** at the bottom of the plugin's pages opens the same address.
+
+To help us find the problem fast, send:
+
+- Your shop's address.
+- The file name and the time of the quote, if it's about a quote.
+- What you expected, and what happened instead.

@@ -1,0 +1,22 @@
+---
+title: Messages a shopper might see
+description: "What each message in the quote box means, why a shopper gets it, and what you or the shopper can do to get a price again."
+---
+
+Sometimes the quote box shows a message instead of a price.
+
+| Message | What it means | What to do |
+| --- | --- | --- |
+| Upload an .stl or .3mf file | The shopper picked another kind of file, like a photo. | They export a 3D file from their design program. |
+| That file is over 95 MB | The file is too big to upload. The number is 95 or your server's upload limit, whichever is smaller. | They export it again with fewer triangles. To take bigger files, ask your host to raise the upload limit. |
+| Choose a size between 10% and 1000% | The size they typed is outside that range. | They type another size. |
+| We couldn't price this file | The slicer couldn't print it. The file may be broken, or bigger than your printer's bed. | They try another file. |
+| This price has expired | Prices are kept for one week. | They upload the file again for a fresh price. |
+| Lots of files are being priced right now | An hourly limit was reached: your shop's, or 10 files from one visitor. | If real shoppers see this often, raise your [quotes per hour](/woocommerce/quote-box#quote-limit). If your shop is behind Cloudflare, see [visitor addresses](/woocommerce/troubleshooting#cloudflare). |
+| We're busy right now | Superslice is busy or can't be reached, or your server couldn't save the file. | Try again in a minute. |
+| Instant quotes aren't available right now | Something on your side needs fixing, like this month's quotes running out. | Open WordPress. **Home** says what's wrong. See [Something's wrong](/woocommerce/troubleshooting#not-available). |
+| Quote not found | The shop no longer has this quote. | Reload the page and try again. |
+| This page needs a refresh | Your server refused the quote box's request. | Reload the page. If it keeps happening, see [a firewall blocks the box](/woocommerce/troubleshooting#firewall). |
+| Something went wrong. Check your connection and try again. | The shopper's connection dropped, or pricing took over ten minutes. | They try again. |
+
+If the box isn't set up yet, shoppers see "Instant quotes aren't available right now. Please contact us for a price." You see "Only you can see this. Finish setup in Superslice and this box starts giving prices."
