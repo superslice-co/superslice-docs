@@ -5,7 +5,7 @@ description: Install the Superslice community node to slice 3D files and get pri
 
 The Superslice node for n8n slices files in your workflows, and its trigger starts a workflow when a slice finishes.
 
-## Install
+## Install [#install]
 
 In n8n, open **Settings → Community nodes → Install** and enter:
 
@@ -15,32 +15,92 @@ In n8n, open **Settings → Community nodes → Install** and enter:
 
 Self-hosted n8n can install it now. On n8n Cloud it appears once n8n has verified it.
 
-## Connect
+## Connect [#connect]
 
 1. Create an API key in the [console](https://app.superslice.co) under **API keys**.
 2. In n8n, add a **Superslice API** credential and paste the key. Leave **API URL** as it is.
 
-## Superslice node
+## Slice a File [#slice-a-file]
 
-**Slice a File** slices one file. The file comes from an earlier node, such as an email attachment, a form upload or an HTTP download, or from a public link.
+Slices one file. The file comes from an earlier node, such as an email attachment, a form upload or an HTTP download, or from a public link. What each setting means is on [Slices](/slices#settings). The node's own fields:
 
 | Field | What to put |
 | --- | --- |
-| File Source | **Binary File** for a file from an earlier node, **Link** for a public URL |
-| Input Binary Field | The field that holds the file, usually `data` |
-| Slicer | The slicer your printer uses |
-| Printer, Process, Filament | Choose from the lists. They show the [catalogue](/catalogue) for your organisation's default [slicer version](/slicer-versions) |
-| Build Plate | For printers that take more than one plate |
-| Wait for Result | On: the node waits until the slice finishes. Off: it returns the slice as soon as it's queued |
+| File Source | **Binary File** (default) for a file from an earlier node, **Link** for a public URL |
+| Input Binary Field | The field that holds the file. Default `data` |
+| Slicer | Bambu Studio, Creality Print, ElegooSlicer or PrusaSlicer |
+| Printer, Process, Filament | Required. The lists show the [catalogue](/catalogue) for your organisation's default [slicer version](/slicer-versions) |
+| Build Plate | Leave on **Printer Default** unless the printer takes more than one plate. Then pick one |
+| Wait for Result | On (default): the node waits until the slice finishes. Off: it returns the slice as soon as it's queued |
 
-Under **Options** you can set the file name, the size in percent and how long to wait.
+Under **Options**:
 
-With **Wait for Result** on, the output is the whole [slice](/slices) plus `price_total` (such as `8.50`, from your [pricing rules](/pricing)) and `print_time` (such as `1 h 2 min`). A slice that fails stops the workflow with the reason, unless the node is set to continue on error.
+- **File Name**, with its extension. Only needed when the file's name doesn't end in `.stl` or `.3mf`.
+- **Size (%)**, default 100.
+- **Timeout (Minutes)**, how long **Wait for Result** waits. Default 10, up to 60.
 
-**Get a Slice** gets a slice by its ID, for example one you started with **Wait for Result** off.
+With **Wait for Result** on, the output is the whole [slice](/slices#the-slice-object) plus two fields ready for an email or a sheet:
 
-## Superslice Trigger
+- `price_total`, such as `8.50`, from your [pricing rules](/pricing). Empty when pricing is off.
+- `print_time`, such as `1 h 2 min`.
 
-Starts a workflow when a slice succeeds or fails, whether it came from the API, the console or a store plugin. It checks for new slices on the workflow's polling schedule.
+Filament weight is in `result.filament_g`.
+
+## Get a Slice [#get-a-slice]
+
+Gets a slice by its ID (`job_…`), for example one you started with **Wait for Result** off. The output has the same two extra fields.
+
+## Superslice Trigger [#trigger]
+
+Starts a workflow when a slice succeeds or fails, whether it came from the API, the console or a store plugin. It checks your 100 newest slices on the workflow's polling schedule. An active workflow starts with slices that finish after you turn it on. A manual test shows the latest finished slice.
+
+## Use it as an AI Agent tool [#ai-agent]
+
+The Superslice node can be a tool for n8n's **AI Agent** node. Connect it to the agent's **Tool** input, and the agent can slice a file or get a slice when a conversation calls for it.
+
+## Example: price email attachments [#example]
+
+Log each STL that arrives by email in a Google Sheet, with its price, print time and filament.
+
+<Steps>
+
+### Gmail Trigger
+
+Set **Search** to `has:attachment`. Turn **Simplify** off, then under **Options** turn on **Download Attachments**. The first attachment lands in `attachment_0`.
+
+### Superslice: Slice a File
+
+Set **Input Binary Field** to `attachment_0`. Pick the slicer, printer, process and filament you print with. Leave **Wait for Result** on.
+
+### Google Sheets: Append Row
+
+Map the columns:
+
+| Column | Value |
+| --- | --- |
+| File | `{{ $json.model.filename }}` |
+| Price | `{{ $json.price_total }}` |
+| Print time | `{{ $json.print_time }}` |
+| Filament (g) | `{{ $json.result.filament_g }}` |
+
+</Steps>
+
+To answer the customer instead, swap the last step for **Gmail: Reply to a message**. Set **Message ID** to the trigger's `id` and the message to `Your print costs {{ $json.price_total }} and takes {{ $json.print_time }}.`
+
+## Troubleshooting [#troubleshooting]
+
+The node shows Superslice's message. The common ones:
+
+| Message | What to do |
+| --- | --- |
+| Your organisation has no … version turned on | The lists can't load for that slicer. Turn on a version in the console under **Slicers & presets**, or pick another slicer |
+| The file "…" isn't an STL or 3MF | Set **Options → File Name** with the extension, such as `bracket.stl` |
+| "…" needs plate_type: one of … | The printer takes more than one plate. Pick one under **Build Plate** |
+| Slice job_… didn't finish in time | The slice is still running. Raise **Timeout (Minutes)**, or fetch it later with **Get a Slice** |
+| this organisation has used all … slices | Your plan's slices for the month are used. See [Plans and limits](/limits) |
+
+A slice that fails stops the workflow with its reason, such as a file that isn't a valid STL, and the error code underneath. Codes are on [Errors](/errors#failure-codes). With **Settings → On Error → Continue** on the node, the workflow goes on and the item holds `error` instead.
+
+A key that's wrong or revoked fails the credential test. Create a new key and paste it into the credential.
 
 Each slice counts toward your plan's [limits](/limits), like any other slice.
