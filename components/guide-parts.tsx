@@ -53,9 +53,9 @@ type Folder = 'shopify' | 'woocommerce' | 'n8n' | 'zapier';
 // Where each app's videos live, what they walk through, and the day they were published. A re-render keeps the date: the video is the same lesson.
 const APPS: Record<Folder, { about: string; published: string }> = {
   shopify: { about: 'the Superslice app for Shopify', published: '2026-12-07' },
-  woocommerce: { about: 'the Superslice plugin for WooCommerce', published: '2026-12-10' },
-  n8n: { about: 'the Superslice node for n8n', published: '2026-12-10' },
-  zapier: { about: 'the Superslice integration for Zapier', published: '2026-12-10' },
+  woocommerce: { about: 'the Superslice plugin for WooCommerce', published: '2026-12-09' },
+  n8n: { about: 'the Superslice node for n8n', published: '2026-12-09' },
+  zapier: { about: 'the Superslice integration for Zapier', published: '2026-12-09' },
 };
 const videoObject = (src: string, title: string, folder: Folder) => ({
   '@context': 'https://schema.org',
