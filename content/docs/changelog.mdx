@@ -7,6 +7,11 @@ Changes to Superslice itself, newest first. New slicer and preset versions go li
 
 ## 9 December 2026
 
+- [OrcaSlicer](/printers#orca-slicer) is the fifth slicer: send `"slicer": "orca-slicer"`. Versions 2.5.1, 2.5.2 and 2.5.3 are live. About 1,150 of its 1,201 printer presets slice, from 67 brands, and `scale` and `orient` work on it.
+- [Catalogue](/catalogue): each printer from `GET /v1/engines/{release}/printers` has a `vendor`, the brand folder its preset ships in, such as `BBL` or `Voron`.
+- [Presets](/presets): `POST /v1/presets` also takes the `.orca_printer` and `.orca_filament` bundles OrcaSlicer exports.
+- [WooCommerce plugin](/woocommerce): shoppers upload a 3D file in your WooCommerce shop, see the price and order the print. Connected sites show under **Stores** in the console.
+- [n8n](/n8n): the Superslice community node slices files in n8n workflows, and its trigger starts a workflow when a slice finishes.
 - [Slices](/slices#settings): `scale` resizes the model, from 10% to 1000%, and `orient` lets the slicer turn it to need the fewest supports. Both are echoed on the slice.
 - [Slices](/slices#settings): a request that doesn't set `supports.enabled` follows the organisation's new Supports setting in the console: Automatic, As the preset says or Never.
 - [Callbacks](/callbacks): add up to 5 callback URLs in the console. Each one gets every result.
