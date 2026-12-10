@@ -26,12 +26,14 @@ Uploading presets past the plan's limit returns [`plan_limit_reached`](/errors#p
 
 ## Rate limit
 
-20 requests per second per API key. Over it, the API answers `429` with [`rate_limited`](/errors#rate_limited) and a `Retry-After` header in seconds. Wait, then retry. Retrying with the same `Idempotency-Key` is safe.
+Each API key gets 20 reads (`GET`) per second with bursts of 40, and 20 writes per second with bursts of 20. Over it, the API answers `429` with [`rate_limited`](/errors#rate_limited) and a `Retry-After` header in seconds. Wait, then retry. Retrying with the same `Idempotency-Key` is safe.
 
-Two more limits return the same error.
+A burst of new slices from one organisation is queued: they are created one after another. Past 7 waiting, more get `429` until the queue drains. The other limits return the same error.
 
 | Limit | `Retry-After` |
 |---|---|
+| 7 new slices waiting to be created per organisation | 8 s |
+| Too many slices being created across all organisations at once | 10 s |
 | 1,000 unfinished slices per organisation | 30 s |
 | 4 uploads at once per organisation | 5 s |
 

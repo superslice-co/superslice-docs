@@ -5,6 +5,11 @@ description: "Every change to Superslice, newest first: new endpoints, new field
 
 Changes to Superslice itself, newest first. New slicer and preset versions go live almost every day, so they are listed on [Slicer versions](/slicer-versions#supported-versions), with a link to each vendor's release notes.
 
+## 10 December 2026
+
+- Slices finish sooner and `POST /v1/slices` answers faster: the API and the slicing workers make fewer round trips for each slice.
+- [Rate limit](/limits#rate-limit): reads (`GET`) get bursts of 40 per key, twice the writes' 20. A burst of new slices from one organisation is queued instead of slowing everyone, and past 7 waiting the API answers `429` with `Retry-After`.
+
 ## 9 December 2026
 
 - [OrcaSlicer](/printers#orca-slicer) is the fifth slicer: send `"slicer": "orca-slicer"`. Versions 2.5.1, 2.5.2 and 2.5.3 are live. About 1,150 of its 1,201 printer presets slice, from 67 brands, and `scale` and `orient` work on it.
