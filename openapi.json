@@ -2119,7 +2119,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2200,7 +2200,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2358,7 +2358,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2429,7 +2429,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2502,7 +2502,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2626,7 +2626,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2677,7 +2677,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2750,7 +2750,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2851,7 +2851,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2915,7 +2915,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -2968,7 +2968,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3039,7 +3039,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3083,7 +3083,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3136,7 +3136,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3229,7 +3229,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3295,7 +3295,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3370,7 +3370,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3464,7 +3464,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3558,7 +3558,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -3652,7 +3652,7 @@
             }
           },
           "429": {
-            "description": "Rate limited; see Retry-After",
+            "description": "rate_limited: over the key's 20 reads (GET, burst 40) or 20 writes (burst 20) per second, or 7 of the organisation's slices already waiting their turn, or too many slices in progress across the API. Retry after the Retry-After seconds",
             "content": {
               "application/problem+json": {
                 "schema": {
