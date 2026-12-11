@@ -10,6 +10,10 @@ Changes to Superslice itself, newest first. New slicer and preset versions go li
 - [Slices](/slices): a model of exactly 95 MB is accepted, as the limit says. An upload cut off mid-file is `400 invalid_request` instead of `500`. File names outside ASCII, such as `Halterung-größe.stl`, are kept as sent, for models and for [presets](/presets).
 - [Presets](/presets): a `.json` preset saved with a byte order mark reads like one without.
 - [Pricing](/pricing): a line that comes to exactly half a minor unit rounds up every time. Before, some, such as 1 g at 1.015, rounded down.
+- A setting the slicer refuses, such as a 1.5 mm layer on a 0.4 mm nozzle, fails the slice with [`preset_incompatible`](/errors#preset_incompatible) and the slicer's reason. Before, it was retried as `engine_crashed`.
+- [Slices](/slices): a model that can't be downloaded from `source_url` says so in `error.message`: "Couldn't download the model from source_url: the server answered HTTP 404."
+- Console: **Plan & usage** lists only the organisation's own payments, also when several organisations pay with one email. Switching between monthly and yearly keeps top-up slices bought this month.
+- Console: a passkey has to check your face, fingerprint or PIN when it's added and when you sign in with it.
 
 ## 10 December 2026
 
