@@ -5,6 +5,12 @@ description: "Every change to Superslice, newest first: new endpoints, new field
 
 Changes to Superslice itself, newest first. New slicer and preset versions go live almost every day, so they are listed on [Slicer versions](/slicer-versions#supported-versions), with a link to each vendor's release notes.
 
+## 11 December 2026
+
+- [Slices](/slices): a model of exactly 95 MB is accepted, as the limit says. An upload cut off mid-file is `400 invalid_request` instead of `500`. File names outside ASCII, such as `Halterung-größe.stl`, are kept as sent, for models and for [presets](/presets).
+- [Presets](/presets): a `.json` preset saved with a byte order mark reads like one without.
+- [Pricing](/pricing): a line that comes to exactly half a minor unit rounds up every time. Before, some, such as 1 g at 1.015, rounded down.
+
 ## 10 December 2026
 
 - Slices finish sooner and `POST /v1/slices` answers faster: the API and the slicing workers make fewer round trips for each slice.
