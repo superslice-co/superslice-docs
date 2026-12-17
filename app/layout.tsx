@@ -2,6 +2,7 @@ import './global.css';
 import { Geist_Mono, Host_Grotesk, VT323 } from 'next/font/google';
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
+import { Analytics, CookieBanner } from '@/components/analytics';
 import { THEME_SCRIPT } from '@/lib/theme';
 
 const host = Host_Grotesk({ subsets: ['latin'], variable: '--font-host' });
@@ -23,7 +24,11 @@ export default function Layout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <CookieBanner />
+        <Analytics />
+      </body>
     </html>
   );
 }

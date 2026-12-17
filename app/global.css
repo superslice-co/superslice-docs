@@ -154,10 +154,25 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: -0.03em; line-height: 1.2; }
 .nav-folder .chev { transition: transform 120ms; color: var(--muted); }
 .nav-folder[open] .chev { transform: rotate(90deg); }
 .nav-folder-items { display: flex; flex-direction: column; gap: 2px; margin: 2px 0 4px 12px; padding-left: 8px; border-left: 1px solid var(--line-strong); }
-.side-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--ink); }
+.side-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border-top: 1px solid var(--ink); }
 .social { display: flex; gap: 6px; }
 .social-link { display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--ink); background: var(--white); }
 .social-link:hover { background: var(--teal); color: #121314; }
+.cookie-settings { padding: 0; border: 0; background: none; color: var(--muted); font-size: 13px; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.cookie-settings:hover { color: var(--ink); }
+/* The website's cookie bar (superslice-landing/src/components/cookie-banner.tsx). The same in both themes. */
+.cookie-bar { position: fixed; inset: auto 12px 16px; z-index: 60; display: flex; align-items: center; gap: 16px; max-width: fit-content; margin: 0 auto; padding: 6px 8px 6px 12px; border: 2px solid #97d9c2; background: #121314; color: #fafaf7; font: 18px/1 var(--pixel); }
+.cookie-bar svg { flex: none; width: 24px; height: 24px; fill: #97d9c2; }
+.cookie-bar p { margin: 0; }
+.cookie-bar a { text-underline-offset: 2px; }
+.cookie-bar a:hover { color: #97d9c2; }
+.cookie-bar div { display: flex; flex: none; gap: 8px; }
+.cookie-bar button { min-height: 32px; padding: 0 16px; border: 1px solid #fafaf7; background: none; cursor: pointer; }
+.cookie-bar button:hover { border-color: #97d9c2; background: #97d9c2; color: #121314; }
+.cookie-bar :focus-visible { outline-color: #fafaf7; }
+@media (max-width: 860px) { .cookie-bar p span { display: none; } }
+@media (max-width: 600px) { .cookie-bar { gap: 12px; padding: 8px; bottom: 12px; } .cookie-bar button { min-height: 44px; padding: 0 12px; } }
+@media print { .cookie-bar { display: none; } }
 .theme-pick { display: inline-flex; border: 1px solid var(--ink); }
 .theme-pick button { display: grid; place-items: center; width: 30px; height: 28px; border: 0; background: var(--white); cursor: pointer; }
 .theme-pick button + button { border-left: 1px solid var(--ink); }

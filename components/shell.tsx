@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ChevronRight, LayoutDashboard, LifeBuoy, Menu, Search, X } from 'lucide-react';
 import type { NavEntry, Tab } from '@/lib/nav';
+import { CookieSettings } from './analytics';
 import { SearchPalette } from './search-palette';
 import { Social } from './social';
 import { ThemePick } from './theme-pick';
@@ -70,6 +71,7 @@ export function Shell({ tabs, active, url, children }: { tabs: Tab[]; active: Ta
         <div className="side-bottom">
           <Social />
           <ThemePick />
+          <CookieSettings />
         </div>
       </aside>
 
