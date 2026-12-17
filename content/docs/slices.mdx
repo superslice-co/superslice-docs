@@ -7,7 +7,7 @@ description: Create a slice from an uploaded file, a model id or a URL, choose p
 
 ## Supply the model
 
-**Upload.** Send `multipart/form-data` with a `file` part (`.stl` or `.3mf`, up to 95 MB) and a `request` part holding the settings as JSON. A larger file gets [`model_too_large`](/errors#model_too_large).
+**Upload.** Send `multipart/form-data` with a `file` part (`.stl` or `.3mf`, up to 95 MB) and a `request` part holding the settings as JSON. A larger file gets [`model_too_large`](/errors#model_too_large). A very detailed model, around a million triangles or more, can fail with [`engine_crashed`](/errors#engine_crashed) when it's scaled up or sliced at high infill. Export it with fewer triangles.
 
 ```bash
 curl https://api.superslice.co/v1/slices \

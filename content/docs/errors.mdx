@@ -61,5 +61,5 @@ An accepted slice that fails has `status: failed` and `error.code` set to one of
 | [`preset_incompatible`](#preset_incompatible) | The engine rejected the combination, or an override names a setting the preset doesn't have | Change the filament, plate type or override |
 | [`unsupported_feature`](#unsupported_feature) | The model needs something not supported, such as more than one filament | Send a single-colour model |
 | <span id="engine_timeout">`engine_timeout`</span> | The slice ran over the time limit | Simplify the model, or contact support |
-| <span id="engine_crashed">`engine_crashed`</span> | The engine crashed, or its worker was lost, on all 3 attempts | Contact support |
+| <span id="engine_crashed">`engine_crashed`</span> | The engine crashed, or its worker was lost, on all 3 attempts | If the model is very detailed, simplify it, scale it down or lower the infill. Otherwise contact support. |
 | [`internal_error`](#internal_error) | Our fault. We are alerted. | Retry later |
