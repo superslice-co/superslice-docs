@@ -5,6 +5,11 @@ description: "Every change to Superslice, newest first: new endpoints, new field
 
 Changes to Superslice itself, newest first. New slicer and preset versions go live almost every day, so they are listed on [Slicer versions](/slicer-versions#supported-versions), with a link to each vendor's release notes.
 
+## 18 December 2026
+
+- [Slices](/slices): 100% infill works with every Bambu Studio and PrusaSlicer preset. Both refuse it with a pattern that can't print solid, such as grid, so the slice uses rectilinear, the switch their desktop apps offer. Before, it failed with `engine_crashed`.
+- A request that sets both 100% infill and a pattern that can't print solid fails with [`preset_incompatible`](/errors#preset_incompatible) and the slicer's reason.
+
 ## 17 December 2026
 
 - [Shopify app](/shopify): install it from the [Shopify App Store](https://apps.shopify.com/superslice).
