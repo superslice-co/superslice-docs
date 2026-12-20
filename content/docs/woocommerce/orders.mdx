@@ -16,22 +16,34 @@ Open the order. The line says what to print. It's the product the shopper ordere
 - Supports, print time and material used.
 - The shopper's note, if they left one.
 
+For a 3MF priced with the settings saved in the file, the line says **Settings: From the file** instead of quality, infill or build plate picks.
+
 When the shopper ordered several copies, the quantity is on the line. Once-per-order charges and the smallest order show as separate fee lines, named after the file.
 
 ## Get the 3D file [#get-the-file]
 
 Under the line, click **Download 3D file**. Your browser downloads the file, already at the size the shopper ordered. You need to be an administrator or shop manager to download it. The file isn't public: the link works only when you're signed in.
 
+The file holds the model's shapes only. An STL keeps its triangles. A 3MF keeps its objects and where they sit, but not its print settings, colours or thumbnails, and objects marked not to print are left out.
+
 If WordPress says **This file is no longer on the server**, the file was removed from your uploads folder, for example when the site was moved without that folder. Ask the shopper to send it again.
 
 ### How long files stay [#files-kept]
 
-Shoppers' files are kept on your own server, in the `superslice` folder inside your uploads folder. Every day the plugin deletes the ones older than a week that no order uses. The plugin never deletes a file an order uses, not even when you uninstall it. Test quotes don't keep a file at all.
+Shoppers' files are kept on your own server, in the `superslice` folder inside your uploads folder. A file that couldn't be priced is deleted at once. A file that no order uses is deleted about 8 days after it was priced. Uninstalling the plugin doesn't delete files that orders use. Test quotes don't keep a file at all.
+
+When you erase a customer's personal data from their order, its 3D files are deleted too, unless another order uses the same file. That happens with the order's **Remove personal data** action, or when WooCommerce removes personal data on request.
+
+On Apache and LiteSpeed the folder is never served to visitors. On nginx, add this to your server block:
+
+```nginx
+location ~ ^/wp-content/uploads/(sites/\d+/)?superslice/ { deny all; }
+```
 
 ## Print it [#print]
 
 1. Open the file in your slicer. It's already at the size the shopper ordered.
-2. Use the material and any picks on the order, like quality or infill. The rest comes from the printer and settings you chose in Superslice.
+2. Use the material and any picks on the order, like quality or infill. The rest comes from the printer and settings you chose in Superslice. If the order says **Settings: From the file**, ask the shopper for their settings first.
 3. Check the quantity on the order.
 
 With the same printer, material and settings, your slicer's print time and grams should closely match the quote.

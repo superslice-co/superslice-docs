@@ -8,7 +8,7 @@ Start on **Home** in the Superslice menu. **Shop status** lists anything that st
 ## The quote box isn't showing [#not-showing]
 
 - If **Home** says "The quote box isn't on your shop yet", open **Quote box** and add it in one of the three places. See [Quote box](/woocommerce/quote-box).
-- For a product page, check **Quote with Superslice** is ticked under **Product data** > **General**, and that the product is published.
+- For a product page, check **Quote with Superslice** is ticked under **Product data** > **General**, that the product is published, and that it's a simple product. Other product types sell at their own price.
 - A box that says "Only you can see this. Finish setup in Superslice and this box starts giving prices." means setup isn't finished, or your prices are off. Open **Home** and finish it. Shoppers see "Instant quotes aren't available right now" until you do.
 - If the box shows **Loading…** and never changes, a plugin that delays or combines JavaScript may be holding back the box's script. See [page caches](#caches).
 
@@ -30,7 +30,9 @@ Shoppers can't get new prices until your quotes reset or you change plan. Nothin
 
 ## A file won't price [#file-not-priced]
 
-Usually the file is broken, too big for your printer's bed, over the size limit, or not a 3D model. The shopper sees a message asking for another file. On [Quotes](/woocommerce/quotes), the quote says **Couldn't price**.
+Usually the file is broken, too big for your printer's bed, over the size limit, or not a 3D model. The shopper sees a message that says what to do. See [Messages a shopper might see](/woocommerce/messages).
+
+Your shop checks each file before it sends it for pricing. A file turned away there, such as the wrong type, one it can't read, one over the size limit or a 3MF with extra parts or filaments, isn't on the [Quotes](/woocommerce/quotes) page and doesn't use a quote. A file the slicer couldn't print is on the Quotes page as **Couldn't price**.
 
 If the problem is in your setup instead, such as a profile the slicer can't load, the shopper is asked to contact you and **Home** shows what went wrong. For a profile marked **Didn't work**, see [Your own slicer settings](/woocommerce/own-profiles#profile-didnt-work).
 

@@ -15,7 +15,7 @@ Click **Create quote page**. It makes a page called **Get a 3D print quote** wit
 
 ### Product pages [#product-pages]
 
-Edit a product and tick **Quote with Superslice** under **Product data** > **General**, then update the product. On that product's page the quote box takes the place of the price and the **Add to cart** button. In your shop listings the product says **Priced from your 3D file** and has a **Get a quote** button.
+Edit a simple product and tick **Quote with Superslice** under **Product data** > **General**, then update the product. The tick box is on simple products only. If a ticked product becomes another type, such as variable, it sells at its own price and **Home** lists it. On that product's page the quote box takes the place of the price and the **Add to cart** button. In your shop listings the product says **Priced from your 3D file** and has a **Get a quote** button.
 
 The product's name, image and tax class carry through to the order. The price always comes from the quote. This works with classic and block themes.
 
@@ -23,11 +23,15 @@ The product's name, image and tax class carry through to the order. The price al
 
 In the block editor, add the **Superslice quote box** block to any page or post. In places without the block editor, type the shortcode `[superslice_quote_box]`.
 
-A quote from the quote page or a block goes into the cart as a product called **3D print**. The plugin makes that product and hides it from your catalogue. Leave it as it is.
+A quote from the quote page or a block goes into the cart as a product called **3D print**. The plugin makes that product and hides it from your catalogue. Leave it as it is. When you deactivate or delete the plugin, the product is set to private. With the plugin back on, it's published again when the next quote goes into the cart.
 
 ## 3MF files [#3mf-files]
 
-A 3MF file can carry the shopper's own quality, infill and supports. Keep **Use my settings**, or pick **Use the settings saved in the file**. Printer and material always come from the quote box. Click **Save** to keep it.
+A 3MF file can carry the shopper's own quality, infill, supports and settings for each object. Keep **Use my settings**, or pick **Use the settings saved in the file**. Printer and material always come from the quote box. Click **Save** to keep it.
+
+With **Use the settings saved in the file**, the price uses the file's settings, including the ones for each object. The box doesn't offer quality, infill, supports or build plate for a 3MF, and tells the shopper it prices with the settings saved in the file. The file you download from the order holds the shapes only, and the order lists just **Settings: From the file**. Ask the shopper for their settings before you print.
+
+Either way, your shop keeps only the model's shapes. A 3MF with modifier, negative or support parts, or set up for more than one filament, is turned away with a message that says why. See [Messages a shopper might see](/woocommerce/messages).
 
 ## Quotes per hour [#quote-limit]
 
@@ -37,7 +41,7 @@ The quote limit stops a few shoppers from using up your monthly quotes. Type the
 
 **Test quote** gives you the same choices your shoppers get. Add a 3D file, or leave it empty to price a sample box of 40 × 30 × 20 mm, then click **Get price**.
 
-You see the price, the print time and the material used. Test quotes count toward your monthly quotes. They show on the [Quotes page](/woocommerce/quotes) marked **(test)**, and aren't counted in its numbers.
+Test quotes check and rebuild 3MF files the same way as shoppers' quotes, so a 3MF a shopper can't use is turned away here too. You see the price, the print time and the material used. Test quotes count toward your monthly quotes. They show on the [Quotes page](/woocommerce/quotes) marked **(test)**, and aren't counted in its numbers.
 
 ## The box's look [#look]
 

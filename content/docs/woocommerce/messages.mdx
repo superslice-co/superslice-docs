@@ -3,12 +3,16 @@ title: Messages a shopper might see
 description: "What each message in the quote box means, why a shopper gets it, and what you or the shopper can do to get a price again."
 ---
 
-Sometimes the quote box shows a message instead of a price.
+Sometimes the quote box or the cart shows a message instead of a price.
 
 | Message | What it means | What to do |
 | --- | --- | --- |
-| Upload an .stl or .3mf file | The shopper picked another kind of file, like a photo, or a 3MF that holds files slicers don't write, like scripts or PDFs. | They export a 3D file from their design program, or save the 3MF again from their slicer. |
-| That file is over 95 MB | The file is too big to upload. The number is 95 or your server's upload limit, whichever is smaller. | They export it again with fewer triangles. To take bigger files, ask your host to raise the upload limit. |
+| Choose a 3D file first | No file reached your shop with the request. | They pick the file again. |
+| Upload an .stl or .3mf file | The shopper picked another kind of file, like a photo. If your server can't open 3MF files, a 3MF gets this too, and **Home** says so. | They export an STL or 3MF file from their design program. If **Home** says your server takes STL files only, ask your host to turn on PHP's zip and XMLReader extensions. |
+| We couldn't read this file | The file is damaged, or isn't the kind of file its name says. | They save or export it again from their 3D program, or as STL. |
+| That file is over 95 MB | The file is too big. The number is the smallest of 95, your server's upload limit and a quarter of PHP's memory limit. | They export it again with fewer triangles. To take bigger files, ask your host to raise the upload limit and PHP's memory limit. |
+| This 3MF has modifier, negative or support parts | The model has parts that change how it prints, such as a modifier or a support blocker. Your shop keeps only the model's shapes, so it would print differently. | They export the model without those parts, or as STL. |
+| This 3MF is set up for more than one filament | A part of the model is set to a filament other than the first, or has colours painted on. We can't price that yet. | They set every part to the first filament, or export as STL. |
 | Choose a size between 10% and 1000% | The size they typed is outside that range. | They type another size. |
 | We couldn't price this file | The slicer couldn't print it. The file may be broken, or bigger than your printer's bed. | They try another file. |
 | This price has expired | Prices are kept for one week. | They upload the file again for a fresh price. |
@@ -18,5 +22,6 @@ Sometimes the quote box shows a message instead of a price.
 | Quote not found | The shop no longer has this quote. | Reload the page and try again. |
 | This page needs a refresh | Your server refused the quote box's request. | Reload the page. If it keeps happening, see [a firewall blocks the box](/woocommerce/troubleshooting#firewall). |
 | Something went wrong. Check your connection and try again. | The shopper's connection dropped, or pricing took over ten minutes. | They try again. |
+| Upload your 3D file in the quote box to get a price before adding it to the cart | A quote product reached the cart without a quote, for example from an old link. The cart removes it. | They get a price in the quote box first. |
 
 If the box isn't set up yet, shoppers see "Instant quotes aren't available right now. Please contact us for a price." You see "Only you can see this. Finish setup in Superslice and this box starts giving prices."
